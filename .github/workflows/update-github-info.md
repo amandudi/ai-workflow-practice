@@ -7,6 +7,7 @@ on:
 engine:
   id: copilot
   copilot-sdk: true
+  model: gpt-5-mini
 model-routing: false
 permissions:
   contents: read

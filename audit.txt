@@ -1,0 +1,127 @@
+i CycloneDX operational BOM: /workspaces/ai-workflow-practice/.github/aw/logs/run-52289191556/run.obom.cdx.json
+❌ update-github-info | failure | 3.7m | https://github.com/amandudi/ai-workflow-practice/actions/runs/52289191556
+  run=52289191556 branch=main event=workflow_dispatch engine=copilot/v1.0.113
+  fingerprint: directed/narrow/read_only/lean/standalone
+  metrics: errors=6 warnings=1 action_min=4
+  retries: agent=0 detection=0 attempts=1 engine=0 detection_engine=0
+  ledger: transactions_added=0
+  session: wall=3.7m continuation_requests=0
+  model_resolution: status=failed cause=no_eligible_candidate selection_source=tier_fallback
+  model_catalog: source=sandbox/firewall/awf-reflect.json models_fetch_complete=true
+    requested_model=auto effective_model= effort= routing_status= selection_source=tier_fallback resolution_cause=no_eligible_candidate
+    provider=openai configured=false models=0
+      warning: No model inventory was recorded for this endpoint.
+    provider=anthropic configured=false models=0
+      warning: No model inventory was recorded for this endpoint.
+    provider=copilot configured=true models=42
+      model=claude-fable-5.1 supported_endpoints=/chat/completions,/v1/messages
+      model=claude-fable-5.2 supported_endpoints=/chat/completions,/v1/messages
+      model=claude-haiku-4.5 supported_endpoints=/chat/completions,/v1/messages
+      model=claude-haiku-5.5 supported_endpoints=/chat/completions,/v1/messages
+      model=claude-opus-5 supported_endpoints=/chat/completions,/v1/messages
+      model=claude-opus-5.5 supported_endpoints=/chat/completions,/v1/messages
+      model=claude-opus-5.6 supported_endpoints=/chat/completions,/v1/messages
+      model=claude-sonnet-5 supported_endpoints=/chat/completions,/v1/messages
+      model=claude-sonnet-5.5 supported_endpoints=/chat/completions,/v1/messages
+      model=claude-sonnet-5.6 supported_endpoints=/chat/completions,/v1/messages
+      model=copilot-search-a supported_endpoints=/chat/completions
+      model=copilot-search-b supported_endpoints=/chat/completions
+      model=gpt-3.5-turbo supported_endpoints=
+      model=gpt-3.5-turbo-0613 supported_endpoints=
+      model=gpt-4 supported_endpoints=
+      model=gpt-4-0613 supported_endpoints=
+      model=gpt-4-o-preview supported_endpoints=
+      model=gpt-4.1 supported_endpoints=
+      model=gpt-4.1-2025-04-14 supported_endpoints=
+      model=gpt-41-copilot supported_endpoints=
+      model=gpt-4o supported_endpoints=
+      model=gpt-4o-2024-05-13 supported_endpoints=
+      model=gpt-4o-2024-08-06 supported_endpoints=
+      model=gpt-4o-2024-11-20 supported_endpoints=
+      model=gpt-4o-mini supported_endpoints=
+      model=gpt-4o-mini-2024-07-18 supported_endpoints=
+      model=gpt-5.6-luna supported_endpoints=/responses
+      model=gpt-5.6-luna-free-auto supported_endpoints=/responses
+      model=gpt-5.6-luna-utility supported_endpoints=/responses
+      model=gpt-5.6-sol supported_endpoints=/responses
+      model=gpt-6-astra supported_endpoints=/responses
+      model=gpt-6-luna supported_endpoints=/responses
+      model=gpt-6-luna-decisions supported_endpoints=
+      model=gpt-6-sol supported_endpoints=/responses
+      model=gpt-6.1-sol supported_endpoints=/responses
+      model=kimi-k3.1-pro supported_endpoints=/chat/completions
+      model=mai-code-2 supported_endpoints=/responses
+      model=mai-code-2-flash supported_endpoints=/responses
+      model=microsoft-decision-1-1 supported_endpoints=
+      model=text-embedding-3-small supported_endpoints=
+      model=text-embedding-3-small-inference supported_endpoints=
+      model=text-embedding-ada-002 supported_endpoints=
+    provider=gemini configured=false models=0
+      warning: No model inventory was recorded for this endpoint.
+    provider=vertex configured=false models=0
+      warning: No model inventory was recorded for this endpoint.
+    provider=foundry configured=false models=0
+      warning: No model inventory was recorded for this endpoint.
+  github_api: calls=2 quota=1/5.00k
+  jobs:
+    ✓ activation (20.0s) success
+    ✗ agent (1.3m) failure
+    ✓ detection (1.1m) success
+    ✓ safe_outputs (12.0s) success
+    ✗ conclusion (20.0s) failure
+  prompt: 18.9k chars file=aw-prompts/prompt.txt
+  findings:
+    [CRITICAL] Workflow Failed: Workflow 'update-github-info' failed with 6 error(s): ##[error]Process completed with exit code 2.
+      Playbook: https://github.com/github/gh-aw/blob/main/.github/aw/debug-playbook.md#audit-findings
+    [HIGH] No Eligible Model Candidate: Startup model resolution failed before the agent started inference. engine copilot role(s) "main" configured model "auto" (provider copilot, recorded cause no_eligible_candidate, selection_source tier_fallback): the provider model catalog was ready, but no available model satisfied the engine, policy, endpoint, and effort constraints. Startup evidence: agent execution exited with code 1, the unified session contains no native agent session activity, and agent-stdio.log records a harness refusal or model-specific resolution error for each listed role.
+      Playbook: https://github.com/github/gh-aw/blob/main/.github/aw/debug-playbook.md#model-availability
+    [HIGH] Threat Detection Warning: The threat detection engine could not complete its analysis (agent_failure); this is a tooling error, not a security finding
+      Playbook: https://github.com/github/gh-aw/blob/main/.github/aw/debug-playbook.md#audit-findings
+    [HIGH] Threat Detection Engine Step Failed: Job "detection" step 20 "Execute threat detection with AWF" failed under continue-on-error: Process completed with exit code 2.
+      Playbook: https://github.com/github/gh-aw/blob/main/.github/aw/debug-playbook.md#audit-findings
+    [HIGH] Multiple Errors: Encountered 6 errors during execution
+      Playbook: https://github.com/github/gh-aw/blob/main/.github/aw/debug-playbook.md#audit-findings
+  recommendations:
+    [HIGH] Review error logs to identify root cause of failure — Understanding failure causes helps prevent recurrence
+    [HIGH] Relax models.allowed/blocked or adjust engine and effort constraints so at least one advertised model is eligible — Startup model resolution failed before the agent started inference. engine copilot role(s) "main" configured model "auto" (provider copilot, recorded cause no_eligible_candidate, selection_source tier_fallback): the provider model catalog was ready, but no available model satisfied the engine, policy, endpoint, and effort constraints. Startup evidence: agent execution exited with code 1, the unified session contains no native agent session activity, and agent-stdio.log records a harness refusal or model-specific resolution error for each listed role.
+    [HIGH] Review threat detection results and resolve detection errors before trusting agent output — Actions success does not establish successful threat detection
+  errors:
+    ##[error]Process completed with exit code 2.
+    ##[error]Agent execution exited with code 1
+##[error]Process completed with exit code 1.
+    ##[error]Agent execution exited with code 1
+##[error]Process completed with exit code 1.
+    ##[error]The workflow recorded a report_incomplete signal; task completion was not confirmed. A successful agent job does not confirm task completion. Collector classification: engine_driver_failure. Check the conclusion job summary for runtime evidence, if available. Inspect agent_output.json in the agent artifact or run gh aw audit 52289191556 for runtime evidence.
+    ##[error]Unable to download artifact(s): Artifact not found for name: detection
+    ##[error]Process completed with exit code 2.
+  warnings:
+    The threat detection engine could not complete its analysis (agent_failure); this is a tooling error, not a security finding
+  firewall: 7 requests
+  graders: pass=6 fail=0 error=0 unavailable=4
+    pass artifact-production=0count direction=higher_is_better
+    unavailable context-growth=n/a direction=lower_is_better
+    unavailable execution-duration=n/a direction=lower_is_better
+    unavailable execution-step-count=n/a direction=lower_is_better
+    pass loops=0count threshold=3 direction=lower_is_better
+    pass retries=0count threshold=10 direction=lower_is_better
+    pass tool-failure-count=0count threshold=5 direction=lower_is_better
+    pass tool-success-rate=1ratio threshold=0.8 direction=higher_is_better
+    pass trajectory-efficiency=1ratio direction=higher_is_better
+    unavailable working-set-rebuild-factor=n/a direction=lower_is_better
+  logs: /workspaces/ai-workflow-practice/.github/aw/logs/run-52289191556
+
+i Unified MCP + Firewall + Agent Event Timeline
+
+Total Events  : 3
+  Gateway     : 3  (tool_calls=3, difc_filtered=0, guard_blocked=0)
+
+Event Timeline
+╭────────────┬───┬───────────┬──────────────────────┬─────────╮
+│Time        │Src│Kind       │Detail                │Status   │
+├────────────┼───┼───────────┼──────────────────────┼─────────┤
+│11:53:27.732│GW │⚙ tool_call│safeoutputs/tools/list│initiated│
+│11:53:28.680│GW │⚙ tool_call│github/tools/list     │initiated│
+│11:53:28.712│GW │⚙ tool_call│github/prompts/list   │initiated│
+╰────────────┴───┴───────────┴──────────────────────┴─────────╯
+✓ Audit complete. Logs saved to /workspaces/ai-workflow-practice/.github/aw/logs/run-52289191556
+i Use --artifacts to select specific artifact sets (agent, firewall, mcp, activation, detection, etc.)

@@ -1,0 +1,115 @@
+﻿2026-12-28T11:55:33.0979836Z ##[group]Run actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3
+2026-12-28T11:55:33.0980058Z with:
+2026-12-28T11:55:33.0981463Z   github-token: ***
+2026-12-28T11:55:33.0982136Z   script: const path = require('path');
+const actionsDir = path.join(process.env.RUNNER_TEMP, 'gh-aw', 'actions');
+const { setupGlobals } = require(path.join(actionsDir, 'setup_globals.cjs'));
+setupGlobals(core, github, context, exec, io, getOctokit, process.env.GH_AW_GITHUB_TOKEN_SOURCE);
+const { main } = require(path.join(actionsDir, 'process_safe_outputs.cjs'));
+await main();
+
+2026-12-28T11:55:33.0982977Z   debug: false
+2026-12-28T11:55:33.0983109Z   user-agent: actions/github-script
+2026-12-28T11:55:33.0983271Z   result-encoding: json
+2026-12-28T11:55:33.0983408Z   retries: 0
+2026-12-28T11:55:33.0983545Z   retry-exempt-status-codes: 400,401,403,404,422
+2026-12-28T11:55:33.0983713Z env:
+2026-12-28T11:55:33.0983832Z   OTEL_EXPORTER_OTLP_ENDPOINT: 
+2026-12-28T11:55:33.0983988Z   OTEL_EXPORTER_OTLP_PROTOCOL: 
+2026-12-28T11:55:33.0984149Z   GH_AW_OTEL_METRICS: true
+2026-12-28T11:55:33.0984313Z   OTEL_SERVICE_NAME: gh-aw.update-github-info
+2026-12-28T11:55:33.0984900Z   OTEL_RESOURCE_ATTRIBUTES: gh-aw.workflow.name=update-github-info,gh-aw.repository=amandudi/ai-workflow-practice,gh-aw.run.id=52289191556,github.run_id=52289191556,gh-aw.engine.id=copilot
+2026-12-28T11:55:33.0985325Z   OTEL_EXPORTER_OTLP_HEADERS: 
+2026-12-28T11:55:33.0985477Z   GH_AW_OTLP_LOGS_ENABLED: 
+2026-12-28T11:55:33.0985620Z   GH_AW_OTLP_LOGS_MAX_BYTES: 
+2026-12-28T11:55:33.0985783Z   GH_AW_OTLP_ENDPOINTS: [{"url":"","headers":""}]
+2026-12-28T11:55:33.0985955Z   GH_AW_OTLP_IF_MISSING: ignore
+2026-12-28T11:55:33.0986093Z   GH_AW_AGENT_AIC: 
+2026-12-28T11:55:33.0986211Z   GH_AW_AIC: 
+2026-12-28T11:55:33.0986330Z   GH_AW_AMBIENT_CONTEXT: 
+2026-12-28T11:55:33.0986524Z   GH_AW_CALLER_WORKFLOW_ID: amandudi/ai-workflow-practice/update-github-info
+2026-12-28T11:55:33.0986749Z   GH_AW_DETECTION_CONCLUSION: warning
+2026-12-28T11:55:33.0986904Z   GH_AW_DETECTION_MODELS: []
+2026-12-28T11:55:33.0987065Z   GH_AW_DETECTION_MODEL_NAMES_UNAVAILABLE: false
+2026-12-28T11:55:33.0987236Z   GH_AW_DETECTION_REASON: agent_failure
+2026-12-28T11:55:33.0987399Z   GH_AW_DETECTION_THREAT_KINDS: 
+2026-12-28T11:55:33.0987544Z   GH_AW_ENGINE_ID: copilot
+2026-12-28T11:55:33.0987684Z   GH_AW_ENGINE_MODEL: auto
+2026-12-28T11:55:33.0987821Z   GH_AW_OBJECT_PACK_FETCH_DEPTHS: 
+2026-12-28T11:55:33.0987982Z   GH_AW_OBJECT_PACK_MAX_BYTES: 
+2026-12-28T11:55:33.0988259Z   GH_AW_OBJECT_PACK_MAX_OBJECTS: 
+2026-12-28T11:55:33.0988415Z   GH_AW_OBJECT_PACK_TIMEOUT_MS: 
+2026-12-28T11:55:33.0988565Z   GH_AW_RUNTIME_FEATURES: 
+2026-12-28T11:55:33.0988703Z   GH_AW_RUN_DETECTION: true
+2026-12-28T11:55:33.0988845Z   GH_AW_THREAT_DETECTION_AIC: 
+2026-12-28T11:55:33.0988995Z   GH_AW_WORKFLOW_ID: update-github-info
+2026-12-28T11:55:33.0989163Z   GH_AW_WORKFLOW_NAME: update-github-info
+2026-12-28T11:55:33.0989481Z   GH_AW_WORKFLOW_SOURCE_URL: https://github.com/amandudi/ai-workflow-practice/blob/main/.github/workflows/update-github-info.md
+2026-12-28T11:55:33.0989853Z   GH_AW_NODE: /home/runner/actions-runner/extracted/externals/node24/bin/node
+2026-12-28T11:55:33.0990102Z   GITHUB_AW_OTEL_TRACE_ID: 836c1a7bd0fdd991f627da8df8a81364
+2026-12-28T11:55:33.0990311Z   GITHUB_AW_OTEL_PARENT_SPAN_ID: bb3b5b9d8894db93
+2026-12-28T11:55:33.0990488Z   GITHUB_AW_OTEL_JOB_START_MS: 1798458931562
+2026-12-28T11:55:33.0990647Z   GH_HOST: github.com
+2026-12-28T11:55:33.0990784Z   GH_AW_JOB_CHECK_RUN_ID: 161709798576
+2026-12-28T11:55:33.0990964Z   GH_AW_AGENT_OUTPUT: /tmp/gh-aw/agent_output.json
+2026-12-28T11:55:33.0991138Z   GH_AW_COMMENT_ID: 
+2026-12-28T11:55:33.0992338Z   GH_AW_MENTIONS_GITHUB_TOKEN: ***
+2026-12-28T11:55:33.0992554Z   GH_AW_ALLOWED_DOMAINS: awesome-copilot.github.com,github.blog,github.com
+2026-12-28T11:55:33.0992784Z   GITHUB_SERVER_URL: https://github.com
+2026-12-28T11:55:33.0992953Z   GITHUB_API_URL: https://api.github.com
+2026-12-28T11:55:33.0994721Z   GH_AW_SAFE_OUTPUTS_HANDLER_CONFIG: {"create_pull_request":{"allowed_files":["site/content/github-info.md"],"max":1,"max_patch_files":100,"max_patch_size":4096,"protect_top_level_dot_folders":true,"protected_files":["package.json","bun.lockb","bunfig.toml","deno.json","deno.jsonc","deno.lock","global.json","NuGet.Config","Directory.Packages.props","mix.exs","mix.lock","go.mod","go.sum","stack.yaml","stack.yaml.lock","pom.xml","build.gradle","build.gradle.kts","settings.gradle","settings.gradle.kts","gradle.properties","package-lock.json","yarn.lock","pnpm-lock.yaml","npm-shrinkwrap.json","requirements.txt","Pipfile","Pipfile.lock","pyproject.toml","setup.py","setup.cfg","Gemfile","Gemfile.lock","uv.lock","CODEOWNERS","DESIGN.md","README.md","CONTRIBUTING.md","SECURITY.md","CODE_OF_CONDUCT.md","AGENTS.md"],"protected_files_policy":"request-review"},"create_report_incomplete_issue":{},"noop":{"max":2,"report-as-issue":"false"},"report_incomplete":{},"report_missing_data":{},"report_missing_tool":{}}
+2026-12-28T11:55:33.0996494Z   GH_AW_CI_TRIGGER_TOKEN: 
+2026-12-28T11:55:33.0996647Z   GH_AW_GITHUB_TOKEN_SOURCE: github_actions
+2026-12-28T11:55:33.0996808Z ##[endgroup]
+2026-12-28T11:55:33.1936794Z Safe Output Handler Manager starting...
+2026-12-28T11:55:33.1942766Z Loaded config from GH_AW_SAFE_OUTPUTS_HANDLER_CONFIG: {"create_pull_request":{"allowed_files":["site/content/github-info.md"],"max":1,"max_patch_files":100,"max_patch_size":4096,"protect_top_level_dot_folders":true,"protected_files":["package.json","bun.lockb","bunfig.toml","deno.json","deno.jsonc","deno.lock","global.json","NuGet.Config","Directory.Packages.props","mix.exs","mix.lock","go.mod","go.sum","stack.yaml","stack.yaml.lock","pom.xml","build.gradle","build.gradle.kts","settings.gradle","settings.gradle.kts","gradle.properties","package-lock.json","yarn.lock","pnpm-lock.yaml","npm-shrinkwrap.json","requirements.txt","Pipfile","Pipfile.lock","pyproject.toml","setup.py","setup.cfg","Gemfile","Gemfile.lock","uv.lock","CODEOWNERS","DESIGN.md","README.md","CONTRIBUTING.md","SECURITY.md","CODE_OF_CONDUCT.md","AGENTS.md"],"protected_files_policy":"request-review"},"create_report_incomplete_issue":{},"noop":{"max":2,"report-as-issue":"false"},"report_incomplete":{},"report_missing_data":{},"report_missing_tool":{}}
+2026-12-28T11:55:33.1946465Z Agent output content length: 1101
+2026-12-28T11:55:33.1946736Z Found 1 message(s) in agent output
+2026-12-28T11:55:33.1951225Z Loading and initializing safe output handlers based on configuration...
+2026-12-28T11:55:33.2072390Z Found 1 unique mentions in text
+2026-12-28T11:55:33.5929492Z Cached 1 recent collaborators for optimistic resolution
+2026-12-28T11:55:33.5929921Z Resolved 0 mentions via individual API calls
+2026-12-28T11:55:33.5930168Z Total allowed mentions: 1
+2026-12-28T11:55:33.5930406Z [OUTPUT COLLECTOR] Allowed mentions: amandudi
+2026-12-28T11:55:33.5934767Z Base branch: (dynamic - resolved per target repo)
+2026-12-28T11:55:33.5935675Z Default target repo: amandudi/ai-workflow-practice
+2026-12-28T11:55:33.5935955Z Draft default: true
+2026-12-28T11:55:33.5936148Z If no changes: warn
+2026-12-28T11:55:33.5936400Z Allow empty: false
+2026-12-28T11:55:33.5936588Z Auto-merge: false
+2026-12-28T11:55:33.5936777Z Signed commits: true
+2026-12-28T11:55:33.5936987Z Max count: 1
+2026-12-28T11:55:33.5937182Z Max patch size: 4096 KB
+2026-12-28T11:55:33.5937383Z Max patch files: 100
+2026-12-28T11:55:33.5937985Z ✓ Loaded and initialized handler for: create_pull_request
+2026-12-28T11:55:33.5955154Z Max count: unlimited
+2026-12-28T11:55:33.5955731Z ✓ Loaded and initialized handler for: report_missing_tool
+2026-12-28T11:55:33.5956425Z Max count: unlimited
+2026-12-28T11:55:33.5956841Z ✓ Loaded and initialized handler for: report_missing_data
+2026-12-28T11:55:33.5957977Z Max count: 2
+2026-12-28T11:55:33.5958377Z ✓ Loaded and initialized handler for: noop
+2026-12-28T11:55:33.5958756Z Max count: unlimited
+2026-12-28T11:55:33.5959176Z ✓ Loaded and initialized handler for: report_incomplete
+2026-12-28T11:55:33.5959870Z Title prefix: [incomplete]
+2026-12-28T11:55:33.5960232Z Default labels: agentic-workflows
+2026-12-28T11:55:33.5960949Z Max count: 1
+2026-12-28T11:55:33.5961401Z ✓ Loaded and initialized handler for: create_report_incomplete_issue
+2026-12-28T11:55:33.5964679Z Loaded 6 handler(s)
+2026-12-28T11:55:33.8052880Z ℹ️ Rate-limit headroom: 4989/5000 requests remaining (99%) [safe_outputs_pre_check]
+2026-12-28T11:55:33.8064986Z Collected 0 missing tool(s), 0 missing data item(s), 0 noop message(s), and 1 incomplete signal(s)
+2026-12-28T11:55:33.8065380Z Processing 1 message(s) in order of appearance...
+2026-12-28T11:55:33.8072336Z Processing message 1/1: report_incomplete
+2026-12-28T11:55:33.8095552Z ##[warning]report_incomplete: task completion unconfirmed
+2026-12-28T11:55:33.8103309Z ✓ Message 1 (report_incomplete) completed successfully
+2026-12-28T11:55:33.8103832Z Stored 0 missing tool(s), 0 missing data item(s), 0 noop message(s), and 1 incomplete signal(s) for footer generation
+2026-12-28T11:55:33.8113191Z 📝 Safe output summaries written to step summary
+2026-12-28T11:55:33.8113588Z 
+2026-12-28T11:55:33.8113717Z === Processing Summary ===
+2026-12-28T11:55:33.8113943Z Total messages: 1
+2026-12-28T11:55:33.8114146Z Status: success
+2026-12-28T11:55:33.8114323Z Successful: 1
+2026-12-28T11:55:33.8114657Z Failed: 0
+2026-12-28T11:55:33.8114829Z Temporary IDs registered: 0
+2026-12-28T11:55:33.8115042Z Synthetic updates: 0
+2026-12-28T11:55:33.8115568Z Wrote temporary ID map to file for artifact upload
+2026-12-28T11:55:33.8122677Z Safe Output Handler Manager completed
