@@ -1,0 +1,56 @@
+﻿2026-12-28T11:53:18.7252735Z ##[group]Run actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3
+2026-12-28T11:53:18.7252986Z with:
+2026-12-28T11:53:18.7253578Z   script: const path = require('path');
+const actionsDir = path.join(process.env.RUNNER_TEMP, 'gh-aw', 'actions');
+const { setupGlobals } = require(path.join(actionsDir, 'setup_globals.cjs'));
+setupGlobals(core, github, context, exec, io, getOctokit);
+const { main } = require(path.join(actionsDir, 'create_files.cjs'));
+await main();
+
+2026-12-28T11:53:18.7255661Z   github-token: ***
+2026-12-28T11:53:18.7255797Z   debug: false
+2026-12-28T11:53:18.7255934Z   user-agent: actions/github-script
+2026-12-28T11:53:18.7256097Z   result-encoding: json
+2026-12-28T11:53:18.7256231Z   retries: 0
+2026-12-28T11:53:18.7256373Z   retry-exempt-status-codes: 400,401,403,404,422
+2026-12-28T11:53:18.7256546Z env:
+2026-12-28T11:53:18.7256673Z   OTEL_EXPORTER_OTLP_ENDPOINT: 
+2026-12-28T11:53:18.7256825Z   OTEL_EXPORTER_OTLP_PROTOCOL: 
+2026-12-28T11:53:18.7256972Z   GH_AW_OTEL_METRICS: true
+2026-12-28T11:53:18.7257165Z   OTEL_SERVICE_NAME: gh-aw.update-github-info
+2026-12-28T11:53:18.7257733Z   OTEL_RESOURCE_ATTRIBUTES: gh-aw.workflow.name=update-github-info,gh-aw.repository=amandudi/ai-workflow-practice,gh-aw.run.id=52289191556,github.run_id=52289191556,gh-aw.engine.id=copilot
+2026-12-28T11:53:18.7258151Z   OTEL_EXPORTER_OTLP_HEADERS: 
+2026-12-28T11:53:18.7258299Z   GH_AW_OTLP_LOGS_ENABLED: 
+2026-12-28T11:53:18.7258444Z   GH_AW_OTLP_LOGS_MAX_BYTES: 
+2026-12-28T11:53:18.7258611Z   GH_AW_OTLP_ENDPOINTS: [{"url":"","headers":""}]
+2026-12-28T11:53:18.7258785Z   GH_AW_OTLP_IF_MISSING: ignore
+2026-12-28T11:53:18.7258930Z   DEFAULT_BRANCH: main
+2026-12-28T11:53:18.7259070Z   GH_AW_ASSETS_ALLOWED_EXTS: 
+2026-12-28T11:53:18.7259215Z   GH_AW_ASSETS_BRANCH: 
+2026-12-28T11:53:18.7259349Z   GH_AW_ASSETS_MAX_SIZE_KB: 0
+2026-12-28T11:53:18.7259522Z   GH_AW_MCP_LOG_DIR: /tmp/gh-aw/mcp-logs/safeoutputs
+2026-12-28T11:53:18.7259707Z   GH_AW_OBJECT_PACK_FETCH_DEPTHS: 
+2026-12-28T11:53:18.7259861Z   GH_AW_OBJECT_PACK_MAX_BYTES: 
+2026-12-28T11:53:18.7260014Z   GH_AW_OBJECT_PACK_MAX_OBJECTS: 
+2026-12-28T11:53:18.7260179Z   GH_AW_OBJECT_PACK_TIMEOUT_MS: 
+2026-12-28T11:53:18.7260327Z   GH_AW_PR_HEAD_BASE_BRANCH: 
+2026-12-28T11:53:18.7260472Z   GH_AW_PR_HEAD_BASE_PR_NUMBER: 
+2026-12-28T11:53:18.7260624Z   GH_AW_PR_HEAD_BASE_REF: 
+2026-12-28T11:53:18.7260766Z   GH_AW_PR_HEAD_BASE_REPO: 
+2026-12-28T11:53:18.7260909Z   GH_AW_PR_HEAD_BASE_SHA: 
+2026-12-28T11:53:18.7261050Z   GH_AW_PR_HEAD_REPO: 
+2026-12-28T11:53:18.7261185Z   GH_AW_RUNTIME_FEATURES: 
+2026-12-28T11:53:18.7261322Z   GH_AW_TARGET_REPO_SLUG: 
+2026-12-28T11:53:18.7261477Z   GH_AW_WORKFLOW_ID_SANITIZED: updategithubinfo
+2026-12-28T11:53:18.7261710Z   GH_AW_NODE: /home/runner/actions-runner/extracted/externals/node24/bin/node
+2026-12-28T11:53:18.7261960Z   GITHUB_AW_OTEL_TRACE_ID: 836c1a7bd0fdd991f627da8df8a81364
+2026-12-28T11:53:18.7262163Z   GITHUB_AW_OTEL_PARENT_SPAN_ID: e2cb32060a9ec536
+2026-12-28T11:53:18.7262349Z   GITHUB_AW_OTEL_JOB_START_MS: 1798458774342
+2026-12-28T11:53:18.7262537Z   GH_AW_RUNTIME_TMP_DIR: /tmp/gh-aw-runtime-tjoeHD
+2026-12-28T11:53:18.7262717Z   GH_AW_RUNTIME_TMP_ID: 66305:8530762:1001
+2026-12-28T11:53:18.7262889Z   TMPDIR: /tmp/gh-aw-runtime-tjoeHD
+2026-12-28T11:53:18.7263057Z   GH_AW_FILE_ROOT: /home/runner/work/_temp/gh-aw
+2026-12-28T11:53:18.7263329Z   GH_AW_FILE_CONFIG: {"files":[{"path":"safeoutputs/config.json","content_env":"GH_AW_SAFE_OUTPUTS_CONFIG"}]}
+2026-12-28T11:53:18.7265318Z   GH_AW_SAFE_OUTPUTS_CONFIG: {"create_pull_request":{"allowed_files":["site/content/github-info.md"],"max":1,"max_patch_files":100,"max_patch_size":4096,"protect_top_level_dot_folders":true,"protected_files":["package.json","bun.lockb","bunfig.toml","deno.json","deno.jsonc","deno.lock","global.json","NuGet.Config","Directory.Packages.props","mix.exs","mix.lock","go.mod","go.sum","stack.yaml","stack.yaml.lock","pom.xml","build.gradle","build.gradle.kts","settings.gradle","settings.gradle.kts","gradle.properties","package-lock.json","yarn.lock","pnpm-lock.yaml","npm-shrinkwrap.json","requirements.txt","Pipfile","Pipfile.lock","pyproject.toml","setup.py","setup.cfg","Gemfile","Gemfile.lock","uv.lock","CODEOWNERS","DESIGN.md","README.md","CONTRIBUTING.md","SECURITY.md","CODE_OF_CONDUCT.md","AGENTS.md"],"protected_files_policy":"request-review"},"create_report_incomplete_issue":{},"noop":{"max":2,"report-as-issue":"false"},"report_incomplete":{},"report_missing_data":{},"report_missing_tool":{}}
+2026-12-28T11:53:18.7267083Z ##[endgroup]
+2026-12-28T11:53:18.8439767Z Created 1 generated file(s) under /home/runner/work/_temp/gh-aw

@@ -1,0 +1,302 @@
+﻿2026-12-28T11:53:29.7650134Z ##[group]Run set -o pipefail
+2026-12-28T11:53:29.7650410Z [36;1mset -o pipefail[0m
+2026-12-28T11:53:29.7650606Z [36;1mprintf '%s' "$(date +%s%3N)" > /tmp/gh-aw/agent_cli_start_ms.txt[0m
+2026-12-28T11:53:29.7650824Z [36;1mgh_aw_exit_code=0[0m
+2026-12-28T11:53:29.7651378Z [36;1mtrap 'gh_aw_exit_code=$?; mkdir -p /tmp/gh-aw >/dev/null 2>&1 || true; printf "%s" "$gh_aw_exit_code" > /tmp/gh-aw/agent_execution_exit_code.txt || true; rm -f "$HOME/.copilot/settings.json"; if [ "$gh_aw_exit_code" -ne 0 ]; then echo "::error::Agent execution exited with code $gh_aw_exit_code"; fi' EXIT[0m
+2026-12-28T11:53:29.7651938Z [36;1mmkdir -p "$HOME/.copilot"[0m
+2026-12-28T11:53:29.7652262Z [36;1mprintf '%s' '{"builtInAgents":{"rubberDuck":false},"enabledFeatureFlags":{"EXTENSIONS":false}}' > "$HOME/.copilot/settings.json"[0m
+2026-12-28T11:53:29.7652581Z [36;1mexport XDG_CONFIG_HOME="$HOME"[0m
+2026-12-28T11:53:29.7652790Z [36;1mexport GH_AW_MCP_CONFIG="$HOME/.copilot/mcp-config.json"[0m
+2026-12-28T11:53:29.7653053Z [36;1mGH_AW_COPILOT_SRC="$(command -v copilot 2>/dev/null || true)"[0m
+2026-12-28T11:53:29.7653299Z [36;1mif [ -z "$GH_AW_COPILOT_SRC" ] || [ ! -x "$GH_AW_COPILOT_SRC" ]; then[0m
+2026-12-28T11:53:29.7653583Z [36;1m  echo "GitHub Copilot CLI executable not found on PATH after installation" >&2[0m
+2026-12-28T11:53:29.7653815Z [36;1m  exit 127[0m
+2026-12-28T11:53:29.7653945Z [36;1mfi[0m
+2026-12-28T11:53:29.7654102Z [36;1mGH_AW_COPILOT_BIN="${RUNNER_TEMP}/gh-aw/bin/copilot"[0m
+2026-12-28T11:53:29.7654306Z [36;1mmkdir -p "${RUNNER_TEMP}/gh-aw/bin"[0m
+2026-12-28T11:53:29.7654685Z [36;1mif [ "$GH_AW_COPILOT_SRC" != "$GH_AW_COPILOT_BIN" ]; then[0m
+2026-12-28T11:53:29.7655018Z [36;1m  cp "$GH_AW_COPILOT_SRC" "$GH_AW_COPILOT_BIN"[0m
+2026-12-28T11:53:29.7655188Z [36;1mfi[0m
+2026-12-28T11:53:29.7655319Z [36;1mchmod 755 "$GH_AW_COPILOT_BIN"[0m
+2026-12-28T11:53:29.7655474Z [36;1m[0m
+2026-12-28T11:53:29.7655614Z [36;1mtouch /tmp/gh-aw/agent-step-summary.md[0m
+2026-12-28T11:53:29.7655822Z [36;1mGH_AW_NODE_BIN=$(command -v node 2>/dev/null || true)[0m
+2026-12-28T11:53:29.7656015Z [36;1mexport GH_AW_NODE_BIN[0m
+2026-12-28T11:53:29.7656192Z [36;1mexport COPILOT_API_KEY="$COPILOT_DUMMY_BYOK"[0m
+2026-12-28T11:53:29.7656400Z [36;1m(umask 177 && touch /tmp/gh-aw/agent-stdio.log)[0m
+2026-12-28T11:53:29.7656607Z [36;1mGH_AW_MAX_AI_CREDITS="${GH_AW_MAX_AI_CREDITS:-1000}"[0m
+2026-12-28T11:53:29.7656827Z [36;1mif [[ ! "$GH_AW_MAX_AI_CREDITS" =~ ^(-1|[0-9]+)$ ]]; then[0m
+2026-12-28T11:53:29.7657016Z [36;1m  GH_AW_MAX_AI_CREDITS="1000"[0m
+2026-12-28T11:53:29.7657166Z [36;1mfi[0m
+2026-12-28T11:53:29.7657377Z [36;1mif [[ "${GH_AW_ADMISSION_RESULT:-}" == "admitted" && -z "${GH_AW_ADMISSION_MAX_AI_CREDITS:-}" ]]; then[0m
+2026-12-28T11:53:29.7657696Z [36;1m  echo "ERR_ADMISSION: Missing required runtime admission allowance." >&2[0m
+2026-12-28T11:53:29.7657914Z [36;1m  exit 1[0m
+2026-12-28T11:53:29.7658034Z [36;1mfi[0m
+2026-12-28T11:53:29.7658150Z [36;1m[0m
+2026-12-28T11:53:29.7658356Z [36;1mif [[ "${GH_AW_ADMISSION_RESULT:-}" == "admitted" && -n "${GH_AW_ADMISSION_MAX_AI_CREDITS:-}" ]]; then[0m
+2026-12-28T11:53:29.7658715Z [36;1m  if [[ ! "$GH_AW_ADMISSION_MAX_AI_CREDITS" =~ ^[1-9][0-9]{0,9}$ ]] || (( GH_AW_ADMISSION_MAX_AI_CREDITS > 2147483647 )); then[0m
+2026-12-28T11:53:29.7659036Z [36;1m    echo "ERR_ADMISSION: Invalid runtime admission allowance." >&2[0m
+2026-12-28T11:53:29.7659236Z [36;1m    exit 1[0m
+2026-12-28T11:53:29.7659362Z [36;1m  fi[0m
+2026-12-28T11:53:29.7659520Z [36;1m  GH_AW_MAX_AI_CREDITS="$GH_AW_ADMISSION_MAX_AI_CREDITS"[0m
+2026-12-28T11:53:29.7659745Z [36;1m  echo "Admission allowance applied (value withheld)."[0m
+2026-12-28T11:53:29.7659936Z [36;1melse[0m
+2026-12-28T11:53:29.7660157Z [36;1m  echo "No component admission allowance; retaining existing budget policy (value withheld)."[0m
+2026-12-28T11:53:29.7660402Z [36;1mfi[0m
+2026-12-28T11:53:29.7660566Z [36;1munset GH_AW_ADMISSION_RESULT GH_AW_ADMISSION_MAX_AI_CREDITS[0m
+2026-12-28T11:53:29.7668910Z [36;1mprintf '%s\n' "{\"\$schema\":\"https://github.com/github/gh-aw-firewall/releases/download/v0.29.23/awf-config.schema.json\",\"network\":{\"allowDomains\":[\"awesome-copilot.github.com\",\"github.blog\",\"github.com\"],\"isolation\":true,\"topologyAttach\":[\"awmg-mcpg\"]},\"apiProxy\":{\"enabled\":true,\"enableTokenSteering\":true,\"maxRuns\":500,\"maxAiCredits\":${GH_AW_MAX_AI_CREDITS},\"maxCacheMisses\":5,\"models\":{\"agent\":[\"sonnet-6x\",\"gpt-6\",\"gpt-5.4\",\"gpt-5.5\",\"gpt-5.6\",\"gpt-5.3\",\"gemini-pro\",\"any\"],\"antigravity\":[\"copilot/antigravity*\",\"google/antigravity*\",\"gemini/antigravity*\"],\"any\":[\"copilot/*\",\"anthropic/*\",\"openai/*\",\"google/*\",\"gemini/*\"],\"auto\":[\"copilot/auto\",\"large\"],\"claude\":[\"agent\"],\"codex\":[\"agent\"],\"coding\":[\"copilot/gpt-5*codex*\",\"openai/gpt-5*codex*\",\"gpt-5-codex\",\"kimi\"],\"computer-use\":[\"copilot/*computer-use*\",\"google/*computer-use*\",\"gemini/*computer-use*\",\"openai/*computer-use*\"],\"copilot\":[\"agent\"],\"deep-research\":[\"copilot/deep-research*\",\"copilot/o3-deep-research*\",\"copilot/o4-mini-deep-research*\",\"google/deep-research*\",\"gemini/deep-research*\",\"openai/o3-deep-research*\",\"openai/o4-mini-deep-research*\"],\"detection\":[\"small\",\"copilot/gpt-*-luna\",\"openai/gpt-*-luna\",\"small-agent\",\"agent\"],\"evals\":[\"copilot/gpt-6-luna-decisions\"],\"fable\":[\"copilot/*fable*\",\"anthropic/*fable*\"],\"gemini\":[\"agent\"],\"gemini-3-flash\":[\"copilot/gemini-3*flash*\",\"google/gemini-3*flash*\",\"gemini/gemini-3*flash*\"],\"gemini-3-pro\":[\"copilot/gemini-3*pro*\",\"google/gemini-3*pro*\",\"google/nano-banana*\",\"gemini/gemini-3*pro*\"],\"gemini-3.1-flash\":[\"copilot/gemini-3.1*flash*\",\"google/gemini-3.1*flash*\",\"gemini/gemini-3.1*flash*\"],\"gemini-3.1-pro\":[\"copilot/gemini-3.1*pro*\",\"google/gemini-3.1*pro*\",\"gemini/gemini-3.1*pro*\"],\"gemini-3.5-flash\":[\"copilot/gemini-3.5*flash*\",\"google/gemini-3.5*flash*\",\"gemini/gemini-3.5*flash*\"],\"gemini-3.6-flash\":[\"copilot/gemini-3.6*flash*\",\"google/gemini-3.6*flash*\",\"gemini/gemini-3.6*flash*\"],\"gemini-3.7-flash\":[\"copilot/gemini-3.7*flash*\",\"google/gemini-3.7*flash*\",\"gemini/gemini-3.7*flash*\"],\"gemini-3.8-flash\":[\"copilot/gemini-3.8*flash*\",\"google/gemini-3.8*flash*\",\"gemini/gemini-3.8*flash*\"],\"gemini-flash\":[\"copilot/gemini-*flash*\",\"google/gemini-*flash*\",\"gemini/gemini-*flash*\"],\"gemini-flash-lite\":[\"copilot/gemini-*flash*lite*\",\"google/gemini-*flash*lite*\",\"gemini/gemini-*flash*lite*\"],\"gemini-omni\":[\"copilot/gemini-omni*\",\"google/gemini-omni*\",\"gemini/gemini-omni*\"],\"gemini-pro\":[\"copilot/gemini-*pro*\",\"google/gemini-*pro*\",\"gemini/gemini-*pro*\"],\"gemma\":[\"copilot/gemma*\",\"google/gemma*\",\"gemini/gemma*\"],\"gpt-5\":[\"copilot/gpt-5*\",\"openai/gpt-5*\"],\"gpt-5-codex\":[\"copilot/gpt-5*codex*\",\"openai/gpt-5*codex*\"],\"gpt-5-mini\":[\"copilot/gpt-5*mini*\",\"openai/gpt-5*mini*\"],\"gpt-5-nano\":[\"copilot/gpt-5*nano*\",\"openai/gpt-5*nano*\"],\"gpt-5-pro\":[\"copilot/gpt-5*pro*\",\"openai/gpt-5*pro*\"],\"gpt-5.1\":[\"copilot/gpt-5.1*\",\"openai/gpt-5.1*\"],\"gpt-5.2\":[\"copilot/gpt-5.2*\",\"openai/gpt-5.2*\"],\"gpt-5.3\":[\"copilot/gpt-5.3*\",\"openai/gpt-5.3*\"],\"gpt-5.4\":[\"copilot/gpt-5.4*\",\"openai/gpt-5.4*\"],\"gpt-5.5\":[\"copilot/gpt-5.5*\",\"openai/gpt-5.5*\"],\"gpt-5.6\":[\"copilot/gpt-5.6*\",\"openai/gpt-5.6*\"],\"gpt-6\":[\"copilot/gpt-6*\",\"openai/gpt-6*\"],\"grok\":[\"copilot/*grok*\",\"openai/*grok*\"],\"haiku\":[\"copilot/*haiku*\",\"anthropic/*haiku*\"],\"image-generation\":[\"copilot/gpt-image*\",\"openai/gpt-image*\",\"openai/chatgpt-image*\",\"copilot/gemini-*image*\",\"google/gemini-*image*\",\"gemini/gemini-*image*\",\"google/imagen*\"],\"kimi\":[\"copilot/kimi*\",\"openai/kimi*\"],\"kiwi\":[\"copilot/kiwi*\",\"openai/kiwi*\"],\"large\":[\"sonnet\",\"gpt-6\",\"gpt-5-pro\",\"gpt-5\",\"gemini-pro\"],\"lyria\":[\"google/lyria*\",\"gemini/lyria*\",\"copilot/lyria*\"],\"mai-code\":[\"copilot/MAI-Code*\",\"copilot/mai-code*\",\"openai/MAI-Code*\"],\"mini\":[\"haiku\",\"gpt-5-mini\",\"gpt-5-nano\",\"gemini-flash-lite\"],\"nano-banana\":[\"copilot/nano-banana*\",\"google/nano-banana*\",\"gemini/nano-banana*\"],\"opus\":[\"copilot/*opus*\",\"anthropic/*opus*\"],\"opusplan\":[\"opus?effort=high\"],\"raptor-mini\":[\"copilot/raptor*\",\"openai/raptor*\"],\"reasoning\":[\"copilot/o1*\",\"copilot/o3*\",\"copilot/o4*\",\"openai/o1*\",\"openai/o3*\",\"openai/o4*\"],\"robotics\":[\"copilot/*robotics*\",\"google/*robotics*\",\"gemini/*robotics*\"],\"small\":[\"mini\"],\"small-agent\":[\"haiku\",\"gpt-5-mini\",\"gemini-flash\"],\"sonnet\":[\"copilot/*sonnet*\",\"anthropic/*sonnet*\"],\"sonnet-6x\":[\"copilot/*sonnet-4.5*\",\"copilot/*sonnet-4.6*\",\"copilot/*sonnet-5*\",\"copilot/*sonnet-4-5-*\",\"anthropic/*sonnet-4-5-*\",\"copilot/*sonnet-4-6*\",\"anthropic/*sonnet-4-6*\",\"anthropic/*sonnet-5*\"],\"summarization\":[\"haiku\",\"gpt-5-mini\",\"gemini-flash-lite\",\"mini\"],\"veo\":[\"google/veo*\",\"gemini/veo*\"],\"vision\":[\"copilot/gemini-*image*\",\"google/gemini-*image*\",\"gemini/gemini-*image*\",\"copilot/gemini-*flash*\",\"google/gemini-*flash*\",\"gemini/gemini-*flash*\"]}},\"container\":{\"imageTag\":\"0.29.23,squid=sha256:b19f240211cbdeee913165252b91078a5dd1118c25292365ef5dea343adcc6f2,agent=sha256:eadd6294db82f613ec5be5a5c281c7ca9860aed389b4ce9cd61a7e635d156709,api-proxy=sha256:d108c634a496c11cc62f579b0e05ef47295e91ae97cfeec9ae6b9798dfdc0347,cli-proxy=sha256:6f2f20fd32a507c687756664bdfc6a4e3fb49d75e6b3c6422c9e6542c35f9d06\"},\"logging\":{\"proxyLogsDir\":\"/tmp/gh-aw/sandbox/firewall/logs\",\"auditDir\":\"/tmp/gh-aw/sandbox/firewall/audit\"}}" > "${RUNNER_TEMP}/gh-aw/awf-config.json"[0m
+2026-12-28T11:53:29.7677719Z [36;1mcp "${RUNNER_TEMP}/gh-aw/awf-config.json" /tmp/gh-aw/awf-config.json[0m
+2026-12-28T11:53:29.7677975Z [36;1mexport GH_AW_MODELS_JSON_PATH="/tmp/gh-aw/models.json"[0m
+2026-12-28T11:53:29.7678174Z [36;1mGH_AW_DOCKER_HOST=""[0m
+2026-12-28T11:53:29.7678341Z [36;1mif [[ "${DOCKER_HOST:-}" =~ ^tcp:// ]]; then[0m
+2026-12-28T11:53:29.7678526Z [36;1m  GH_AW_DOCKER_HOST="${DOCKER_HOST}"[0m
+2026-12-28T11:53:29.7678689Z [36;1mfi[0m
+2026-12-28T11:53:29.7678823Z [36;1mif [[ "${DOCKER_HOST:-}" =~ ^tcp:// ]]; then[0m
+2026-12-28T11:53:29.7679215Z [36;1m  GH_AW_CHROOT_BINARIES_SOURCE_PATH="${RUNNER_TEMP}/gh-aw" GH_AW_CHROOT_IDENTITY_HOME="${RUNNER_TEMP}/gh-aw/home" node "${RUNNER_TEMP}/gh-aw/actions/patch_awf_chroot_config.cjs"[0m
+2026-12-28T11:53:29.7679582Z [36;1mfi[0m
+2026-12-28T11:53:29.7679709Z [36;1mGH_AW_TOOL_CACHE_MOUNT=""[0m
+2026-12-28T11:53:29.7679922Z [36;1mGH_AW_TOOL_CACHE="${RUNNER_TOOL_CACHE:?RUNNER_TOOL_CACHE must be set}"[0m
+2026-12-28T11:53:29.7680146Z [36;1mif [ -d "$GH_AW_TOOL_CACHE" ]; then[0m
+2026-12-28T11:53:29.7680339Z [36;1m  if [[ "$GH_AW_TOOL_CACHE" != /opt/* ]]; then[0m
+2026-12-28T11:53:29.7680558Z [36;1m    GH_AW_TOOL_CACHE_MOUNT="$GH_AW_TOOL_CACHE:$GH_AW_TOOL_CACHE:ro"[0m
+2026-12-28T11:53:29.7680755Z [36;1m  fi[0m
+2026-12-28T11:53:29.7680874Z [36;1mfi[0m
+2026-12-28T11:53:29.7681011Z [36;1m# shellcheck disable=SC1003,SC2016,SC2086[0m
+2026-12-28T11:53:29.7681190Z [36;1mmkdir -p "/tmp/gh-aw"[0m
+2026-12-28T11:53:29.7681401Z [36;1mevidence_tmp="/tmp/gh-aw/agent_execution.json.tmp"[0m
+2026-12-28T11:53:29.7681759Z [36;1mprintf '{"version":1,"component":"agent","run_id":%s,"run_attempt":%s,"state":"started"}\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" > "$evidence_tmp"[0m
+2026-12-28T11:53:29.7682111Z [36;1mmv "$evidence_tmp" "/tmp/gh-aw/agent_execution.json"[0m
+2026-12-28T11:53:29.7682325Z [36;1mexport GH_AW_AWF_EXECUTION_COMPONENT="agent"[0m
+2026-12-28T11:53:29.7682562Z [36;1mexport GH_AW_AWF_EXECUTION_EVIDENCE_FILE="/tmp/gh-aw/agent_execution.json"[0m
+2026-12-28T11:53:29.7682801Z [36;1mGH_AW_AWF_ENGINE_NAME=copilot \[0m
+2026-12-28T11:53:29.7682989Z [36;1mGH_AW_AWF_HARNESS_MARKER='[copilot-harness]' \[0m
+2026-12-28T11:53:29.7683194Z [36;1mGH_AW_AWF_LOG_FILE=/tmp/gh-aw/agent-stdio.log \[0m
+2026-12-28T11:53:29.7683392Z [36;1mGH_AW_AWF_ATTEMPT_LOG_NAME=copilot \[0m
+2026-12-28T11:53:29.7683715Z [36;1mbash "${RUNNER_TEMP}/gh-aw/actions/run_awf_with_startup_retries.sh" -- \[0m
+2026-12-28T11:53:29.7686140Z [36;1m  awf --config "${RUNNER_TEMP}/gh-aw/awf-config.json" --container-workdir "${GITHUB_WORKSPACE}" --mount "${RUNNER_TEMP}/gh-aw:${RUNNER_TEMP}/gh-aw:ro" --mount "${RUNNER_TEMP}/gh-aw:/host${RUNNER_TEMP}/gh-aw:ro" ${GH_AW_ENGINE_STEP_TIMEOUT_MINUTES:+--agent-timeout "$GH_AW_ENGINE_STEP_TIMEOUT_MINUTES"} ${GH_AW_TOOL_CACHE_MOUNT:+--mount "$GH_AW_TOOL_CACHE_MOUNT"} ${GH_AW_DOCKER_HOST:+--docker-host "$GH_AW_DOCKER_HOST"} --env-all --exclude-env ACTIONS_ID_TOKEN_REQUEST_TOKEN --exclude-env ACTIONS_ID_TOKEN_REQUEST_URL --exclude-env COPILOT_GITHUB_TOKEN --exclude-env GH_AW_OTLP_ALL_HEADERS --exclude-env GH_AW_OTLP_ENDPOINTS --exclude-env GH_AW_RUNTIME_TMP_DIR --exclude-env GH_AW_RUNTIME_TMP_ID --exclude-env GITHUB_MCP_SERVER_TOKEN --exclude-env MCP_GATEWAY_AGENT_ID --exclude-env OTEL_EXPORTER_OTLP_ENDPOINT --exclude-env OTEL_EXPORTER_OTLP_HEADERS --exclude-env OTEL_EXPORTER_OTLP_LOGS_ENDPOINT --exclude-env OTEL_EXPORTER_OTLP_LOGS_HEADERS --exclude-env OTEL_EXPORTER_OTLP_METRICS_ENDPOINT --exclude-env OTEL_EXPORTER_OTLP_METRICS_HEADERS --exclude-env OTEL_EXPORTER_OTLP_TRACES_ENDPOINT --exclude-env OTEL_EXPORTER_OTLP_TRACES_HEADERS --exclude-env TMPDIR --mount /tmp/gh-aw:/tmp/gh-aw:rw --log-level info --session-state-dir /tmp/gh-aw/sandbox/agent/session-state --skip-pull \[0m
+2026-12-28T11:53:29.7690330Z [36;1m  -- /bin/bash -c 'set +o histexpand; export PATH="${RUNNER_TEMP}/gh-aw/mcp-cli/bin:$PATH" && : "${RUNNER_TOOL_CACHE:?RUNNER_TOOL_CACHE must be set}"; GH_AW_TOOL_CACHE="$RUNNER_TOOL_CACHE"; GH_AW_TOOL_BINS="$(find "$GH_AW_TOOL_CACHE" -maxdepth 5 -type d -name bin 2>/dev/null | tr "\n" ":")"; GH_AW_TOOL_BINS="${GH_AW_TOOL_BINS%:}"; export PATH="$PATH${GH_AW_TOOL_BINS:+:}$GH_AW_TOOL_BINS"; [ -n "$GOROOT" ] && export PATH="$GOROOT/bin:$PATH" || true; [ -n "$ERLANG_HOME" ] && export PATH="$ERLANG_HOME/bin:$PATH" || true && GH_AW_NODE_EXEC="${GH_AW_NODE_BIN:-}"; if [ -z "$GH_AW_NODE_EXEC" ] || [ ! -x "$GH_AW_NODE_EXEC" ]; then GH_AW_NODE_EXEC="$(command -v node 2>/dev/null || true)"; fi; if [ -z "$GH_AW_NODE_EXEC" ]; then echo "node runtime missing on this runner — check runtimes.node in workflow YAML" >&2; exit 127; fi; GH_AW_NPM_GLOBAL_ROOT="$(npm root -g 2>/dev/null || true)"; if [ -n "$GH_AW_NPM_GLOBAL_ROOT" ]; then export NODE_PATH="${GH_AW_NPM_GLOBAL_ROOT}${NODE_PATH:+:${NODE_PATH}}"; fi; GH_AW_COPILOT_SDK_NODE_MODULES="${RUNNER_TEMP}/gh-aw/engine-cli/copilot-sdk/node_modules"; if [ -d "$GH_AW_COPILOT_SDK_NODE_MODULES" ]; then export NODE_PATH="${GH_AW_COPILOT_SDK_NODE_MODULES}${NODE_PATH:+:${NODE_PATH}}"; fi; "$GH_AW_NODE_EXEC" "${RUNNER_TEMP}/gh-aw/actions/copilot_harness.cjs" "$GH_AW_NODE_EXEC" "${RUNNER_TEMP}/gh-aw/actions/copilot_sdk_driver.cjs" "${RUNNER_TEMP}/gh-aw/bin/copilot"'[0m
+2026-12-28T11:53:29.7722058Z shell: /usr/bin/bash -e {0}
+2026-12-28T11:53:29.7722220Z env:
+2026-12-28T11:53:29.7722361Z   OTEL_EXPORTER_OTLP_ENDPOINT: 
+2026-12-28T11:53:29.7722519Z   OTEL_EXPORTER_OTLP_PROTOCOL: 
+2026-12-28T11:53:29.7722678Z   GH_AW_OTEL_METRICS: true
+2026-12-28T11:53:29.7722847Z   OTEL_SERVICE_NAME: gh-aw.update-github-info
+2026-12-28T11:53:29.7723292Z   OTEL_RESOURCE_ATTRIBUTES: gh-aw.workflow.name=update-github-info,gh-aw.repository=amandudi/ai-workflow-practice,gh-aw.run.id=52289191556,github.run_id=52289191556,gh-aw.engine.id=copilot
+2026-12-28T11:53:29.7723712Z   OTEL_EXPORTER_OTLP_HEADERS: 
+2026-12-28T11:53:29.7723862Z   GH_AW_OTLP_LOGS_ENABLED: 
+2026-12-28T11:53:29.7724005Z   GH_AW_OTLP_LOGS_MAX_BYTES: 
+2026-12-28T11:53:29.7724171Z   GH_AW_OTLP_ENDPOINTS: [{"url":"","headers":""}]
+2026-12-28T11:53:29.7724345Z   GH_AW_OTLP_IF_MISSING: ignore
+2026-12-28T11:53:29.7724640Z   DEFAULT_BRANCH: main
+2026-12-28T11:53:29.7724783Z   GH_AW_ASSETS_ALLOWED_EXTS: 
+2026-12-28T11:53:29.7724924Z   GH_AW_ASSETS_BRANCH: 
+2026-12-28T11:53:29.7725059Z   GH_AW_ASSETS_MAX_SIZE_KB: 0
+2026-12-28T11:53:29.7725222Z   GH_AW_MCP_LOG_DIR: /tmp/gh-aw/mcp-logs/safeoutputs
+2026-12-28T11:53:29.7725406Z   GH_AW_OBJECT_PACK_FETCH_DEPTHS: 
+2026-12-28T11:53:29.7725678Z   GH_AW_OBJECT_PACK_MAX_BYTES: 
+2026-12-28T11:53:29.7725825Z   GH_AW_OBJECT_PACK_MAX_OBJECTS: 
+2026-12-28T11:53:29.7725975Z   GH_AW_OBJECT_PACK_TIMEOUT_MS: 
+2026-12-28T11:53:29.7726126Z   GH_AW_PR_HEAD_BASE_BRANCH: 
+2026-12-28T11:53:29.7726271Z   GH_AW_PR_HEAD_BASE_PR_NUMBER: 
+2026-12-28T11:53:29.7726419Z   GH_AW_PR_HEAD_BASE_REF: 
+2026-12-28T11:53:29.7726560Z   GH_AW_PR_HEAD_BASE_REPO: 
+2026-12-28T11:53:29.7726698Z   GH_AW_PR_HEAD_BASE_SHA: 
+2026-12-28T11:53:29.7726836Z   GH_AW_PR_HEAD_REPO: 
+2026-12-28T11:53:29.7726968Z   GH_AW_RUNTIME_FEATURES: 
+2026-12-28T11:53:29.7727105Z   GH_AW_TARGET_REPO_SLUG: 
+2026-12-28T11:53:29.7727264Z   GH_AW_WORKFLOW_ID_SANITIZED: updategithubinfo
+2026-12-28T11:53:29.7727493Z   GH_AW_NODE: /home/runner/actions-runner/extracted/externals/node24/bin/node
+2026-12-28T11:53:29.7727739Z   GITHUB_AW_OTEL_TRACE_ID: 836c1a7bd0fdd991f627da8df8a81364
+2026-12-28T11:53:29.7727947Z   GITHUB_AW_OTEL_PARENT_SPAN_ID: e2cb32060a9ec536
+2026-12-28T11:53:29.7728131Z   GITHUB_AW_OTEL_JOB_START_MS: 1798458774342
+2026-12-28T11:53:29.7728313Z   GH_AW_RUNTIME_TMP_DIR: /tmp/gh-aw-runtime-tjoeHD
+2026-12-28T11:53:29.7728492Z   GH_AW_RUNTIME_TMP_ID: 66305:8530762:1001
+2026-12-28T11:53:29.7728655Z   TMPDIR: /tmp/gh-aw-runtime-tjoeHD
+2026-12-28T11:53:29.7728927Z   GH_AW_COPILOT_SDK_MCP_CONFIG_SHA256: 7f0fdba4d0adc23f7ae2bec378f830306e5f2530c94fccc8ff181086238a6d99
+2026-12-28T11:53:29.7729192Z   AWF_REFLECT_ENABLED: 1
+2026-12-28T11:53:29.7729341Z   COPILOT_AGENT_RUNNER_TYPE: STANDALONE
+2026-12-28T11:53:29.7729527Z   COPILOT_DUMMY_BYOK: dummy-byok-key-for-offline-mode
+2026-12-28T11:53:29.7729998Z   COPILOT_GITHUB_TOKEN: ***
+2026-12-28T11:53:29.7730237Z   COPILOT_MODEL: auto
+2026-12-28T11:53:29.7730382Z   COPILOT_SDK_URI: http://127.0.0.1:3002
+2026-12-28T11:53:29.7730545Z   GH_AW_COPILOT_SDK_DRIVER: 1
+2026-12-28T11:53:29.7731218Z   GH_AW_COPILOT_SDK_SERVER_ARGS: ["--headless","--no-auto-update","--port","3002","--add-dir","/tmp/gh-aw/","--log-level","all","--log-dir","/tmp/gh-aw/sandbox/agent/logs/","--disable-builtin-mcps","--no-ask-user","--allow-tool","github","--allow-tool","safeoutputs","--allow-tool","shell","--allow-tool","web-fetch","--allow-tool","write","--deny-tool","workflow","--allow-all-paths"]
+2026-12-28T11:53:29.7732243Z   GH_AW_COPILOT_SDK_TOOL_CONFIG: {"version":1,"capabilities":{"bash":true,"edit":true,"webFetch":false,"webSearch":false,"dynamicWorkflows":false,"mcp":true,"cliProxy":false},"permissions":{"allowedTools":["github","read","safeoutputs","shell","web-fetch","write"]}}
+2026-12-28T11:53:29.7732743Z   GH_AW_ENGINE_STEP_TIMEOUT_MINUTES: 20
+2026-12-28T11:53:29.7732913Z   GH_AW_LLM_PROVIDER: github
+2026-12-28T11:53:29.7733063Z   GH_AW_MAX_AI_CREDITS: 1000
+2026-12-28T11:53:29.7733205Z   GH_AW_MAX_TOOL_DENIALS: 5
+2026-12-28T11:53:29.7733344Z   GH_AW_MAX_TURNS: 
+2026-12-28T11:53:29.7733470Z   GH_AW_PHASE: agent
+2026-12-28T11:53:29.7733622Z   GH_AW_PROMPT: /tmp/gh-aw/aw-prompts/prompt.txt
+2026-12-28T11:53:29.7733859Z   GH_AW_SAFE_OUTPUTS: /home/runner/work/_temp/gh-aw/safeoutputs/outputs.jsonl
+2026-12-28T11:53:29.7734080Z   GH_AW_TIMEOUT_MINUTES: 20
+2026-12-28T11:53:29.7734225Z   GH_AW_VERSION: v1.4.8
+2026-12-28T11:53:29.7734373Z   GITHUB_API_URL: https://api.github.com
+2026-12-28T11:53:29.7734708Z   GITHUB_AW: true
+2026-12-28T11:53:29.7734859Z   GITHUB_COPILOT_INTEGRATION_ID: agentic-workflows
+2026-12-28T11:53:29.7735049Z   GITHUB_COPILOT_PROMPT_MODE_EXTENSIONS: false
+2026-12-28T11:53:29.7735212Z   GITHUB_HEAD_REF: 
+2026-12-28T11:53:29.7736584Z   GITHUB_MCP_SERVER_TOKEN: ***
+2026-12-28T11:53:29.7736735Z   GITHUB_REF_NAME: main
+2026-12-28T11:53:29.7736881Z   GITHUB_SERVER_URL: https://github.com
+2026-12-28T11:53:29.7737072Z   GITHUB_STEP_SUMMARY: /tmp/gh-aw/agent-step-summary.md
+2026-12-28T11:53:29.7737329Z   GITHUB_WORKSPACE: /home/runner/work/ai-workflow-practice/ai-workflow-practice
+2026-12-28T11:53:29.7737595Z   GIT_AUTHOR_EMAIL: github-actions[bot]@users.noreply.github.com
+2026-12-28T11:53:29.7737803Z   GIT_AUTHOR_NAME: github-actions[bot]
+2026-12-28T11:53:29.7738107Z   GIT_COMMITTER_EMAIL: github-actions[bot]@users.noreply.github.com
+2026-12-28T11:53:29.7738316Z   GIT_COMMITTER_NAME: github-actions[bot]
+2026-12-28T11:53:29.7738484Z   RUNNER_TEMP: /home/runner/work/_temp
+2026-12-28T11:53:29.7738690Z   TRACEPARENT: 00-836c1a7bd0fdd991f627da8df8a81364-e2cb32060a9ec536-01
+2026-12-28T11:53:29.7738898Z ##[endgroup]
+2026-12-28T11:53:29.8502186Z No component admission allowance; retaining existing budget policy (value withheld).
+2026-12-28T11:53:29.9396128Z ::stop-commands::***
+2026-12-28T11:53:30.2176631Z [INFO] Auto-detected DNS servers from /run/systemd/resolve/resolv.conf: 168.63.129.16
+2026-12-28T11:53:30.2189192Z [WARN] --mount provides filesystem visibility, not engine file scope. Grant the sandbox-visible input directory to the engine subprocess (e.g. Copilot --add-dir). Use --input-dir for a sandbox readability preflight. Detectors must fail closed on empty or unreadable inputs; AWF does not verify engine input access or verdicts.
+2026-12-28T11:53:30.2199555Z [INFO] Agent timeout set to 20 minutes
+2026-12-28T11:53:30.2201128Z [WARN] ⚠️  Using --env-all: All host environment variables will be passed to container
+2026-12-28T11:53:30.2201600Z [WARN]    This may expose sensitive credentials if logs or configs are shared
+2026-12-28T11:53:30.2203596Z [INFO] API proxy enabled: OpenAI=false, Anthropic=false, Copilot=true (github-token), Gemini=false, Vertex=false
+2026-12-28T11:53:33.6164283Z [INFO] Allowed domains: awesome-copilot.github.com, github.blog, github.com, awmg-mcpg
+2026-12-28T11:53:33.6602496Z [INFO] Network-isolation mode: enforcing egress via Docker network topology (no host iptables, no sudo).
+2026-12-28T11:53:33.6603451Z [INFO] Generating configuration files...
+2026-12-28T11:53:33.9844133Z [WARN] Protecting host executable path /home/runner/.config/composer/vendor/bin makes bind /home/runner/.config:/host/home/runner/.config read-only; sibling tool data may no longer be writable.
+2026-12-28T11:53:33.9882129Z [WARN] Copilot API proxy mode sets COPILOT_OFFLINE=true: native web_fetch and web_search tools are unavailable, even for allowlisted domains. Use shell curl with --allow-url <host> (or --allow-all-urls); AWF still enforces the domain allowlist. See docs/troubleshooting.md#copilot-web-tools-unavailable-in-api-proxy-mode
+2026-12-28T11:53:33.9883277Z [INFO] API proxy sidecar enabled - API keys will be held securely in sidecar container
+2026-12-28T11:53:33.9883817Z [INFO] API proxy will route through Squid to respect domain whitelisting
+2026-12-28T11:53:34.1190234Z [INFO] Starting containers...
+2026-12-28T11:53:34.1613071Z [INFO] Topology mode: starting squid-proxy first to create awf-net...
+2026-12-28T11:53:34.3084228Z  Network awf-net Creating 
+2026-12-28T11:53:34.3220581Z  Network awf-net Created 
+2026-12-28T11:53:34.3227484Z  Network awf-2wf60o_awf-ext Creating 
+2026-12-28T11:53:34.3437240Z  Network awf-2wf60o_awf-ext Created 
+2026-12-28T11:53:34.3441466Z  Container awf-squid Creating 
+2026-12-28T11:53:34.3676405Z  Container awf-squid Created 
+2026-12-28T11:53:34.3739579Z  Container awf-squid Starting 
+2026-12-28T11:53:34.4946698Z  Container awf-squid Started 
+2026-12-28T11:53:34.5987409Z [INFO] squid-proxy started; attaching topology peers before full bring-up...
+2026-12-28T11:53:34.5988482Z [INFO] Attaching 1 trusted container(s) to the internal network...
+2026-12-28T11:53:34.5989432Z [INFO] Network-isolation: connecting container "awmg-mcpg" to "awf-net"...
+2026-12-28T11:53:34.6594149Z [INFO] Topology peer "awmg-mcpg" has IP 172.30.0.2 on awf-net
+2026-12-28T11:53:34.6635341Z [INFO] cli-proxy not enabled; no topology DNS patch needed
+2026-12-28T11:53:34.6659973Z [INFO] Patched docker-compose.yml with 3 topology peer host(s) for static DNS compatibility
+2026-12-28T11:53:34.6660657Z [INFO] Appended 3 topology peer(s) to chroot hosts file: /tmp/gh-aw-runtime-tjoeHD/awf-2wF60o/chroot-jKN8nQ/hosts
+2026-12-28T11:53:34.6661192Z [INFO] Topology peers attached; continuing with full container bring-up...
+2026-12-28T11:53:34.7445147Z  Container awf-squid Recreate 
+2026-12-28T11:53:36.6766903Z  Container awf-squid Recreated 
+2026-12-28T11:53:36.6767422Z  Container awf-api-proxy Creating 
+2026-12-28T11:53:36.7041564Z  Container awf-api-proxy Created 
+2026-12-28T11:53:36.7041966Z  Container awf-agent Creating 
+2026-12-28T11:53:36.7289773Z  Container awf-agent Created 
+2026-12-28T11:53:36.7384993Z  Container awf-squid Starting 
+2026-12-28T11:53:36.8517556Z  Container awf-squid Started 
+2026-12-28T11:53:36.8518010Z  Container awf-squid Waiting 
+2026-12-28T11:53:42.3531863Z  Container awf-squid Healthy 
+2026-12-28T11:53:42.3532459Z  Container awf-api-proxy Starting 
+2026-12-28T11:53:42.4417645Z  Container awf-api-proxy Started 
+2026-12-28T11:53:42.4418221Z  Container awf-squid Waiting 
+2026-12-28T11:53:42.4418559Z  Container awf-api-proxy Waiting 
+2026-12-28T11:53:42.9426363Z  Container awf-squid Healthy 
+2026-12-28T11:53:47.9441736Z  Container awf-api-proxy Healthy 
+2026-12-28T11:53:47.9442125Z  Container awf-agent Starting 
+2026-12-28T11:53:48.0433257Z  Container awf-agent Started 
+2026-12-28T11:53:48.1477684Z [SUCCESS] Containers started successfully
+2026-12-28T11:53:48.1490041Z [INFO] Executing agent command...
+2026-12-28T11:53:48.1523401Z [INFO] Agent timeout: 20 minutes
+2026-12-28T11:53:48.1677694Z [entrypoint] Agentic Workflow Firewall - Agent Container
+2026-12-28T11:53:48.1679057Z [entrypoint] ==================================
+2026-12-28T11:53:48.1679344Z [entrypoint] Configuring DNS...
+2026-12-28T11:53:48.1680652Z [entrypoint] DNS configured with Docker embedded DNS (127.0.0.11) only
+2026-12-28T11:53:48.1681163Z [entrypoint] iptables-init skipped (proxy-based egress): skipping init container wait
+2026-12-28T11:53:48.1681850Z [health-check] API Proxy Pre-flight Check
+2026-12-28T11:53:48.1682183Z [health-check] ==========================================
+2026-12-28T11:53:48.1682586Z [health-check] Checking GitHub Copilot API proxy configuration...
+2026-12-28T11:53:48.1683246Z [health-check] COPILOT_API_URL=http://172.30.0.30:10002
+2026-12-28T11:53:48.1683925Z [health-check] ✓ COPILOT_GITHUB_TOKEN is placeholder value (correct)
+2026-12-28T11:53:48.1684515Z [health-check] ✓ COPILOT_TOKEN is placeholder value (correct)
+2026-12-28T11:53:48.1684985Z [health-check] ✓ COPILOT_PROVIDER_API_KEY is placeholder value (correct)
+2026-12-28T11:53:48.1685481Z [health-check] COPILOT_PROVIDER_BASE_URL=http://172.30.0.30:10002 (offline+BYOK mode)
+2026-12-28T11:53:48.1686002Z [health-check] ✓ COPILOT_PROVIDER_BASE_URL matches COPILOT_API_URL
+2026-12-28T11:53:48.1686445Z [health-check] ✓ Copilot CLI offline+BYOK mode configured
+2026-12-28T11:53:48.1686915Z [health-check] Testing connectivity to GitHub Copilot API proxy at http://172.30.0.30:10002...
+2026-12-28T11:53:48.1687539Z [health-check] ✓ GitHub Copilot API proxy is reachable at http://172.30.0.30:10002
+2026-12-28T11:53:48.1687962Z [health-check] ==========================================
+2026-12-28T11:53:48.1688359Z [health-check] ✓ All API proxy health checks passed
+2026-12-28T11:53:48.1688731Z [health-check] ✓ Credential isolation verified
+2026-12-28T11:53:48.1689090Z [health-check] ✓ Connectivity established
+2026-12-28T11:53:48.1689420Z [health-check] ==========================================
+2026-12-28T11:53:48.1689840Z [entrypoint] Pre-seeding JVM build tool proxy configuration (squid-proxy:3128)...
+2026-12-28T11:53:48.1690389Z [entrypoint] ✓ Created Maven proxy config (/host/home/runner/.m2/settings.xml)
+2026-12-28T11:53:48.1690949Z [entrypoint] ✓ Created Gradle proxy config (/host/home/runner/.gradle/gradle.properties)
+2026-12-28T11:53:48.1691485Z [entrypoint] ✓ Set JAVA_TOOL_OPTIONS with proxy and nonProxyHosts flags
+2026-12-28T11:53:48.1691859Z [entrypoint] Proxy configuration:
+2026-12-28T11:53:48.1692173Z [entrypoint]   HTTP_PROXY=http://172.30.0.10:3128
+2026-12-28T11:53:48.1692511Z [entrypoint]   HTTPS_PROXY=http://172.30.0.10:3128
+2026-12-28T11:53:48.1692832Z [entrypoint] Network information:
+2026-12-28T11:53:48.1693115Z [entrypoint]   IP address: 172.30.0.20 
+2026-12-28T11:53:48.1693402Z [entrypoint]   Hostname: 3907f6988686
+2026-12-28T11:53:48.1694190Z [entrypoint] ==================================
+2026-12-28T11:53:48.1694909Z [entrypoint] Chroot mode enabled - dropping CAP_SYS_CHROOT and CAP_SYS_ADMIN
+2026-12-28T11:53:48.1695423Z [entrypoint] Switching to awfuser (UID: 1001, GID: 1001)
+2026-12-28T11:53:48.1695743Z [entrypoint] Executing command: /bin/bash (args: 2)
+2026-12-28T11:53:48.1695937Z 
+2026-12-28T11:53:48.1696090Z [entrypoint] Agent runtime start recorded for timeout steering
+2026-12-28T11:53:48.1696483Z [entrypoint] Chroot mode: running command inside host filesystem (/host)
+2026-12-28T11:53:48.1696916Z [entrypoint] Mounted procfs at /host/proc (nosuid,nodev,noexec,hidepid=2)
+2026-12-28T11:53:48.1697367Z [entrypoint] Bind-mounted container cgroup subtree at /host/sys/fs/cgroup (ro)
+2026-12-28T11:53:48.1697838Z [entrypoint] One-shot token library copied to chroot at /run/awf-lib/one-shot-token.so
+2026-12-28T11:53:48.6578256Z [entrypoint] Chromium/Playwright runtime libraries staged for chroot at /host/run/awf-lib/browser-libs
+2026-12-28T11:53:48.6578988Z [entrypoint] Chroot working directory: /home/runner/work/ai-workflow-practice/ai-workflow-practice
+2026-12-28T11:53:51.8675390Z [entrypoint] Filtered host CA trust staged at /run/awf-lib/trust/ca-certificates.crt (host store unchanged)
+2026-12-28T11:53:51.8686394Z [entrypoint] DNS configuration created in chroot (/host/etc/resolv.conf)
+2026-12-28T11:53:51.8723589Z [entrypoint] Running as host user: runner (UID: 1001)
+2026-12-28T11:53:51.8746814Z [entrypoint] Using host PATH for chroot
+2026-12-28T11:53:51.8772241Z [entrypoint] Adding JAVA_HOME/bin to PATH: /usr/lib/jvm/temurin-25-jdk-amd64/bin
+2026-12-28T11:53:51.8815158Z [entrypoint] DNS configuration will be removed on exit
+2026-12-28T11:53:51.8841922Z [entrypoint] Transferred /host/tmp/gh-aw ownership to chroot user (1001:1001)
+2026-12-28T11:53:51.8897865Z [entrypoint][WARN] Failed to transfer /host/home/runner/work/_temp/gh-aw/safeoutputs ownership to chroot user
+2026-12-28T11:53:51.9215335Z [entrypoint] Node.js available via GH_AW_NODE_BIN: /usr/local/bin/node
+2026-12-28T11:53:52.4784549Z [copilot-harness] starting: command=/usr/local/bin/node maxRetries=3 initialDelayMs=5000 backoffMultiplier=2 maxDelayMs=60000 nodeVersion=v24.24.0 platform=linux
+2026-12-28T11:53:52.4791357Z [copilot-harness] pre-flight: command is accessible and executable: /usr/local/bin/node
+2026-12-28T11:53:52.4794362Z ::add-mask::***
+2026-12-28T11:53:52.4797206Z [copilot-harness] copilot-sdk mode active: using per-run COPILOT_CONNECTION_TOKEN
+2026-12-28T11:53:52.4797964Z [copilot-harness] copilot-sdk mode active: COPILOT_SDK_URI=http://127.0.0.1:3002
+2026-12-28T11:53:52.4799112Z [copilot-harness] awf-reflect: fetching http://api-proxy:10000/reflect (timeout=60000ms)
+2026-12-28T11:53:52.5375463Z [copilot-harness] awf-reflect: saved 134065B to /tmp/gh-aw/agent/awf-reflect.json
+2026-12-28T11:53:52.5482763Z [copilot-harness] model selector: engine=copilot role=main provider=copilot returned terminal no_eligible_candidate
+2026-12-28T11:53:52.5485039Z [copilot-harness] copilot tier model selection failed: No eligible model is available for automatic selection ('auto') under the workflow's endpoint, reasoning-effort, and model policy constraints. Select an available compatible model, or adjust the workflow's reasoning-effort and model-policy constraints. — refusing to start Copilot
+2026-12-28T11:53:52.6320087Z [entrypoint] Unsetting sensitive tokens from parent shell environment...
+2026-12-28T11:53:52.6321222Z [entrypoint] Unset COPILOT_GITHUB_TOKEN from /proc/1/environ
+2026-12-28T11:53:52.6321679Z [entrypoint] Unset COPILOT_PROVIDER_API_KEY from /proc/1/environ
+2026-12-28T11:53:52.6347714Z [entrypoint] Relaxed /host/tmp/gh-aw group permissions for host-side post-processing
+2026-12-28T11:53:52.6370828Z [entrypoint] Relaxed /host/tmp/gh-aw/memory-validation group permissions for host-side post-processing
+2026-12-28T11:53:53.0722260Z [INFO] Stopping containers...
+2026-12-28T11:53:53.2003720Z  Container awf-agent Stopping 
+2026-12-28T11:53:53.2009507Z  Container awf-agent Stopped 
+2026-12-28T11:53:53.2010245Z  Container awf-agent Removing 
+2026-12-28T11:53:53.2352236Z  Container awf-agent Removed 
+2026-12-28T11:53:53.2352663Z  Container awf-api-proxy Stopping 
+2026-12-28T11:53:53.2947471Z  Container awf-api-proxy Stopped 
+2026-12-28T11:53:53.2947860Z  Container awf-api-proxy Removing 
+2026-12-28T11:53:53.3012496Z  Container awf-api-proxy Removed 
+2026-12-28T11:53:53.3012939Z  Container awf-squid Stopping 
+2026-12-28T11:53:54.4092929Z  Container awf-squid Stopped 
+2026-12-28T11:53:54.4093510Z  Container awf-squid Removing 
+2026-12-28T11:53:54.4160719Z  Container awf-squid Removed 
+2026-12-28T11:53:54.4165801Z  Network awf-2wf60o_awf-ext Removing 
+2026-12-28T11:53:54.4166241Z  Network awf-net Removing 
+2026-12-28T11:53:54.4521180Z  Network awf-2wf60o_awf-ext Removed 
+2026-12-28T11:53:54.4781343Z  Network awf-net Removed 
+2026-12-28T11:53:54.5825551Z [SUCCESS] Containers stopped successfully
+2026-12-28T11:53:54.6000614Z [INFO] Agent session state available at: /tmp/gh-aw/sandbox/agent/session-state
+2026-12-28T11:53:54.6001005Z [INFO] API proxy logs available at: /tmp/gh-aw/sandbox/firewall/logs/api-proxy-logs
+2026-12-28T11:53:54.6001928Z [INFO] Token usage log available at: /tmp/gh-aw/sandbox/firewall/logs/api-proxy-logs/token-usage.jsonl
+2026-12-28T11:53:54.6040762Z [INFO] CLI proxy logs available at: /tmp/gh-aw/sandbox/firewall/logs/cli-proxy-logs
+2026-12-28T11:53:54.6113391Z [INFO] Squid logs available at: /tmp/gh-aw/sandbox/firewall/logs
+2026-12-28T11:53:54.6152558Z [INFO] Audit artifacts available at: /tmp/gh-aw/sandbox/firewall/audit
+2026-12-28T11:53:54.9885003Z [WARN] Command completed with exit code: 1
+2026-12-28T11:53:54.9885695Z Process exiting with code: 1
+2026-12-28T11:53:54.9970423Z 
+2026-12-28T11:53:54.9971122Z ::***::
+2026-12-28T11:53:55.0435360Z ##[error]Agent execution exited with code 1
+2026-12-28T11:53:55.0440381Z ##[error]Process completed with exit code 1.

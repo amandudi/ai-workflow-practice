@@ -1,0 +1,29 @@
+﻿2026-12-28T11:54:34.9993569Z ##[group]Run bash "${RUNNER_TEMP}/gh-aw/actions/install_awf_binary.sh" v0.29.23 --rootless
+2026-12-28T11:54:34.9993962Z [36;1mbash "${RUNNER_TEMP}/gh-aw/actions/install_awf_binary.sh" v0.29.23 --rootless[0m
+2026-12-28T11:54:35.0025160Z shell: /usr/bin/bash -e {0}
+2026-12-28T11:54:35.0025336Z env:
+2026-12-28T11:54:35.0025626Z   OTEL_EXPORTER_OTLP_ENDPOINT: 
+2026-12-28T11:54:35.0025807Z   OTEL_EXPORTER_OTLP_PROTOCOL: 
+2026-12-28T11:54:35.0025970Z   GH_AW_OTEL_METRICS: true
+2026-12-28T11:54:35.0026150Z   OTEL_SERVICE_NAME: gh-aw.update-github-info
+2026-12-28T11:54:35.0026645Z   OTEL_RESOURCE_ATTRIBUTES: gh-aw.workflow.name=update-github-info,gh-aw.repository=amandudi/ai-workflow-practice,gh-aw.run.id=52289191556,github.run_id=52289191556,gh-aw.engine.id=copilot
+2026-12-28T11:54:35.0027122Z   OTEL_EXPORTER_OTLP_HEADERS: 
+2026-12-28T11:54:35.0027292Z   GH_AW_OTLP_LOGS_ENABLED: 
+2026-12-28T11:54:35.0027450Z   GH_AW_OTLP_LOGS_MAX_BYTES: 
+2026-12-28T11:54:35.0027631Z   GH_AW_OTLP_ENDPOINTS: [{"url":"","headers":""}]
+2026-12-28T11:54:35.0027869Z   GH_AW_OTLP_IF_MISSING: ignore
+2026-12-28T11:54:35.0028033Z   GH_AW_RUNTIME_FEATURES: 
+2026-12-28T11:54:35.0028251Z   GH_AW_NODE: /home/runner/actions-runner/extracted/externals/node24/bin/node
+2026-12-28T11:54:35.0028529Z   GITHUB_AW_OTEL_TRACE_ID: 836c1a7bd0fdd991f627da8df8a81364
+2026-12-28T11:54:35.0028763Z   GITHUB_AW_OTEL_PARENT_SPAN_ID: f85d8dac3074ac15
+2026-12-28T11:54:35.0028963Z   GITHUB_AW_OTEL_JOB_START_MS: 1798458861606
+2026-12-28T11:54:35.0029139Z ##[endgroup]
+2026-12-28T11:54:35.0191579Z Installing awf with checksum verification (version: v0.29.23, os: Linux, arch: x86_64)
+2026-12-28T11:54:35.0410655Z Downloading checksums from 'https://github.com/github/gh-aw-firewall/releases/download/v0.29.23/checksums.txt'...
+2026-12-28T11:54:35.3851667Z Node.js >= 20 detected (v24.24.0), using lightweight bundle...
+2026-12-28T11:54:35.3852560Z Downloading bundle from 'https://github.com/github/gh-aw-firewall/releases/download/v0.29.23/awf-bundle.js'...
+2026-12-28T11:54:35.7587091Z Verifying SHA256 checksum for awf-bundle.js...
+2026-12-28T11:54:35.7674853Z ✓ Checksum verification passed for awf-bundle.js
+2026-12-28T11:54:35.7765855Z ✓ Installed awf bundle to /home/runner/.local/lib/awf/awf-bundle.js
+2026-12-28T11:54:36.1101692Z 0.29.23
+2026-12-28T11:54:36.1192696Z ✓ AWF installation complete

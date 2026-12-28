@@ -1,0 +1,53 @@
+﻿2026-12-28T11:55:49.3932912Z ##[group]Run actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3
+2026-12-28T11:55:49.3933913Z with:
+2026-12-28T11:55:49.3939314Z   github-token: ***
+2026-12-28T11:55:49.3942134Z   script: const path = require('path');
+const actionsDir = path.join(process.env.RUNNER_TEMP, 'gh-aw', 'actions');
+const { setupGlobals } = require(path.join(actionsDir, 'setup_globals.cjs'));
+setupGlobals(core, github, context, exec, io, getOctokit);
+const { main } = require(path.join(actionsDir, 'handle_detection_runs.cjs'));
+await main();
+
+2026-12-28T11:55:49.3945180Z   debug: false
+2026-12-28T11:55:49.3945737Z   user-agent: actions/github-script
+2026-12-28T11:55:49.3946402Z   result-encoding: json
+2026-12-28T11:55:49.3959638Z   retries: 0
+2026-12-28T11:55:49.3960299Z   retry-exempt-status-codes: 400,401,403,404,422
+2026-12-28T11:55:49.3960930Z env:
+2026-12-28T11:55:49.3961719Z   OTEL_EXPORTER_OTLP_ENDPOINT: 
+2026-12-28T11:55:49.3962311Z   OTEL_EXPORTER_OTLP_PROTOCOL: 
+2026-12-28T11:55:49.3962844Z   GH_AW_OTEL_METRICS: true
+2026-12-28T11:55:49.3963439Z   OTEL_SERVICE_NAME: gh-aw.update-github-info
+2026-12-28T11:55:49.3964922Z   OTEL_RESOURCE_ATTRIBUTES: gh-aw.workflow.name=update-github-info,gh-aw.repository=amandudi/ai-workflow-practice,gh-aw.run.id=52289191556,github.run_id=52289191556,gh-aw.engine.id=copilot
+2026-12-28T11:55:49.3966368Z   OTEL_EXPORTER_OTLP_HEADERS: 
+2026-12-28T11:55:49.3966923Z   GH_AW_OTLP_LOGS_ENABLED: 
+2026-12-28T11:55:49.3967446Z   GH_AW_OTLP_LOGS_MAX_BYTES: 
+2026-12-28T11:55:49.3968039Z   GH_AW_OTLP_ENDPOINTS: [{"url":"","headers":""}]
+2026-12-28T11:55:49.3968675Z   GH_AW_OTLP_IF_MISSING: ignore
+2026-12-28T11:55:49.3969782Z   GH_AW_JOB_DISPLAY_NAMES: {"activation":"activation","agent":"agent","conclusion":"conclusion","detection":"detection","safe_outputs":"safe_outputs"}
+2026-12-28T11:55:49.3971690Z   GH_AW_JOB_RESULTS: {"activation":{"result":"success"},"agent":{"result":"failure"},"detection":{"result":"success"},"safe_outputs":{"result":"success"}}
+2026-12-28T11:55:49.3973203Z   GH_AW_JOB_TIMING_ELIGIBLE: {"activation":true,"agent":true,"conclusion":true,"detection":true,"safe_outputs":true}
+2026-12-28T11:55:49.3974178Z   GH_AW_RUNTIME_FEATURES: 
+2026-12-28T11:55:49.3974904Z   GH_AW_NODE: /home/runner/actions-runner/cached/2.338.2/externals/node24/bin/node
+2026-12-28T11:55:49.3975794Z   GITHUB_AW_OTEL_TRACE_ID: 836c1a7bd0fdd991f627da8df8a81364
+2026-12-28T11:55:49.3976520Z   GITHUB_AW_OTEL_PARENT_SPAN_ID: a822cd57b3947e00
+2026-12-28T11:55:49.3977169Z   GITHUB_AW_OTEL_JOB_START_MS: 1798458946777
+2026-12-28T11:55:49.3977826Z   GH_AW_AGENT_OUTPUT: /tmp/gh-aw/agent_output.json
+2026-12-28T11:55:49.3978496Z   GH_AW_WORKFLOW_NAME: update-github-info
+2026-12-28T11:55:49.3979595Z   GH_AW_WORKFLOW_SOURCE_URL: https://github.com/amandudi/ai-workflow-practice/blob/main/.github/workflows/update-github-info.md
+2026-12-28T11:55:49.3980925Z   GH_AW_RUN_URL: https://github.com/amandudi/ai-workflow-practice/actions/runs/52289191556
+2026-12-28T11:55:49.3982049Z   GH_AW_DETECTION_CONCLUSION: warning
+2026-12-28T11:55:49.3982647Z   GH_AW_DETECTION_REASON: agent_failure
+2026-12-28T11:55:49.3983639Z   GH_AW_DETECTION_THREAT_KINDS: 
+2026-12-28T11:55:49.3984207Z   GH_AW_DETECTION_MODELS: []
+2026-12-28T11:55:49.3984776Z   GH_AW_DETECTION_MODEL_NAMES_UNAVAILABLE: false
+2026-12-28T11:55:49.3985405Z   GH_AW_RUN_DETECTION: true
+2026-12-28T11:55:49.3985917Z ##[endgroup]
+2026-12-28T11:55:49.5693787Z Detection conclusion: warning
+2026-12-28T11:55:49.5700639Z Detection category: detector_execution_failure
+2026-12-28T11:55:49.5704306Z Workflow name: update-github-info
+2026-12-28T11:55:49.5707433Z Run URL: https://github.com/amandudi/ai-workflow-practice/actions/runs/52289191556
+2026-12-28T11:55:49.5710646Z Detection problem detected (warning), posting to tracking issue
+2026-12-28T11:55:49.5720500Z Searching for detection runs issue: "[aw] Detection Runs"
+2026-12-28T11:55:50.0182792Z Found existing detection runs issue #5: https://github.com/amandudi/ai-workflow-practice/issues/5
+2026-12-28T11:55:50.5033487Z ✓ Posted detection run comment to issue #5

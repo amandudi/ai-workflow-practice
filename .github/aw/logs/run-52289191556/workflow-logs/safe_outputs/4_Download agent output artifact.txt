@@ -1,0 +1,63 @@
+﻿2026-12-28T11:55:31.5950576Z ##[group]Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+2026-12-28T11:55:31.5950824Z with:
+2026-12-28T11:55:31.5950967Z   pattern: {agent,agent-output-fallback}
+2026-12-28T11:55:31.5951119Z   merge-multiple: true
+2026-12-28T11:55:31.5951241Z   path: /tmp/gh-aw/
+2026-12-28T11:55:31.5951381Z   repository: amandudi/ai-workflow-practice
+2026-12-28T11:55:31.5951535Z   run-id: 52289191556
+2026-12-28T11:55:31.5951654Z   skip-decompress: false
+2026-12-28T11:55:31.5951777Z   digest-mismatch: error
+2026-12-28T11:55:31.5951920Z env:
+2026-12-28T11:55:31.5952033Z   OTEL_EXPORTER_OTLP_ENDPOINT: 
+2026-12-28T11:55:31.5952173Z   OTEL_EXPORTER_OTLP_PROTOCOL: 
+2026-12-28T11:55:31.5952307Z   GH_AW_OTEL_METRICS: true
+2026-12-28T11:55:31.5952451Z   OTEL_SERVICE_NAME: gh-aw.update-github-info
+2026-12-28T11:55:31.5952895Z   OTEL_RESOURCE_ATTRIBUTES: gh-aw.workflow.name=update-github-info,gh-aw.repository=amandudi/ai-workflow-practice,gh-aw.run.id=52289191556,github.run_id=52289191556,gh-aw.engine.id=copilot
+2026-12-28T11:55:31.5953360Z   OTEL_EXPORTER_OTLP_HEADERS: 
+2026-12-28T11:55:31.5953498Z   GH_AW_OTLP_LOGS_ENABLED: 
+2026-12-28T11:55:31.5953746Z   GH_AW_OTLP_LOGS_MAX_BYTES: 
+2026-12-28T11:55:31.5953895Z   GH_AW_OTLP_ENDPOINTS: [{"url":"","headers":""}]
+2026-12-28T11:55:31.5954057Z   GH_AW_OTLP_IF_MISSING: ignore
+2026-12-28T11:55:31.5954188Z   GH_AW_AGENT_AIC: 
+2026-12-28T11:55:31.5954301Z   GH_AW_AIC: 
+2026-12-28T11:55:31.5954570Z   GH_AW_AMBIENT_CONTEXT: 
+2026-12-28T11:55:31.5954756Z   GH_AW_CALLER_WORKFLOW_ID: amandudi/ai-workflow-practice/update-github-info
+2026-12-28T11:55:31.5954972Z   GH_AW_DETECTION_CONCLUSION: warning
+2026-12-28T11:55:31.5955128Z   GH_AW_DETECTION_MODELS: []
+2026-12-28T11:55:31.5955277Z   GH_AW_DETECTION_MODEL_NAMES_UNAVAILABLE: false
+2026-12-28T11:55:31.5955439Z   GH_AW_DETECTION_REASON: agent_failure
+2026-12-28T11:55:31.5955588Z   GH_AW_DETECTION_THREAT_KINDS: 
+2026-12-28T11:55:31.5955730Z   GH_AW_ENGINE_ID: copilot
+2026-12-28T11:55:31.5955859Z   GH_AW_ENGINE_MODEL: auto
+2026-12-28T11:55:31.5955995Z   GH_AW_OBJECT_PACK_FETCH_DEPTHS: 
+2026-12-28T11:55:31.5956135Z   GH_AW_OBJECT_PACK_MAX_BYTES: 
+2026-12-28T11:55:31.5956277Z   GH_AW_OBJECT_PACK_MAX_OBJECTS: 
+2026-12-28T11:55:31.5956423Z   GH_AW_OBJECT_PACK_TIMEOUT_MS: 
+2026-12-28T11:55:31.5956557Z   GH_AW_RUNTIME_FEATURES: 
+2026-12-28T11:55:31.5956682Z   GH_AW_RUN_DETECTION: true
+2026-12-28T11:55:31.5956811Z   GH_AW_THREAT_DETECTION_AIC: 
+2026-12-28T11:55:31.5956949Z   GH_AW_WORKFLOW_ID: update-github-info
+2026-12-28T11:55:31.5957105Z   GH_AW_WORKFLOW_NAME: update-github-info
+2026-12-28T11:55:31.5957427Z   GH_AW_WORKFLOW_SOURCE_URL: https://github.com/amandudi/ai-workflow-practice/blob/main/.github/workflows/update-github-info.md
+2026-12-28T11:55:31.5957780Z   GH_AW_NODE: /home/runner/actions-runner/extracted/externals/node24/bin/node
+2026-12-28T11:55:31.5958010Z   GITHUB_AW_OTEL_TRACE_ID: 836c1a7bd0fdd991f627da8df8a81364
+2026-12-28T11:55:31.5958206Z   GITHUB_AW_OTEL_PARENT_SPAN_ID: bb3b5b9d8894db93
+2026-12-28T11:55:31.5958373Z   GITHUB_AW_OTEL_JOB_START_MS: 1798458931562
+2026-12-28T11:55:31.5958522Z ##[endgroup]
+2026-12-28T11:55:31.8421171Z Found 4 artifact(s)
+2026-12-28T11:55:31.8421770Z Filtering artifacts by pattern '{agent,agent-output-fallback}'
+2026-12-28T11:55:31.8436380Z Preparing to download the following artifacts:
+2026-12-28T11:55:31.8436909Z - agent (ID: 18048535042, Size: 109943, Expected Digest: sha256:dd45cf78e6e57d65000e691517600f1b18ed0cfdb6d7b6f5ead17da1e6484bf7)
+2026-12-28T11:55:31.8437476Z - agent-output-fallback (ID: 18046532950, Size: 1713, Expected Digest: sha256:6ebf8ae16f25ae0b0e7241ec6105248300f21b92852a9627bfead075b2099625)
+2026-12-28T11:55:32.1551542Z Redirecting to blob download url: https://productionresultssa32.blob.core.windows.net/actions-results/32b39c69-c565-4e1d-9ee9-b2472919ff67/workflow-job-run-a5799965-6e8a-57b8-875c-4b71accd0805/artifacts/d4f0bc5a29de06b510f9aa428f1eedba926012b591fef7a518e776a7c9bd1824.zip
+2026-12-28T11:55:32.1552235Z Starting download of artifact to: /tmp/gh-aw
+2026-12-28T11:55:32.2050052Z Redirecting to blob download url: https://productionresultssa32.blob.core.windows.net/actions-results/32b39c69-c565-4e1d-9ee9-b2472919ff67/workflow-job-run-a5799965-6e8a-57b8-875c-4b71accd0805/artifacts/daa0da78a4f899948f184de1c2267d4cff63de5d280692a88333f56508605a86.zip
+2026-12-28T11:55:32.2050715Z Starting download of artifact to: /tmp/gh-aw
+2026-12-28T11:55:32.2591103Z (node:4906) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-28T11:55:32.2591805Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-28T11:55:32.3047652Z SHA256 digest of downloaded artifact is 6ebf8ae16f25ae0b0e7241ec6105248300f21b92852a9627bfead075b2099625
+2026-12-28T11:55:32.3048260Z Artifact download completed successfully.
+2026-12-28T11:55:32.3050565Z SHA256 digest of downloaded artifact is dd45cf78e6e57d65000e691517600f1b18ed0cfdb6d7b6f5ead17da1e6484bf7
+2026-12-28T11:55:32.3051092Z Artifact download completed successfully.
+2026-12-28T11:55:32.3051498Z Total of 2 artifact(s) downloaded
+2026-12-28T11:55:32.3054040Z Download artifact has finished successfully

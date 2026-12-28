@@ -1,0 +1,1320 @@
+﻿2026-12-28T11:55:41.2907874Z Current runner version: '2.338.2'
+2026-12-28T11:55:41.2932910Z ##[group]Runner Image Provisioner
+2026-12-28T11:55:41.2933888Z Hosted Compute Agent
+2026-12-28T11:55:41.2934444Z Version: 20261207.648
+2026-12-28T11:55:41.2935031Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-28T11:55:41.2935767Z Build Date: 2026-12-07T12:11:09Z
+2026-12-28T11:55:41.2936420Z Worker ID: {c0720418-7792-4a4b-8743-2bfc45e7610e}
+2026-12-28T11:55:41.2937112Z Region: eastus
+2026-12-28T11:55:41.2937623Z Cloud: Azure
+2026-12-28T11:55:41.2938322Z ##[endgroup]
+2026-12-28T11:55:41.2939786Z ##[group]VM Image
+2026-12-28T11:55:41.2940383Z - OS: Linux (x64)
+2026-12-28T11:55:41.2940970Z - Source: Docker
+2026-12-28T11:55:41.2941903Z - Name: ubuntu:24.04
+2026-12-28T11:55:41.2942451Z - Version: 20261213.83.1
+2026-12-28T11:55:41.2943055Z ##[endgroup]
+2026-12-28T11:55:41.2944436Z ##[group]GITHUB_TOKEN Permissions
+2026-12-28T11:55:41.2946379Z Actions: read
+2026-12-28T11:55:41.2946956Z Checks: read
+2026-12-28T11:55:41.2947711Z Contents: write
+2026-12-28T11:55:41.2948321Z Issues: write
+2026-12-28T11:55:41.2948878Z Metadata: read
+2026-12-28T11:55:41.2949415Z PullRequests: write
+2026-12-28T11:55:41.2949948Z ##[endgroup]
+2026-12-28T11:55:41.2952654Z Secret source: Actions
+2026-12-28T11:55:41.2953552Z Cache mode: write
+2026-12-28T11:55:41.2954295Z Prepare workflow directory
+2026-12-28T11:55:41.3680552Z Prepare all required actions
+2026-12-28T11:55:41.3752741Z Getting action download info
+2026-12-28T11:55:41.8240649Z Download action repository 'github/gh-aw-actions@77d9990c6365a3aec005be071518ac236abafce5' (SHA:77d9990c6365a3aec005be071518ac236abafce5)
+2026-12-28T11:55:42.6492543Z Download action repository 'actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333' (SHA:9000827ccba6bdab643e8b6fd33ac0654aef8333)
+2026-12-28T11:55:42.8052614Z Download action repository 'actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3' (SHA:3a2844b7e9c422d3c10d287c895573f7108da1b3)
+2026-12-28T11:55:42.9144594Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-28T11:55:43.3269268Z Complete job name: conclusion
+2026-12-28T11:55:43.4076238Z ##[group]Run github/gh-aw-actions/setup@77d9990c6365a3aec005be071518ac236abafce5
+2026-12-28T11:55:43.4077435Z with:
+2026-12-28T11:55:43.4078303Z   destination: /home/runner/work/_temp/gh-aw/actions
+2026-12-28T11:55:43.4080163Z   job-name: conclusion
+2026-12-28T11:55:43.4080730Z   trace-id: 836c1a7bd0fdd991f627da8df8a81364
+2026-12-28T11:55:43.4081613Z   parent-span-id: 991a5d3eb3556258
+2026-12-28T11:55:43.4082167Z   safe-output-artifact-client: false
+2026-12-28T11:55:43.4083032Z env:
+2026-12-28T11:55:43.4083460Z   OTEL_EXPORTER_OTLP_ENDPOINT: 
+2026-12-28T11:55:43.4083985Z   OTEL_EXPORTER_OTLP_PROTOCOL: 
+2026-12-28T11:55:43.4084482Z   GH_AW_OTEL_METRICS: true
+2026-12-28T11:55:43.4084996Z   OTEL_SERVICE_NAME: gh-aw.update-github-info
+2026-12-28T11:55:43.4086422Z   OTEL_RESOURCE_ATTRIBUTES: gh-aw.workflow.name=update-github-info,gh-aw.repository=amandudi/ai-workflow-practice,gh-aw.run.id=52289191556,github.run_id=52289191556,gh-aw.engine.id=copilot
+2026-12-28T11:55:43.4087849Z   OTEL_EXPORTER_OTLP_HEADERS: 
+2026-12-28T11:55:43.4088347Z   GH_AW_OTLP_LOGS_ENABLED: 
+2026-12-28T11:55:43.4088824Z   GH_AW_OTLP_LOGS_MAX_BYTES: 
+2026-12-28T11:55:43.4089352Z   GH_AW_OTLP_ENDPOINTS: [{"url":"","headers":""}]
+2026-12-28T11:55:43.4089930Z   GH_AW_OTLP_IF_MISSING: ignore
+2026-12-28T11:55:43.4090971Z   GH_AW_JOB_DISPLAY_NAMES: {"activation":"activation","agent":"agent","conclusion":"conclusion","detection":"detection","safe_outputs":"safe_outputs"}
+2026-12-28T11:55:43.4092874Z   GH_AW_JOB_RESULTS: {"activation":{"result":"success"},"agent":{"result":"failure"},"detection":{"result":"success"},"safe_outputs":{"result":"success"}}
+2026-12-28T11:55:43.4094304Z   GH_AW_JOB_TIMING_ELIGIBLE: {"activation":true,"agent":true,"conclusion":true,"detection":true,"safe_outputs":true}
+2026-12-28T11:55:43.4095219Z   GH_AW_RUNTIME_FEATURES: 
+2026-12-28T11:55:43.4095989Z   GH_AW_SETUP_WORKFLOW_NAME: update-github-info
+2026-12-28T11:55:43.4097035Z   GH_AW_CURRENT_WORKFLOW_REF: amandudi/ai-workflow-practice/.github/workflows/update-github-info.lock.yml@refs/heads/main
+2026-12-28T11:55:43.4098031Z   GH_AW_INFO_VERSION: 1.0.113
+2026-12-28T11:55:43.4098529Z   GH_AW_INFO_AWF_VERSION: v0.29.23
+2026-12-28T11:55:43.4099036Z   GH_AW_INFO_ENGINE_ID: copilot
+2026-12-28T11:55:43.4099539Z   GH_AW_SETUP_AW_CONTEXT: 
+2026-12-28T11:55:43.4099996Z ##[endgroup]
+2026-12-28T11:55:45.8129292Z Successfully copied 842 files to /home/runner/work/_temp/gh-aw/actions
+2026-12-28T11:55:45.8190525Z ##[group]Runtime TLS inventory (not a trust-store attestation)
+2026-12-28T11:55:45.8740708Z curl 8.5.0 (x86_64-pc-linux-gnu) libcurl/8.5.0 OpenSSL/3.0.13 zlib/1.3 brotli/1.1.0 zstd/1.5.5 libidn2/2.3.7 libpsl/0.21.2 (+libidn2/2.3.7) libssh/0.10.6/openssl/zlib nghttp2/1.59.0 librtmp/2.3 OpenLDAP/2.6.10
+2026-12-28T11:55:46.0848831Z Node v24.24.0; OpenSSL 3.5.10
+2026-12-28T11:55:46.0910478Z Go: unavailable; binary build-toolchain inspection unavailable
+2026-12-28T11:55:46.0915416Z Python/certifi: not inspected by shell setup; record each client's interpreter, TLS backend and selected CA bundle separately.
+2026-12-28T11:55:46.0916669Z Container, proxy and MCP trust stores require separate image/vendor evidence.
+2026-12-28T11:55:46.0917602Z Browser updates and successful HTTPS connections do not attest CA distrust.
+2026-12-28T11:55:46.0919103Z ##[endgroup]
+2026-12-28T11:55:46.4637081Z Successfully copied 152 mcp-scripts files to /home/runner/work/_temp/gh-aw/mcp-scripts
+2026-12-28T11:55:46.6863331Z Successfully copied 198 safe-outputs files to /home/runner/work/_temp/gh-aw/safeoutputs
+2026-12-28T11:55:46.7673953Z [info] [otlp] INPUT_TRACE_ID=836c1a7bd0fdd991f627da8df8a81364 (will reuse activation trace)
+2026-12-28T11:55:46.7679955Z [info] [otlp] INPUT_PARENT_SPAN_ID=991a5d3eb3556258 (will parent setup span)
+2026-12-28T11:55:46.7693846Z [info] [otlp] no OTLP endpoints have usable credentials, skipping setup span
+2026-12-28T11:55:46.7736446Z [info] [otlp] resolved trace-id=836c1a7bd0fdd991f627da8df8a81364
+2026-12-28T11:55:46.7743173Z [info] [otlp] trace-id=836c1a7bd0fdd991f627da8df8a81364 written to GITHUB_OUTPUT
+2026-12-28T11:55:46.7747494Z [info] [otlp] span-id=a822cd57b3947e00 written to GITHUB_OUTPUT
+2026-12-28T11:55:46.7751484Z [info] [otlp] parent-span-id=991a5d3eb3556258 written to GITHUB_OUTPUT
+2026-12-28T11:55:46.7756853Z [info] [otlp] GITHUB_AW_OTEL_TRACE_ID written to GITHUB_ENV
+2026-12-28T11:55:46.7766433Z [info] [otlp] GITHUB_AW_OTEL_PARENT_SPAN_ID written to GITHUB_ENV
+2026-12-28T11:55:46.7774471Z [info] [otlp] GITHUB_AW_OTEL_JOB_START_MS written to GITHUB_ENV
+2026-12-28T11:55:46.8151764Z ##[group]Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+2026-12-28T11:55:46.8152596Z with:
+2026-12-28T11:55:46.8153030Z   pattern: {agent,agent-output-fallback}
+2026-12-28T11:55:46.8153586Z   merge-multiple: true
+2026-12-28T11:55:46.8154023Z   path: /tmp/gh-aw/
+2026-12-28T11:55:46.8154488Z   repository: amandudi/ai-workflow-practice
+2026-12-28T11:55:46.8155057Z   run-id: 52289191556
+2026-12-28T11:55:46.8155497Z   skip-decompress: false
+2026-12-28T11:55:46.8155959Z   digest-mismatch: error
+2026-12-28T11:55:46.8156391Z env:
+2026-12-28T11:55:46.8156776Z   OTEL_EXPORTER_OTLP_ENDPOINT: 
+2026-12-28T11:55:46.8157271Z   OTEL_EXPORTER_OTLP_PROTOCOL: 
+2026-12-28T11:55:46.8157753Z   GH_AW_OTEL_METRICS: true
+2026-12-28T11:55:46.8158275Z   OTEL_SERVICE_NAME: gh-aw.update-github-info
+2026-12-28T11:55:46.8159725Z   OTEL_RESOURCE_ATTRIBUTES: gh-aw.workflow.name=update-github-info,gh-aw.repository=amandudi/ai-workflow-practice,gh-aw.run.id=52289191556,github.run_id=52289191556,gh-aw.engine.id=copilot
+2026-12-28T11:55:46.8161323Z   OTEL_EXPORTER_OTLP_HEADERS: 
+2026-12-28T11:55:46.8161829Z   GH_AW_OTLP_LOGS_ENABLED: 
+2026-12-28T11:55:46.8162315Z   GH_AW_OTLP_LOGS_MAX_BYTES: 
+2026-12-28T11:55:46.8162840Z   GH_AW_OTLP_ENDPOINTS: [{"url":"","headers":""}]
+2026-12-28T11:55:46.8163415Z   GH_AW_OTLP_IF_MISSING: ignore
+2026-12-28T11:55:46.8164634Z   GH_AW_JOB_DISPLAY_NAMES: {"activation":"activation","agent":"agent","conclusion":"conclusion","detection":"detection","safe_outputs":"safe_outputs"}
+2026-12-28T11:55:46.8166233Z   GH_AW_JOB_RESULTS: {"activation":{"result":"success"},"agent":{"result":"failure"},"detection":{"result":"success"},"safe_outputs":{"result":"success"}}
+2026-12-28T11:55:46.8167674Z   GH_AW_JOB_TIMING_ELIGIBLE: {"activation":true,"agent":true,"conclusion":true,"detection":true,"safe_outputs":true}
+2026-12-28T11:55:46.8168768Z   GH_AW_RUNTIME_FEATURES: 
+2026-12-28T11:55:46.8169447Z   GH_AW_NODE: /home/runner/actions-runner/cached/2.338.2/externals/node24/bin/node
+2026-12-28T11:55:46.8170281Z   GITHUB_AW_OTEL_TRACE_ID: 836c1a7bd0fdd991f627da8df8a81364
+2026-12-28T11:55:46.8170953Z   GITHUB_AW_OTEL_PARENT_SPAN_ID: a822cd57b3947e00
+2026-12-28T11:55:46.8171775Z   GITHUB_AW_OTEL_JOB_START_MS: 1798458946777
+2026-12-28T11:55:46.8172302Z ##[endgroup]
+2026-12-28T11:55:47.5289818Z (node:2551) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-28T11:55:47.5304792Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-28T11:55:47.5306748Z Found 5 artifact(s)
+2026-12-28T11:55:47.5307582Z Filtering artifacts by pattern '{agent,agent-output-fallback}'
+2026-12-28T11:55:47.5308559Z Preparing to download the following artifacts:
+2026-12-28T11:55:47.5310510Z - agent (ID: 18048535042, Size: 109943, Expected Digest: sha256:dd45cf78e6e57d65000e691517600f1b18ed0cfdb6d7b6f5ead17da1e6484bf7)
+2026-12-28T11:55:47.5312435Z - agent-output-fallback (ID: 18046532950, Size: 1713, Expected Digest: sha256:6ebf8ae16f25ae0b0e7241ec6105248300f21b92852a9627bfead075b2099625)
+2026-12-28T11:55:47.5397309Z Redirecting to blob download url: https://productionresultssa32.blob.core.windows.net/actions-results/32b39c69-c565-4e1d-9ee9-b2472919ff67/workflow-job-run-a5799965-6e8a-57b8-875c-4b71accd0805/artifacts/d4f0bc5a29de06b510f9aa428f1eedba926012b591fef7a518e776a7c9bd1824.zip
+2026-12-28T11:55:47.5399359Z Starting download of artifact to: /tmp/gh-aw
+2026-12-28T11:55:47.5403971Z Redirecting to blob download url: https://productionresultssa32.blob.core.windows.net/actions-results/32b39c69-c565-4e1d-9ee9-b2472919ff67/workflow-job-run-a5799965-6e8a-57b8-875c-4b71accd0805/artifacts/daa0da78a4f899948f184de1c2267d4cff63de5d280692a88333f56508605a86.zip
+2026-12-28T11:55:47.5405966Z Starting download of artifact to: /tmp/gh-aw
+2026-12-28T11:55:47.6197361Z SHA256 digest of downloaded artifact is 6ebf8ae16f25ae0b0e7241ec6105248300f21b92852a9627bfead075b2099625
+2026-12-28T11:55:47.6198598Z Artifact download completed successfully.
+2026-12-28T11:55:47.6199584Z SHA256 digest of downloaded artifact is dd45cf78e6e57d65000e691517600f1b18ed0cfdb6d7b6f5ead17da1e6484bf7
+2026-12-28T11:55:47.6200579Z Artifact download completed successfully.
+2026-12-28T11:55:47.6201872Z Total of 2 artifact(s) downloaded
+2026-12-28T11:55:47.6202505Z Download artifact has finished successfully
+2026-12-28T11:55:47.6434029Z ##[group]Run mkdir -p /tmp/gh-aw/
+2026-12-28T11:55:47.6434714Z [36;1mmkdir -p /tmp/gh-aw/[0m
+2026-12-28T11:55:47.6435326Z [36;1mfind "/tmp/gh-aw/" -type f -print[0m
+2026-12-28T11:55:47.6436025Z [36;1mif [ -f "/tmp/gh-aw/agent_output.json" ]; then[0m
+2026-12-28T11:55:47.6436908Z [36;1m  echo "GH_AW_AGENT_OUTPUT=/tmp/gh-aw/agent_output.json" >> "$GITHUB_OUTPUT"[0m
+2026-12-28T11:55:47.6437678Z [36;1mfi[0m
+2026-12-28T11:55:47.6448942Z shell: /usr/bin/bash -e {0}
+2026-12-28T11:55:47.6449500Z env:
+2026-12-28T11:55:47.6449957Z   OTEL_EXPORTER_OTLP_ENDPOINT: 
+2026-12-28T11:55:47.6450497Z   OTEL_EXPORTER_OTLP_PROTOCOL: 
+2026-12-28T11:55:47.6451403Z   GH_AW_OTEL_METRICS: true
+2026-12-28T11:55:47.6451987Z   OTEL_SERVICE_NAME: gh-aw.update-github-info
+2026-12-28T11:55:47.6453464Z   OTEL_RESOURCE_ATTRIBUTES: gh-aw.workflow.name=update-github-info,gh-aw.repository=amandudi/ai-workflow-practice,gh-aw.run.id=52289191556,github.run_id=52289191556,gh-aw.engine.id=copilot
+2026-12-28T11:55:47.6455148Z   OTEL_EXPORTER_OTLP_HEADERS: 
+2026-12-28T11:55:47.6455680Z   GH_AW_OTLP_LOGS_ENABLED: 
+2026-12-28T11:55:47.6456204Z   GH_AW_OTLP_LOGS_MAX_BYTES: 
+2026-12-28T11:55:47.6456772Z   GH_AW_OTLP_ENDPOINTS: [{"url":"","headers":""}]
+2026-12-28T11:55:47.6457392Z   GH_AW_OTLP_IF_MISSING: ignore
+2026-12-28T11:55:47.6458495Z   GH_AW_JOB_DISPLAY_NAMES: {"activation":"activation","agent":"agent","conclusion":"conclusion","detection":"detection","safe_outputs":"safe_outputs"}
+2026-12-28T11:55:47.6460148Z   GH_AW_JOB_RESULTS: {"activation":{"result":"success"},"agent":{"result":"failure"},"detection":{"result":"success"},"safe_outputs":{"result":"success"}}
+2026-12-28T11:55:47.6461911Z   GH_AW_JOB_TIMING_ELIGIBLE: {"activation":true,"agent":true,"conclusion":true,"detection":true,"safe_outputs":true}
+2026-12-28T11:55:47.6462868Z   GH_AW_RUNTIME_FEATURES: 
+2026-12-28T11:55:47.6463586Z   GH_AW_NODE: /home/runner/actions-runner/cached/2.338.2/externals/node24/bin/node
+2026-12-28T11:55:47.6464468Z   GITHUB_AW_OTEL_TRACE_ID: 836c1a7bd0fdd991f627da8df8a81364
+2026-12-28T11:55:47.6465172Z   GITHUB_AW_OTEL_PARENT_SPAN_ID: a822cd57b3947e00
+2026-12-28T11:55:47.6465818Z   GITHUB_AW_OTEL_JOB_START_MS: 1798458946777
+2026-12-28T11:55:47.6466378Z ##[endgroup]
+2026-12-28T11:55:47.6567556Z /tmp/gh-aw/agent-stdio.log
+2026-12-28T11:55:47.6573327Z /tmp/gh-aw/pre-agent-audit.txt
+2026-12-28T11:55:47.6574919Z /tmp/gh-aw/aw-prompts/system.txt
+2026-12-28T11:55:47.6575521Z /tmp/gh-aw/aw-prompts/prompt.txt
+2026-12-28T11:55:47.6576085Z /tmp/gh-aw/aw-prompts/user.txt
+2026-12-28T11:55:47.6576631Z /tmp/gh-aw/otel-metrics.jsonl
+2026-12-28T11:55:47.6577173Z /tmp/gh-aw/agent_execution_exit_code.txt
+2026-12-28T11:55:47.6577749Z /tmp/gh-aw/agent-session.jsonl
+2026-12-28T11:55:47.6578262Z /tmp/gh-aw/otel.jsonl
+2026-12-28T11:55:47.6578741Z /tmp/gh-aw/awf-config.json
+2026-12-28T11:55:47.6579253Z /tmp/gh-aw/github_rate_limits.jsonl
+2026-12-28T11:55:47.6579802Z /tmp/gh-aw/runtime/aw_info.json
+2026-12-28T11:55:47.6580391Z /tmp/gh-aw/sandbox/firewall/awf-reflect.json
+2026-12-28T11:55:47.6581606Z /tmp/gh-aw/sandbox/firewall/logs/access.log
+2026-12-28T11:55:47.6582454Z /tmp/gh-aw/sandbox/firewall/logs/cache.log
+2026-12-28T11:55:47.6583123Z /tmp/gh-aw/sandbox/firewall/logs/audit.jsonl
+2026-12-28T11:55:47.6583842Z /tmp/gh-aw/sandbox/firewall/logs/api-proxy-logs/models.json
+2026-12-28T11:55:47.6584701Z /tmp/gh-aw/sandbox/firewall/logs/api-proxy-logs/harness-observation.json
+2026-12-28T11:55:47.6585664Z /tmp/gh-aw/sandbox/firewall/logs/api-proxy-logs/agent-runtime/started-at-ms
+2026-12-28T11:55:47.6587083Z /tmp/gh-aw/sandbox/firewall/logs/api-proxy-logs/token-usage.jsonl
+2026-12-28T11:55:47.6587882Z /tmp/gh-aw/sandbox/firewall/audit/sensitive-paths.json
+2026-12-28T11:55:47.6588652Z /tmp/gh-aw/sandbox/firewall/audit/policy-manifest.json
+2026-12-28T11:55:47.6589391Z /tmp/gh-aw/sandbox/firewall/audit/image-manifest.json
+2026-12-28T11:55:47.6590123Z /tmp/gh-aw/sandbox/firewall/audit/awf-resolved-config.json
+2026-12-28T11:55:47.6591550Z /tmp/gh-aw/sandbox/firewall/audit/docker-compose.redacted.yml
+2026-12-28T11:55:47.6592368Z /tmp/gh-aw/sandbox/firewall/audit/squid.conf
+2026-12-28T11:55:47.6592976Z /tmp/gh-aw/agent_execution.json
+2026-12-28T11:55:47.6593515Z /tmp/gh-aw/agent_output.json
+2026-12-28T11:55:47.6594062Z /tmp/gh-aw/agent/model-resolution.json
+2026-12-28T11:55:47.6594635Z /tmp/gh-aw/agent/harness_retry.json
+2026-12-28T11:55:47.6595196Z /tmp/gh-aw/agent-errors.jsonl
+2026-12-28T11:55:47.6595728Z /tmp/gh-aw/mcp-logs/safeoutputs.log
+2026-12-28T11:55:47.6596284Z /tmp/gh-aw/mcp-logs/gateway.md
+2026-12-28T11:55:47.6596824Z /tmp/gh-aw/mcp-logs/rpc-messages.jsonl
+2026-12-28T11:55:47.6597413Z /tmp/gh-aw/mcp-logs/runtime-container.json
+2026-12-28T11:55:47.6598036Z /tmp/gh-aw/mcp-logs/observed-url-domains.json
+2026-12-28T11:55:47.6598640Z /tmp/gh-aw/mcp-logs/github.log
+2026-12-28T11:55:47.6599159Z /tmp/gh-aw/mcp-logs/tools.json
+2026-12-28T11:55:47.6599696Z /tmp/gh-aw/mcp-logs/mcp-gateway.log
+2026-12-28T11:55:47.6600259Z /tmp/gh-aw/mcp-logs/configuration.jsonl
+2026-12-28T11:55:47.6600971Z /tmp/gh-aw/skill_inventory.json
+2026-12-28T11:55:47.6697645Z ##[group]Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+2026-12-28T11:55:47.6698473Z with:
+2026-12-28T11:55:47.6698884Z   name: info
+2026-12-28T11:55:47.6699324Z   path: /tmp/gh-aw/
+2026-12-28T11:55:47.6699795Z   merge-multiple: false
+2026-12-28T11:55:47.6700316Z   repository: amandudi/ai-workflow-practice
+2026-12-28T11:55:47.6700897Z   run-id: 52289191556
+2026-12-28T11:55:47.6701697Z   skip-decompress: false
+2026-12-28T11:55:47.6702204Z   digest-mismatch: error
+2026-12-28T11:55:47.6702670Z env:
+2026-12-28T11:55:47.6703099Z   OTEL_EXPORTER_OTLP_ENDPOINT: 
+2026-12-28T11:55:47.6703626Z   OTEL_EXPORTER_OTLP_PROTOCOL: 
+2026-12-28T11:55:47.6704154Z   GH_AW_OTEL_METRICS: true
+2026-12-28T11:55:47.6704697Z   OTEL_SERVICE_NAME: gh-aw.update-github-info
+2026-12-28T11:55:47.6706185Z   OTEL_RESOURCE_ATTRIBUTES: gh-aw.workflow.name=update-github-info,gh-aw.repository=amandudi/ai-workflow-practice,gh-aw.run.id=52289191556,github.run_id=52289191556,gh-aw.engine.id=copilot
+2026-12-28T11:55:47.6707606Z   OTEL_EXPORTER_OTLP_HEADERS: 
+2026-12-28T11:55:47.6708127Z   GH_AW_OTLP_LOGS_ENABLED: 
+2026-12-28T11:55:47.6708626Z   GH_AW_OTLP_LOGS_MAX_BYTES: 
+2026-12-28T11:55:47.6709184Z   GH_AW_OTLP_ENDPOINTS: [{"url":"","headers":""}]
+2026-12-28T11:55:47.6709799Z   GH_AW_OTLP_IF_MISSING: ignore
+2026-12-28T11:55:47.6710864Z   GH_AW_JOB_DISPLAY_NAMES: {"activation":"activation","agent":"agent","conclusion":"conclusion","detection":"detection","safe_outputs":"safe_outputs"}
+2026-12-28T11:55:47.6712739Z   GH_AW_JOB_RESULTS: {"activation":{"result":"success"},"agent":{"result":"failure"},"detection":{"result":"success"},"safe_outputs":{"result":"success"}}
+2026-12-28T11:55:47.6714217Z   GH_AW_JOB_TIMING_ELIGIBLE: {"activation":true,"agent":true,"conclusion":true,"detection":true,"safe_outputs":true}
+2026-12-28T11:55:47.6715165Z   GH_AW_RUNTIME_FEATURES: 
+2026-12-28T11:55:47.6715877Z   GH_AW_NODE: /home/runner/actions-runner/cached/2.338.2/externals/node24/bin/node
+2026-12-28T11:55:47.6716756Z   GITHUB_AW_OTEL_TRACE_ID: 836c1a7bd0fdd991f627da8df8a81364
+2026-12-28T11:55:47.6717462Z   GITHUB_AW_OTEL_PARENT_SPAN_ID: a822cd57b3947e00
+2026-12-28T11:55:47.6718084Z   GITHUB_AW_OTEL_JOB_START_MS: 1798458946777
+2026-12-28T11:55:47.6718654Z ##[endgroup]
+2026-12-28T11:55:47.8563217Z Downloading single artifact
+2026-12-28T11:55:48.2071999Z (node:2566) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-28T11:55:48.2087526Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-28T11:55:48.2174336Z Preparing to download the following artifacts:
+2026-12-28T11:55:48.2175482Z - info (ID: 18046973637, Size: 825, Expected Digest: sha256:99e603ade79d70815294f9963ffc286bd1fbf80d7ecf4d97c5e087235954b1a1)
+2026-12-28T11:55:48.2183684Z Redirecting to blob download url: https://productionresultssa32.blob.core.windows.net/actions-results/32b39c69-c565-4e1d-9ee9-b2472919ff67/workflow-job-run-ea1bd000-7999-5ff4-b2a7-c0eedbca3db3/artifacts/06271baf49532c879aa3c58b48671884bcc858f09197412d682750496c33e1e1.zip
+2026-12-28T11:55:48.2188043Z Starting download of artifact to: /tmp/gh-aw
+2026-12-28T11:55:48.2226702Z SHA256 digest of downloaded artifact is 99e603ade79d70815294f9963ffc286bd1fbf80d7ecf4d97c5e087235954b1a1
+2026-12-28T11:55:48.2232320Z Artifact download completed successfully.
+2026-12-28T11:55:48.2236556Z Total of 1 artifact(s) downloaded
+2026-12-28T11:55:48.2245898Z Download artifact has finished successfully
+2026-12-28T11:55:48.2368517Z ##[group]Run if [ -f /tmp/gh-aw/runtime/aw_info.json ]; then cp /tmp/gh-aw/runtime/aw_info.json /tmp/gh-aw/aw_info.json; fi
+2026-12-28T11:55:48.2370019Z [36;1mif [ -f /tmp/gh-aw/runtime/aw_info.json ]; then cp /tmp/gh-aw/runtime/aw_info.json /tmp/gh-aw/aw_info.json; fi[0m
+2026-12-28T11:55:48.2377549Z shell: /usr/bin/bash -e {0}
+2026-12-28T11:55:48.2378322Z env:
+2026-12-28T11:55:48.2378767Z   OTEL_EXPORTER_OTLP_ENDPOINT: 
+2026-12-28T11:55:48.2379323Z   OTEL_EXPORTER_OTLP_PROTOCOL: 
+2026-12-28T11:55:48.2379870Z   GH_AW_OTEL_METRICS: true
+2026-12-28T11:55:48.2380422Z   OTEL_SERVICE_NAME: gh-aw.update-github-info
+2026-12-28T11:55:48.2382239Z   OTEL_RESOURCE_ATTRIBUTES: gh-aw.workflow.name=update-github-info,gh-aw.repository=amandudi/ai-workflow-practice,gh-aw.run.id=52289191556,github.run_id=52289191556,gh-aw.engine.id=copilot
+2026-12-28T11:55:48.2383680Z   OTEL_EXPORTER_OTLP_HEADERS: 
+2026-12-28T11:55:48.2384221Z   GH_AW_OTLP_LOGS_ENABLED: 
+2026-12-28T11:55:48.2384822Z   GH_AW_OTLP_LOGS_MAX_BYTES: 
+2026-12-28T11:55:48.2385406Z   GH_AW_OTLP_ENDPOINTS: [{"url":"","headers":""}]
+2026-12-28T11:55:48.2386031Z   GH_AW_OTLP_IF_MISSING: ignore
+2026-12-28T11:55:48.2387128Z   GH_AW_JOB_DISPLAY_NAMES: {"activation":"activation","agent":"agent","conclusion":"conclusion","detection":"detection","safe_outputs":"safe_outputs"}
+2026-12-28T11:55:48.2388791Z   GH_AW_JOB_RESULTS: {"activation":{"result":"success"},"agent":{"result":"failure"},"detection":{"result":"success"},"safe_outputs":{"result":"success"}}
+2026-12-28T11:55:48.2390289Z   GH_AW_JOB_TIMING_ELIGIBLE: {"activation":true,"agent":true,"conclusion":true,"detection":true,"safe_outputs":true}
+2026-12-28T11:55:48.2391465Z   GH_AW_RUNTIME_FEATURES: 
+2026-12-28T11:55:48.2392190Z   GH_AW_NODE: /home/runner/actions-runner/cached/2.338.2/externals/node24/bin/node
+2026-12-28T11:55:48.2393072Z   GITHUB_AW_OTEL_TRACE_ID: 836c1a7bd0fdd991f627da8df8a81364
+2026-12-28T11:55:48.2393805Z   GITHUB_AW_OTEL_PARENT_SPAN_ID: a822cd57b3947e00
+2026-12-28T11:55:48.2394463Z   GITHUB_AW_OTEL_JOB_START_MS: 1798458946777
+2026-12-28T11:55:48.2395041Z ##[endgroup]
+2026-12-28T11:55:48.2502428Z ##[group]Run echo "::warning::Threat detection produced no security verdict. Review the detection job logs before trusting the agent outputs."
+2026-12-28T11:55:48.2504220Z [36;1mecho "::warning::Threat detection produced no security verdict. Review the detection job logs before trusting the agent outputs."[0m
+2026-12-28T11:55:48.2510418Z shell: /usr/bin/bash -e {0}
+2026-12-28T11:55:48.2510947Z env:
+2026-12-28T11:55:48.2511773Z   OTEL_EXPORTER_OTLP_ENDPOINT: 
+2026-12-28T11:55:48.2512338Z   OTEL_EXPORTER_OTLP_PROTOCOL: 
+2026-12-28T11:55:48.2512881Z   GH_AW_OTEL_METRICS: true
+2026-12-28T11:55:48.2513440Z   OTEL_SERVICE_NAME: gh-aw.update-github-info
+2026-12-28T11:55:48.2514925Z   OTEL_RESOURCE_ATTRIBUTES: gh-aw.workflow.name=update-github-info,gh-aw.repository=amandudi/ai-workflow-practice,gh-aw.run.id=52289191556,github.run_id=52289191556,gh-aw.engine.id=copilot
+2026-12-28T11:55:48.2516336Z   OTEL_EXPORTER_OTLP_HEADERS: 
+2026-12-28T11:55:48.2516872Z   GH_AW_OTLP_LOGS_ENABLED: 
+2026-12-28T11:55:48.2517415Z   GH_AW_OTLP_LOGS_MAX_BYTES: 
+2026-12-28T11:55:48.2517988Z   GH_AW_OTLP_ENDPOINTS: [{"url":"","headers":""}]
+2026-12-28T11:55:48.2518614Z   GH_AW_OTLP_IF_MISSING: ignore
+2026-12-28T11:55:48.2519712Z   GH_AW_JOB_DISPLAY_NAMES: {"activation":"activation","agent":"agent","conclusion":"conclusion","detection":"detection","safe_outputs":"safe_outputs"}
+2026-12-28T11:55:48.2521592Z   GH_AW_JOB_RESULTS: {"activation":{"result":"success"},"agent":{"result":"failure"},"detection":{"result":"success"},"safe_outputs":{"result":"success"}}
+2026-12-28T11:55:48.2523090Z   GH_AW_JOB_TIMING_ELIGIBLE: {"activation":true,"agent":true,"conclusion":true,"detection":true,"safe_outputs":true}
+2026-12-28T11:55:48.2524065Z   GH_AW_RUNTIME_FEATURES: 
+2026-12-28T11:55:48.2524799Z   GH_AW_NODE: /home/runner/actions-runner/cached/2.338.2/externals/node24/bin/node
+2026-12-28T11:55:48.2525691Z   GITHUB_AW_OTEL_TRACE_ID: 836c1a7bd0fdd991f627da8df8a81364
+2026-12-28T11:55:48.2526420Z   GITHUB_AW_OTEL_PARENT_SPAN_ID: a822cd57b3947e00
+2026-12-28T11:55:48.2527061Z   GITHUB_AW_OTEL_JOB_START_MS: 1798458946777
+2026-12-28T11:55:48.2527631Z ##[endgroup]
+2026-12-28T11:55:48.2574918Z ##[warning]Threat detection produced no security verdict. Review the detection job logs before trusting the agent outputs.
+2026-12-28T11:55:48.2712132Z ##[group]Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+2026-12-28T11:55:48.2713007Z with:
+2026-12-28T11:55:48.2713435Z   name: detection
+2026-12-28T11:55:48.2713923Z   path: /tmp/gh-aw/threat-detection/
+2026-12-28T11:55:48.2714499Z   merge-multiple: false
+2026-12-28T11:55:48.2715027Z   repository: amandudi/ai-workflow-practice
+2026-12-28T11:55:48.2715612Z   run-id: 52289191556
+2026-12-28T11:55:48.2716098Z   skip-decompress: false
+2026-12-28T11:55:48.2716598Z   digest-mismatch: error
+2026-12-28T11:55:48.2717068Z env:
+2026-12-28T11:55:48.2717501Z   OTEL_EXPORTER_OTLP_ENDPOINT: 
+2026-12-28T11:55:48.2718038Z   OTEL_EXPORTER_OTLP_PROTOCOL: 
+2026-12-28T11:55:48.2718567Z   GH_AW_OTEL_METRICS: true
+2026-12-28T11:55:48.2719118Z   OTEL_SERVICE_NAME: gh-aw.update-github-info
+2026-12-28T11:55:48.2720615Z   OTEL_RESOURCE_ATTRIBUTES: gh-aw.workflow.name=update-github-info,gh-aw.repository=amandudi/ai-workflow-practice,gh-aw.run.id=52289191556,github.run_id=52289191556,gh-aw.engine.id=copilot
+2026-12-28T11:55:48.2722313Z   OTEL_EXPORTER_OTLP_HEADERS: 
+2026-12-28T11:55:48.2722860Z   GH_AW_OTLP_LOGS_ENABLED: 
+2026-12-28T11:55:48.2723365Z   GH_AW_OTLP_LOGS_MAX_BYTES: 
+2026-12-28T11:55:48.2723933Z   GH_AW_OTLP_ENDPOINTS: [{"url":"","headers":""}]
+2026-12-28T11:55:48.2724555Z   GH_AW_OTLP_IF_MISSING: ignore
+2026-12-28T11:55:48.2725640Z   GH_AW_JOB_DISPLAY_NAMES: {"activation":"activation","agent":"agent","conclusion":"conclusion","detection":"detection","safe_outputs":"safe_outputs"}
+2026-12-28T11:55:48.2728614Z   GH_AW_JOB_RESULTS: {"activation":{"result":"success"},"agent":{"result":"failure"},"detection":{"result":"success"},"safe_outputs":{"result":"success"}}
+2026-12-28T11:55:48.2730186Z   GH_AW_JOB_TIMING_ELIGIBLE: {"activation":true,"agent":true,"conclusion":true,"detection":true,"safe_outputs":true}
+2026-12-28T11:55:48.2731463Z   GH_AW_RUNTIME_FEATURES: 
+2026-12-28T11:55:48.2732209Z   GH_AW_NODE: /home/runner/actions-runner/cached/2.338.2/externals/node24/bin/node
+2026-12-28T11:55:48.2733114Z   GITHUB_AW_OTEL_TRACE_ID: 836c1a7bd0fdd991f627da8df8a81364
+2026-12-28T11:55:48.2733842Z   GITHUB_AW_OTEL_PARENT_SPAN_ID: a822cd57b3947e00
+2026-12-28T11:55:48.2734484Z   GITHUB_AW_OTEL_JOB_START_MS: 1798458946777
+2026-12-28T11:55:48.2735053Z ##[endgroup]
+2026-12-28T11:55:48.4538775Z Downloading single artifact
+2026-12-28T11:55:48.5654733Z ##[error]Unable to download artifact(s): Artifact not found for name: detection
+        Please ensure that your artifact is not expired and the artifact was uploaded using a compatible version of toolkit/upload-artifact.
+        For more information, visit the GitHub Artifacts FAQ: https://github.com/actions/toolkit/blob/main/packages/artifact/docs/faq.md
+2026-12-28T11:55:48.5809887Z ##[group]Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+2026-12-28T11:55:48.5810827Z with:
+2026-12-28T11:55:48.5811590Z   pattern: safe-outputs-items
+2026-12-28T11:55:48.5812306Z   merge-multiple: true
+2026-12-28T11:55:48.5812787Z   path: /tmp/gh-aw/
+2026-12-28T11:55:48.5813329Z   repository: amandudi/ai-workflow-practice
+2026-12-28T11:55:48.5813913Z   run-id: 52289191556
+2026-12-28T11:55:48.5814396Z   skip-decompress: false
+2026-12-28T11:55:48.5814899Z   digest-mismatch: error
+2026-12-28T11:55:48.5815373Z env:
+2026-12-28T11:55:48.5815807Z   OTEL_EXPORTER_OTLP_ENDPOINT: 
+2026-12-28T11:55:48.5816343Z   OTEL_EXPORTER_OTLP_PROTOCOL: 
+2026-12-28T11:55:48.5816863Z   GH_AW_OTEL_METRICS: true
+2026-12-28T11:55:48.5817411Z   OTEL_SERVICE_NAME: gh-aw.update-github-info
+2026-12-28T11:55:48.5818888Z   OTEL_RESOURCE_ATTRIBUTES: gh-aw.workflow.name=update-github-info,gh-aw.repository=amandudi/ai-workflow-practice,gh-aw.run.id=52289191556,github.run_id=52289191556,gh-aw.engine.id=copilot
+2026-12-28T11:55:48.5820324Z   OTEL_EXPORTER_OTLP_HEADERS: 
+2026-12-28T11:55:48.5820855Z   GH_AW_OTLP_LOGS_ENABLED: 
+2026-12-28T11:55:48.5821786Z   GH_AW_OTLP_LOGS_MAX_BYTES: 
+2026-12-28T11:55:48.5822363Z   GH_AW_OTLP_ENDPOINTS: [{"url":"","headers":""}]
+2026-12-28T11:55:48.5823158Z   GH_AW_OTLP_IF_MISSING: ignore
+2026-12-28T11:55:48.5824236Z   GH_AW_JOB_DISPLAY_NAMES: {"activation":"activation","agent":"agent","conclusion":"conclusion","detection":"detection","safe_outputs":"safe_outputs"}
+2026-12-28T11:55:48.5825896Z   GH_AW_JOB_RESULTS: {"activation":{"result":"success"},"agent":{"result":"failure"},"detection":{"result":"success"},"safe_outputs":{"result":"success"}}
+2026-12-28T11:55:48.5827424Z   GH_AW_JOB_TIMING_ELIGIBLE: {"activation":true,"agent":true,"conclusion":true,"detection":true,"safe_outputs":true}
+2026-12-28T11:55:48.5828927Z   GH_AW_RUNTIME_FEATURES: 
+2026-12-28T11:55:48.5829654Z   GH_AW_NODE: /home/runner/actions-runner/cached/2.338.2/externals/node24/bin/node
+2026-12-28T11:55:48.5830553Z   GITHUB_AW_OTEL_TRACE_ID: 836c1a7bd0fdd991f627da8df8a81364
+2026-12-28T11:55:48.5831473Z   GITHUB_AW_OTEL_PARENT_SPAN_ID: a822cd57b3947e00
+2026-12-28T11:55:48.5832119Z   GITHUB_AW_OTEL_JOB_START_MS: 1798458946777
+2026-12-28T11:55:48.5832688Z ##[endgroup]
+2026-12-28T11:55:48.8719258Z Found 5 artifact(s)
+2026-12-28T11:55:48.8726823Z Filtering artifacts by pattern 'safe-outputs-items'
+2026-12-28T11:55:48.8753374Z Preparing to download the following artifacts:
+2026-12-28T11:55:48.8758047Z - safe-outputs-items (ID: 18045784696, Size: 557, Expected Digest: sha256:22e5f539670c16ce7894327d907cc206bd3f2df89bc74c199eff535d71935205)
+2026-12-28T11:55:49.1448705Z (node:2595) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-28T11:55:49.1451900Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-28T11:55:49.1579316Z Redirecting to blob download url: https://productionresultssa32.blob.core.windows.net/actions-results/32b39c69-c565-4e1d-9ee9-b2472919ff67/workflow-job-run-8fadf6a5-3fa6-5893-9c72-e413994e4819/artifacts/140086647422da92f7ddc36c3ae296f3ebb1dfa20d074a5f6305bad1022cc591.zip
+2026-12-28T11:55:49.1582101Z Starting download of artifact to: /tmp/gh-aw
+2026-12-28T11:55:49.1584438Z SHA256 digest of downloaded artifact is 22e5f539670c16ce7894327d907cc206bd3f2df89bc74c199eff535d71935205
+2026-12-28T11:55:49.1585831Z Artifact download completed successfully.
+2026-12-28T11:55:49.1586462Z Total of 1 artifact(s) downloaded
+2026-12-28T11:55:49.1587058Z Download artifact has finished successfully
+2026-12-28T11:55:49.1633611Z ##[group]Run test ! -L /tmp/gh-aw
+2026-12-28T11:55:49.1634264Z [36;1mtest ! -L /tmp/gh-aw[0m
+2026-12-28T11:55:49.1634864Z [36;1mrm -rf -- /tmp/gh-aw/azure-broker[0m
+2026-12-28T11:55:49.1635674Z [36;1mtest ! -e /tmp/gh-aw/azure-broker && test ! -L /tmp/gh-aw/azure-broker[0m
+2026-12-28T11:55:49.1645186Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-28T11:55:49.1645885Z env:
+2026-12-28T11:55:49.1646340Z   OTEL_EXPORTER_OTLP_ENDPOINT: 
+2026-12-28T11:55:49.1646907Z   OTEL_EXPORTER_OTLP_PROTOCOL: 
+2026-12-28T11:55:49.1647476Z   GH_AW_OTEL_METRICS: true
+2026-12-28T11:55:49.1648100Z   OTEL_SERVICE_NAME: gh-aw.update-github-info
+2026-12-28T11:55:49.1649629Z   OTEL_RESOURCE_ATTRIBUTES: gh-aw.workflow.name=update-github-info,gh-aw.repository=amandudi/ai-workflow-practice,gh-aw.run.id=52289191556,github.run_id=52289191556,gh-aw.engine.id=copilot
+2026-12-28T11:55:49.1651349Z   OTEL_EXPORTER_OTLP_HEADERS: 
+2026-12-28T11:55:49.1651914Z   GH_AW_OTLP_LOGS_ENABLED: 
+2026-12-28T11:55:49.1652480Z   GH_AW_OTLP_LOGS_MAX_BYTES: 
+2026-12-28T11:55:49.1653070Z   GH_AW_OTLP_ENDPOINTS: [{"url":"","headers":""}]
+2026-12-28T11:55:49.1653716Z   GH_AW_OTLP_IF_MISSING: ignore
+2026-12-28T11:55:49.1654837Z   GH_AW_JOB_DISPLAY_NAMES: {"activation":"activation","agent":"agent","conclusion":"conclusion","detection":"detection","safe_outputs":"safe_outputs"}
+2026-12-28T11:55:49.1657387Z   GH_AW_JOB_RESULTS: {"activation":{"result":"success"},"agent":{"result":"failure"},"detection":{"result":"success"},"safe_outputs":{"result":"success"}}
+2026-12-28T11:55:49.1658912Z   GH_AW_JOB_TIMING_ELIGIBLE: {"activation":true,"agent":true,"conclusion":true,"detection":true,"safe_outputs":true}
+2026-12-28T11:55:49.1660096Z   GH_AW_RUNTIME_FEATURES: 
+2026-12-28T11:55:49.1662001Z   GH_AW_NODE: /home/runner/actions-runner/cached/2.338.2/externals/node24/bin/node
+2026-12-28T11:55:49.1662932Z   GITHUB_AW_OTEL_TRACE_ID: 836c1a7bd0fdd991f627da8df8a81364
+2026-12-28T11:55:49.1663701Z   GITHUB_AW_OTEL_PARENT_SPAN_ID: a822cd57b3947e00
+2026-12-28T11:55:49.1664370Z   GITHUB_AW_OTEL_JOB_START_MS: 1798458946777
+2026-12-28T11:55:49.1664966Z ##[endgroup]
+2026-12-28T11:55:49.1815367Z ##[group]Run actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3
+2026-12-28T11:55:49.1816200Z with:
+2026-12-28T11:55:49.1820814Z   github-token: ***
+2026-12-28T11:55:49.1823239Z   script: const path = require('path');
+const actionsDir = path.join(process.env.RUNNER_TEMP, 'gh-aw', 'actions');
+const { setupGlobals } = require(path.join(actionsDir, 'setup_globals.cjs'));
+setupGlobals(core, github, context, exec, io, getOctokit);
+const { main } = require(path.join(actionsDir, 'handle_noop_message.cjs'));
+await main();
+
+2026-12-28T11:55:49.1825415Z   debug: false
+2026-12-28T11:55:49.1825898Z   user-agent: actions/github-script
+2026-12-28T11:55:49.1826484Z   result-encoding: json
+2026-12-28T11:55:49.1826977Z   retries: 0
+2026-12-28T11:55:49.1827486Z   retry-exempt-status-codes: 400,401,403,404,422
+2026-12-28T11:55:49.1828102Z env:
+2026-12-28T11:55:49.1828560Z   OTEL_EXPORTER_OTLP_ENDPOINT: 
+2026-12-28T11:55:49.1829130Z   OTEL_EXPORTER_OTLP_PROTOCOL: 
+2026-12-28T11:55:49.1829708Z   GH_AW_OTEL_METRICS: true
+2026-12-28T11:55:49.1830271Z   OTEL_SERVICE_NAME: gh-aw.update-github-info
+2026-12-28T11:55:49.1831969Z   OTEL_RESOURCE_ATTRIBUTES: gh-aw.workflow.name=update-github-info,gh-aw.repository=amandudi/ai-workflow-practice,gh-aw.run.id=52289191556,github.run_id=52289191556,gh-aw.engine.id=copilot
+2026-12-28T11:55:49.1833420Z   OTEL_EXPORTER_OTLP_HEADERS: 
+2026-12-28T11:55:49.1833972Z   GH_AW_OTLP_LOGS_ENABLED: 
+2026-12-28T11:55:49.1834501Z   GH_AW_OTLP_LOGS_MAX_BYTES: 
+2026-12-28T11:55:49.1835100Z   GH_AW_OTLP_ENDPOINTS: [{"url":"","headers":""}]
+2026-12-28T11:55:49.1835753Z   GH_AW_OTLP_IF_MISSING: ignore
+2026-12-28T11:55:49.1836858Z   GH_AW_JOB_DISPLAY_NAMES: {"activation":"activation","agent":"agent","conclusion":"conclusion","detection":"detection","safe_outputs":"safe_outputs"}
+2026-12-28T11:55:49.1839598Z   GH_AW_JOB_RESULTS: {"activation":{"result":"success"},"agent":{"result":"failure"},"detection":{"result":"success"},"safe_outputs":{"result":"success"}}
+2026-12-28T11:55:49.1841407Z   GH_AW_JOB_TIMING_ELIGIBLE: {"activation":true,"agent":true,"conclusion":true,"detection":true,"safe_outputs":true}
+2026-12-28T11:55:49.1842404Z   GH_AW_RUNTIME_FEATURES: 
+2026-12-28T11:55:49.1843241Z   GH_AW_NODE: /home/runner/actions-runner/cached/2.338.2/externals/node24/bin/node
+2026-12-28T11:55:49.1844145Z   GITHUB_AW_OTEL_TRACE_ID: 836c1a7bd0fdd991f627da8df8a81364
+2026-12-28T11:55:49.1844870Z   GITHUB_AW_OTEL_PARENT_SPAN_ID: a822cd57b3947e00
+2026-12-28T11:55:49.1845525Z   GITHUB_AW_OTEL_JOB_START_MS: 1798458946777
+2026-12-28T11:55:49.1846178Z   GH_AW_AGENT_OUTPUT: /tmp/gh-aw/agent_output.json
+2026-12-28T11:55:49.1846807Z   GH_AW_NOOP_MAX: 2
+2026-12-28T11:55:49.1847324Z   GH_AW_WORKFLOW_NAME: update-github-info
+2026-12-28T11:55:49.1848422Z   GH_AW_WORKFLOW_SOURCE_URL: https://github.com/amandudi/ai-workflow-practice/blob/main/.github/workflows/update-github-info.md
+2026-12-28T11:55:49.1849503Z   GH_AW_ENGINE_ID: copilot
+2026-12-28T11:55:49.1850024Z   GH_AW_ENGINE_MODEL: auto
+2026-12-28T11:55:49.1850791Z   GH_AW_RUN_URL: https://github.com/amandudi/ai-workflow-practice/actions/runs/52289191556
+2026-12-28T11:55:49.1851838Z   GH_AW_AGENT_CONCLUSION: failure
+2026-12-28T11:55:49.1852414Z   GH_AW_NOOP_REPORT_AS_ISSUE: false
+2026-12-28T11:55:49.1852963Z   GH_AW_AIC: 
+2026-12-28T11:55:49.1853421Z   GH_AW_THREAT_DETECTION_AIC: 
+2026-12-28T11:55:49.1853968Z   GH_AW_AMBIENT_CONTEXT: 
+2026-12-28T11:55:49.1854502Z   GH_AW_WORKFLOW_ID: update-github-info
+2026-12-28T11:55:49.1855080Z ##[endgroup]
+2026-12-28T11:55:49.3759546Z Agent output content length: 1101
+2026-12-28T11:55:49.3792597Z No noop items found in agent output
+2026-12-28T11:55:49.3932940Z ##[group]Run actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3
+2026-12-28T11:55:49.3933918Z with:
+2026-12-28T11:55:49.3939318Z   github-token: ***
+2026-12-28T11:55:49.3942161Z   script: const path = require('path');
+const actionsDir = path.join(process.env.RUNNER_TEMP, 'gh-aw', 'actions');
+const { setupGlobals } = require(path.join(actionsDir, 'setup_globals.cjs'));
+setupGlobals(core, github, context, exec, io, getOctokit);
+const { main } = require(path.join(actionsDir, 'handle_detection_runs.cjs'));
+await main();
+
+2026-12-28T11:55:49.3945186Z   debug: false
+2026-12-28T11:55:49.3945741Z   user-agent: actions/github-script
+2026-12-28T11:55:49.3946405Z   result-encoding: json
+2026-12-28T11:55:49.3959666Z   retries: 0
+2026-12-28T11:55:49.3960304Z   retry-exempt-status-codes: 400,401,403,404,422
+2026-12-28T11:55:49.3960934Z env:
+2026-12-28T11:55:49.3961725Z   OTEL_EXPORTER_OTLP_ENDPOINT: 
+2026-12-28T11:55:49.3962314Z   OTEL_EXPORTER_OTLP_PROTOCOL: 
+2026-12-28T11:55:49.3962879Z   GH_AW_OTEL_METRICS: true
+2026-12-28T11:55:49.3963443Z   OTEL_SERVICE_NAME: gh-aw.update-github-info
+2026-12-28T11:55:49.3964926Z   OTEL_RESOURCE_ATTRIBUTES: gh-aw.workflow.name=update-github-info,gh-aw.repository=amandudi/ai-workflow-practice,gh-aw.run.id=52289191556,github.run_id=52289191556,gh-aw.engine.id=copilot
+2026-12-28T11:55:49.3966371Z   OTEL_EXPORTER_OTLP_HEADERS: 
+2026-12-28T11:55:49.3966926Z   GH_AW_OTLP_LOGS_ENABLED: 
+2026-12-28T11:55:49.3967449Z   GH_AW_OTLP_LOGS_MAX_BYTES: 
+2026-12-28T11:55:49.3968042Z   GH_AW_OTLP_ENDPOINTS: [{"url":"","headers":""}]
+2026-12-28T11:55:49.3968678Z   GH_AW_OTLP_IF_MISSING: ignore
+2026-12-28T11:55:49.3969786Z   GH_AW_JOB_DISPLAY_NAMES: {"activation":"activation","agent":"agent","conclusion":"conclusion","detection":"detection","safe_outputs":"safe_outputs"}
+2026-12-28T11:55:49.3971696Z   GH_AW_JOB_RESULTS: {"activation":{"result":"success"},"agent":{"result":"failure"},"detection":{"result":"success"},"safe_outputs":{"result":"success"}}
+2026-12-28T11:55:49.3973210Z   GH_AW_JOB_TIMING_ELIGIBLE: {"activation":true,"agent":true,"conclusion":true,"detection":true,"safe_outputs":true}
+2026-12-28T11:55:49.3974181Z   GH_AW_RUNTIME_FEATURES: 
+2026-12-28T11:55:49.3974907Z   GH_AW_NODE: /home/runner/actions-runner/cached/2.338.2/externals/node24/bin/node
+2026-12-28T11:55:49.3975798Z   GITHUB_AW_OTEL_TRACE_ID: 836c1a7bd0fdd991f627da8df8a81364
+2026-12-28T11:55:49.3976523Z   GITHUB_AW_OTEL_PARENT_SPAN_ID: a822cd57b3947e00
+2026-12-28T11:55:49.3977172Z   GITHUB_AW_OTEL_JOB_START_MS: 1798458946777
+2026-12-28T11:55:49.3977829Z   GH_AW_AGENT_OUTPUT: /tmp/gh-aw/agent_output.json
+2026-12-28T11:55:49.3978500Z   GH_AW_WORKFLOW_NAME: update-github-info
+2026-12-28T11:55:49.3979599Z   GH_AW_WORKFLOW_SOURCE_URL: https://github.com/amandudi/ai-workflow-practice/blob/main/.github/workflows/update-github-info.md
+2026-12-28T11:55:49.3980929Z   GH_AW_RUN_URL: https://github.com/amandudi/ai-workflow-practice/actions/runs/52289191556
+2026-12-28T11:55:49.3982059Z   GH_AW_DETECTION_CONCLUSION: warning
+2026-12-28T11:55:49.3982650Z   GH_AW_DETECTION_REASON: agent_failure
+2026-12-28T11:55:49.3983646Z   GH_AW_DETECTION_THREAT_KINDS: 
+2026-12-28T11:55:49.3984210Z   GH_AW_DETECTION_MODELS: []
+2026-12-28T11:55:49.3984779Z   GH_AW_DETECTION_MODEL_NAMES_UNAVAILABLE: false
+2026-12-28T11:55:49.3985408Z   GH_AW_RUN_DETECTION: true
+2026-12-28T11:55:49.3985920Z ##[endgroup]
+2026-12-28T11:55:49.5693858Z Detection conclusion: warning
+2026-12-28T11:55:49.5700674Z Detection category: detector_execution_failure
+2026-12-28T11:55:49.5704322Z Workflow name: update-github-info
+2026-12-28T11:55:49.5707443Z Run URL: https://github.com/amandudi/ai-workflow-practice/actions/runs/52289191556
+2026-12-28T11:55:49.5710657Z Detection problem detected (warning), posting to tracking issue
+2026-12-28T11:55:49.5720524Z Searching for detection runs issue: "[aw] Detection Runs"
+2026-12-28T11:55:50.0182850Z Found existing detection runs issue #5: https://github.com/amandudi/ai-workflow-practice/issues/5
+2026-12-28T11:55:50.5033943Z ✓ Posted detection run comment to issue #5
+2026-12-28T11:55:50.5188587Z ##[group]Run actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3
+2026-12-28T11:55:50.5189421Z with:
+2026-12-28T11:55:50.5193851Z   github-token: ***
+2026-12-28T11:55:50.5196410Z   script: const path = require('path');
+const actionsDir = path.join(process.env.RUNNER_TEMP, 'gh-aw', 'actions');
+const { setupGlobals } = require(path.join(actionsDir, 'setup_globals.cjs'));
+setupGlobals(core, github, context, exec, io, getOctokit);
+const { main } = require(path.join(actionsDir, 'missing_tool.cjs'));
+await main();
+
+2026-12-28T11:55:50.5198528Z   debug: false
+2026-12-28T11:55:50.5199009Z   user-agent: actions/github-script
+2026-12-28T11:55:50.5199584Z   result-encoding: json
+2026-12-28T11:55:50.5200079Z   retries: 0
+2026-12-28T11:55:50.5200594Z   retry-exempt-status-codes: 400,401,403,404,422
+2026-12-28T11:55:50.5201441Z env:
+2026-12-28T11:55:50.5201918Z   OTEL_EXPORTER_OTLP_ENDPOINT: 
+2026-12-28T11:55:50.5202467Z   OTEL_EXPORTER_OTLP_PROTOCOL: 
+2026-12-28T11:55:50.5203049Z   GH_AW_OTEL_METRICS: true
+2026-12-28T11:55:50.5203610Z   OTEL_SERVICE_NAME: gh-aw.update-github-info
+2026-12-28T11:55:50.5205075Z   OTEL_RESOURCE_ATTRIBUTES: gh-aw.workflow.name=update-github-info,gh-aw.repository=amandudi/ai-workflow-practice,gh-aw.run.id=52289191556,github.run_id=52289191556,gh-aw.engine.id=copilot
+2026-12-28T11:55:50.5206521Z   OTEL_EXPORTER_OTLP_HEADERS: 
+2026-12-28T11:55:50.5207059Z   GH_AW_OTLP_LOGS_ENABLED: 
+2026-12-28T11:55:50.5207585Z   GH_AW_OTLP_LOGS_MAX_BYTES: 
+2026-12-28T11:55:50.5208172Z   GH_AW_OTLP_ENDPOINTS: [{"url":"","headers":""}]
+2026-12-28T11:55:50.5208796Z   GH_AW_OTLP_IF_MISSING: ignore
+2026-12-28T11:55:50.5209888Z   GH_AW_JOB_DISPLAY_NAMES: {"activation":"activation","agent":"agent","conclusion":"conclusion","detection":"detection","safe_outputs":"safe_outputs"}
+2026-12-28T11:55:50.5211792Z   GH_AW_JOB_RESULTS: {"activation":{"result":"success"},"agent":{"result":"failure"},"detection":{"result":"success"},"safe_outputs":{"result":"success"}}
+2026-12-28T11:55:50.5214056Z   GH_AW_JOB_TIMING_ELIGIBLE: {"activation":true,"agent":true,"conclusion":true,"detection":true,"safe_outputs":true}
+2026-12-28T11:55:50.5215088Z   GH_AW_RUNTIME_FEATURES: 
+2026-12-28T11:55:50.5215824Z   GH_AW_NODE: /home/runner/actions-runner/cached/2.338.2/externals/node24/bin/node
+2026-12-28T11:55:50.5216723Z   GITHUB_AW_OTEL_TRACE_ID: 836c1a7bd0fdd991f627da8df8a81364
+2026-12-28T11:55:50.5217459Z   GITHUB_AW_OTEL_PARENT_SPAN_ID: a822cd57b3947e00
+2026-12-28T11:55:50.5218103Z   GITHUB_AW_OTEL_JOB_START_MS: 1798458946777
+2026-12-28T11:55:50.5218764Z   GH_AW_AGENT_OUTPUT: /tmp/gh-aw/agent_output.json
+2026-12-28T11:55:50.5219417Z   GH_AW_MISSING_TOOL_CREATE_ISSUE: true
+2026-12-28T11:55:50.5220026Z   GH_AW_WORKFLOW_NAME: update-github-info
+2026-12-28T11:55:50.5221326Z   GH_AW_WORKFLOW_SOURCE_URL: https://github.com/amandudi/ai-workflow-practice/blob/main/.github/workflows/update-github-info.md
+2026-12-28T11:55:50.5222420Z   GH_AW_ENGINE_ID: copilot
+2026-12-28T11:55:50.5222933Z   GH_AW_ENGINE_MODEL: auto
+2026-12-28T11:55:50.5223432Z ##[endgroup]
+2026-12-28T11:55:50.6509841Z Max count: unlimited
+2026-12-28T11:55:50.6652488Z ##[group]Run actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3
+2026-12-28T11:55:50.6653321Z with:
+2026-12-28T11:55:50.6657368Z   github-token: ***
+2026-12-28T11:55:50.6659489Z   script: const path = require('path');
+const actionsDir = path.join(process.env.RUNNER_TEMP, 'gh-aw', 'actions');
+const { setupGlobals } = require(path.join(actionsDir, 'setup_globals.cjs'));
+setupGlobals(core, github, context, exec, io, getOctokit);
+const { main } = require(path.join(actionsDir, 'report_incomplete_handler.cjs'));
+await main();
+
+2026-12-28T11:55:50.6663126Z   debug: false
+2026-12-28T11:55:50.6663691Z   user-agent: actions/github-script
+2026-12-28T11:55:50.6664285Z   result-encoding: json
+2026-12-28T11:55:50.6664778Z   retries: 0
+2026-12-28T11:55:50.6665493Z   retry-exempt-status-codes: 400,401,403,404,422
+2026-12-28T11:55:50.6666110Z env:
+2026-12-28T11:55:50.6666566Z   OTEL_EXPORTER_OTLP_ENDPOINT: 
+2026-12-28T11:55:50.6667127Z   OTEL_EXPORTER_OTLP_PROTOCOL: 
+2026-12-28T11:55:50.6667709Z   GH_AW_OTEL_METRICS: true
+2026-12-28T11:55:50.6668276Z   OTEL_SERVICE_NAME: gh-aw.update-github-info
+2026-12-28T11:55:50.6669766Z   OTEL_RESOURCE_ATTRIBUTES: gh-aw.workflow.name=update-github-info,gh-aw.repository=amandudi/ai-workflow-practice,gh-aw.run.id=52289191556,github.run_id=52289191556,gh-aw.engine.id=copilot
+2026-12-28T11:55:50.6671484Z   OTEL_EXPORTER_OTLP_HEADERS: 
+2026-12-28T11:55:50.6672049Z   GH_AW_OTLP_LOGS_ENABLED: 
+2026-12-28T11:55:50.6672581Z   GH_AW_OTLP_LOGS_MAX_BYTES: 
+2026-12-28T11:55:50.6673164Z   GH_AW_OTLP_ENDPOINTS: [{"url":"","headers":""}]
+2026-12-28T11:55:50.6673806Z   GH_AW_OTLP_IF_MISSING: ignore
+2026-12-28T11:55:50.6674929Z   GH_AW_JOB_DISPLAY_NAMES: {"activation":"activation","agent":"agent","conclusion":"conclusion","detection":"detection","safe_outputs":"safe_outputs"}
+2026-12-28T11:55:50.6676751Z   GH_AW_JOB_RESULTS: {"activation":{"result":"success"},"agent":{"result":"failure"},"detection":{"result":"success"},"safe_outputs":{"result":"success"}}
+2026-12-28T11:55:50.6678276Z   GH_AW_JOB_TIMING_ELIGIBLE: {"activation":true,"agent":true,"conclusion":true,"detection":true,"safe_outputs":true}
+2026-12-28T11:55:50.6679244Z   GH_AW_RUNTIME_FEATURES: 
+2026-12-28T11:55:50.6679986Z   GH_AW_NODE: /home/runner/actions-runner/cached/2.338.2/externals/node24/bin/node
+2026-12-28T11:55:50.6680891Z   GITHUB_AW_OTEL_TRACE_ID: 836c1a7bd0fdd991f627da8df8a81364
+2026-12-28T11:55:50.6681824Z   GITHUB_AW_OTEL_PARENT_SPAN_ID: a822cd57b3947e00
+2026-12-28T11:55:50.6682487Z   GITHUB_AW_OTEL_JOB_START_MS: 1798458946777
+2026-12-28T11:55:50.6683147Z   GH_AW_AGENT_OUTPUT: /tmp/gh-aw/agent_output.json
+2026-12-28T11:55:50.6683832Z   GH_AW_REPORT_INCOMPLETE_CREATE_ISSUE: true
+2026-12-28T11:55:50.6684461Z   GH_AW_WORKFLOW_NAME: update-github-info
+2026-12-28T11:55:50.6685588Z   GH_AW_WORKFLOW_SOURCE_URL: https://github.com/amandudi/ai-workflow-practice/blob/main/.github/workflows/update-github-info.md
+2026-12-28T11:55:50.6686665Z   GH_AW_ENGINE_ID: copilot
+2026-12-28T11:55:50.6687186Z   GH_AW_ENGINE_MODEL: auto
+2026-12-28T11:55:50.6687692Z ##[endgroup]
+2026-12-28T11:55:50.7917632Z Max count: unlimited
+2026-12-28T11:55:50.8096775Z ##[group]Run actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3
+2026-12-28T11:55:50.8097674Z with:
+2026-12-28T11:55:50.8102063Z   github-token: ***
+2026-12-28T11:55:50.8104272Z   script: const path = require('path');
+const actionsDir = path.join(process.env.RUNNER_TEMP, 'gh-aw', 'actions');
+const { setupGlobals } = require(path.join(actionsDir, 'setup_globals.cjs'));
+setupGlobals(core, github, context, exec, io, getOctokit);
+const { main } = require(path.join(actionsDir, 'handle_agent_failure.cjs'));
+await main();
+
+2026-12-28T11:55:50.8106414Z   debug: false
+2026-12-28T11:55:50.8106900Z   user-agent: actions/github-script
+2026-12-28T11:55:50.8107510Z   result-encoding: json
+2026-12-28T11:55:50.8108004Z   retries: 0
+2026-12-28T11:55:50.8108509Z   retry-exempt-status-codes: 400,401,403,404,422
+2026-12-28T11:55:50.8109117Z env:
+2026-12-28T11:55:50.8110012Z   OTEL_EXPORTER_OTLP_ENDPOINT: 
+2026-12-28T11:55:50.8110630Z   OTEL_EXPORTER_OTLP_PROTOCOL: 
+2026-12-28T11:55:50.8111421Z   GH_AW_OTEL_METRICS: true
+2026-12-28T11:55:50.8112092Z   OTEL_SERVICE_NAME: gh-aw.update-github-info
+2026-12-28T11:55:50.8113576Z   OTEL_RESOURCE_ATTRIBUTES: gh-aw.workflow.name=update-github-info,gh-aw.repository=amandudi/ai-workflow-practice,gh-aw.run.id=52289191556,github.run_id=52289191556,gh-aw.engine.id=copilot
+2026-12-28T11:55:50.8114999Z   OTEL_EXPORTER_OTLP_HEADERS: 
+2026-12-28T11:55:50.8115545Z   GH_AW_OTLP_LOGS_ENABLED: 
+2026-12-28T11:55:50.8116062Z   GH_AW_OTLP_LOGS_MAX_BYTES: 
+2026-12-28T11:55:50.8116651Z   GH_AW_OTLP_ENDPOINTS: [{"url":"","headers":""}]
+2026-12-28T11:55:50.8117302Z   GH_AW_OTLP_IF_MISSING: ignore
+2026-12-28T11:55:50.8118407Z   GH_AW_JOB_DISPLAY_NAMES: {"activation":"activation","agent":"agent","conclusion":"conclusion","detection":"detection","safe_outputs":"safe_outputs"}
+2026-12-28T11:55:50.8120275Z   GH_AW_JOB_RESULTS: {"activation":{"result":"success"},"agent":{"result":"failure"},"detection":{"result":"success"},"safe_outputs":{"result":"success"}}
+2026-12-28T11:55:50.8121994Z   GH_AW_JOB_TIMING_ELIGIBLE: {"activation":true,"agent":true,"conclusion":true,"detection":true,"safe_outputs":true}
+2026-12-28T11:55:50.8122967Z   GH_AW_RUNTIME_FEATURES: 
+2026-12-28T11:55:50.8123701Z   GH_AW_NODE: /home/runner/actions-runner/cached/2.338.2/externals/node24/bin/node
+2026-12-28T11:55:50.8124598Z   GITHUB_AW_OTEL_TRACE_ID: 836c1a7bd0fdd991f627da8df8a81364
+2026-12-28T11:55:50.8125333Z   GITHUB_AW_OTEL_PARENT_SPAN_ID: a822cd57b3947e00
+2026-12-28T11:55:50.8125992Z   GITHUB_AW_OTEL_JOB_START_MS: 1798458946777
+2026-12-28T11:55:50.8126660Z   GH_AW_AGENT_OUTPUT: /tmp/gh-aw/agent_output.json
+2026-12-28T11:55:50.8127318Z   GH_AW_WORKFLOW_NAME: update-github-info
+2026-12-28T11:55:50.8128420Z   GH_AW_WORKFLOW_SOURCE_URL: https://github.com/amandudi/ai-workflow-practice/blob/main/.github/workflows/update-github-info.md
+2026-12-28T11:55:50.8129768Z   GH_AW_RUN_URL: https://github.com/amandudi/ai-workflow-practice/actions/runs/52289191556
+2026-12-28T11:55:50.8130649Z   GH_AW_AGENT_CONCLUSION: failure
+2026-12-28T11:55:50.8131380Z   GH_AW_ACTIVATION_RESULT: success
+2026-12-28T11:55:50.8131967Z   GH_AW_WORKFLOW_ID: update-github-info
+2026-12-28T11:55:50.8132592Z   GH_AW_ACTION_FAILURE_ISSUE_EXPIRES_HOURS: 0
+2026-12-28T11:55:50.8133200Z   GH_AW_ENGINE_ID: copilot
+2026-12-28T11:55:50.8133743Z   GH_AW_SECRET_VERIFICATION_RESULT: success
+2026-12-28T11:55:50.8136521Z   GH_AW_ENGINE_SECRET_FAILURE_MESSAGE: **Alternative**: If your organization has a Copilot subscription, you can avoid the need for a personal access token by adding a top-level `permissions` block to your workflow file. This enables Copilot inference through the org using the built-in GitHub Actions token.
+
+```yaml
+permissions:
+  copilot-requests: write
+```
+
+See: https://github.github.com/gh-aw/reference/engines/#github-copilot-default
+2026-12-28T11:55:50.8139263Z   GH_AW_CHECKOUT_PR_SUCCESS: true
+2026-12-28T11:55:50.8139830Z   GH_AW_CHECKOUT_PR_INVALIDATED: false
+2026-12-28T11:55:50.8140430Z   GH_AW_AI_CREDITS_RATE_LIMIT_ERROR: false
+2026-12-28T11:55:50.8141349Z   GH_AW_UNKNOWN_MODEL_AI_CREDITS: false
+2026-12-28T11:55:50.8141944Z   GH_AW_AIC: 
+2026-12-28T11:55:50.8142406Z   GH_AW_THREAT_DETECTION_AIC: 
+2026-12-28T11:55:50.8142959Z   GH_AW_DETECTION_JOB_RESULT: success
+2026-12-28T11:55:50.8143532Z   GH_AW_DETECTION_ACCEPTED: false
+2026-12-28T11:55:50.8144102Z   GH_AW_DETECTION_CONCLUSION: warning
+2026-12-28T11:55:50.8144682Z   GH_AW_DETECTION_REASON: agent_failure
+2026-12-28T11:55:50.8145248Z   GH_AW_DETECTION_MODELS: []
+2026-12-28T11:55:50.8145832Z   GH_AW_DETECTION_MODEL_NAMES_UNAVAILABLE: false
+2026-12-28T11:55:50.8146464Z   GH_AW_RUN_DETECTION: true
+2026-12-28T11:55:50.8146976Z   GH_AW_MAX_AI_CREDITS: 1000
+2026-12-28T11:55:50.8147552Z   GH_AW_DEFAULT_CHECKOUT_USES_TRIGGER_REF: true
+2026-12-28T11:55:50.8148190Z   GH_AW_INFERENCE_ACCESS_ERROR: false
+2026-12-28T11:55:50.8148766Z   GH_AW_MCP_POLICY_ERROR: false
+2026-12-28T11:55:50.8149315Z   GH_AW_AGENTIC_ENGINE_TIMEOUT: false
+2026-12-28T11:55:50.8149900Z   GH_AW_MODEL_NOT_SUPPORTED_ERROR: false
+2026-12-28T11:55:50.8150519Z   GH_AW_MODEL_ENDPOINT_MISMATCH_ERROR: false
+2026-12-28T11:55:50.8151319Z   GH_AW_HTTP_400_RESPONSE_ERROR: false
+2026-12-28T11:55:50.8151914Z   GH_AW_MAX_CACHE_MISSES_EXCEEDED: false
+2026-12-28T11:55:50.8152518Z   GH_AW_MISSING_MODEL_PRICING_ERROR: false
+2026-12-28T11:55:50.8153138Z   GH_AW_MISSING_MODEL_PRICING_MODEL_NAME: 
+2026-12-28T11:55:50.8153765Z   GH_AW_SHELL_EXPANSION_GUARD_REJECTED: false
+2026-12-28T11:55:50.8155092Z   GH_AW_ENGINE_API_HOSTS: api.enterprise.githubcopilot.com,api.githubcopilot.com,api.business.githubcopilot.com,api.individual.githubcopilot.com
+2026-12-28T11:55:50.8156383Z   GH_AW_CODE_PUSH_FAILURE_ERRORS: 
+2026-12-28T11:55:50.8157079Z   GH_AW_CODE_PUSH_FAILURE_COUNT: 0
+2026-12-28T11:55:50.8157654Z   GH_AW_LOCKDOWN_CHECK_FAILED: false
+2026-12-28T11:55:50.8158237Z   GH_AW_OAUTH_TOKEN_CHECK_FAILED: false
+2026-12-28T11:55:50.8158831Z   GH_AW_STALE_LOCK_FILE_FAILED: false
+2026-12-28T11:55:50.8159414Z   GH_AW_DAILY_AI_CREDITS_EXCEEDED: false
+2026-12-28T11:55:50.8160065Z   GH_AW_DAILY_AI_CREDITS_GUARDRAIL_STATUS: skipped
+2026-12-28T11:55:50.8160728Z   GH_AW_DAILY_AI_CREDITS_GUARDRAIL_ERROR: 
+2026-12-28T11:55:50.8161507Z   GH_AW_DAILY_AI_CREDITS_TOTAL: 
+2026-12-28T11:55:50.8162064Z   GH_AW_DAILY_AI_CREDITS_ESTIMATED: 
+2026-12-28T11:55:50.8162644Z   GH_AW_DAILY_AI_CREDITS_THRESHOLD: 
+2026-12-28T11:55:50.8163248Z   GH_AW_DAILY_AI_CREDITS_CONTINUE_ON_ERROR: false
+2026-12-28T11:55:50.8163877Z   GH_AW_GROUP_REPORTS: false
+2026-12-28T11:55:50.8164420Z   GH_AW_FAILURE_REPORT_AS_ISSUE: true
+2026-12-28T11:55:50.8165014Z   GH_AW_MISSING_TOOL_REPORT_AS_FAILURE: true
+2026-12-28T11:55:50.8165640Z   GH_AW_MISSING_DATA_REPORT_AS_FAILURE: true
+2026-12-28T11:55:50.8166247Z   GH_AW_TIMEOUT_MINUTES: 20
+2026-12-28T11:55:50.8166754Z ##[endgroup]
+2026-12-28T11:55:51.4448858Z [ai-credits] aiCredits source=none GH_AW_AIC=(unset)
+2026-12-28T11:55:51.4449714Z [ai-credits] maxAICredits source=awf_config value=1000
+2026-12-28T11:55:51.4450468Z [ai-credits] rateLimitSignal source=none
+2026-12-28T11:55:51.4451521Z Agent conclusion: failure
+2026-12-28T11:55:51.4452087Z Workflow name: update-github-info
+2026-12-28T11:55:51.4452726Z Workflow ID: update-github-info
+2026-12-28T11:55:51.4453304Z Secret verification result: success
+2026-12-28T11:55:51.4453899Z Engine secret failure message: (set)
+2026-12-28T11:55:51.4454485Z Assignment error count: 0
+2026-12-28T11:55:51.4455026Z Assign copilot failure count: 0
+2026-12-28T11:55:51.4455584Z Skill install failure count: 0
+2026-12-28T11:55:51.4456151Z Create discussion error count: 0
+2026-12-28T11:55:51.4456706Z Code push failure count: 0
+2026-12-28T11:55:51.4457243Z Checkout PR success: true
+2026-12-28T11:55:51.4457757Z AI credits: (none)
+2026-12-28T11:55:51.4458258Z Configured max AI credits: 1000
+2026-12-28T11:55:51.4458825Z AI credits rate-limit error: false
+2026-12-28T11:55:51.4459463Z Max AI credits exceeded (harness budget abort): false
+2026-12-28T11:55:51.4460162Z Daily workflow AIC guardrail exceeded: false
+2026-12-28T11:55:51.4461512Z Daily workflow AIC guardrail status: skipped; error detail: (none)
+2026-12-28T11:55:51.4462518Z Daily workflow AIC guardrail continue-on-error (warning mode): false
+2026-12-28T11:55:51.4463277Z Inference access error: false
+2026-12-28T11:55:51.4463824Z MCP policy error: false
+2026-12-28T11:55:51.4464336Z Agentic engine timeout: false
+2026-12-28T11:55:51.4464891Z Model not supported error: false
+2026-12-28T11:55:51.4465499Z HTTP 400 response error: false
+2026-12-28T11:55:51.4466044Z Unknown model AI credits error: false
+2026-12-28T11:55:51.4466752Z Unknown model AI credits sources (audit/output): false/false
+2026-12-28T11:55:51.4467537Z Missing model pricing error: false (model: (unknown))
+2026-12-28T11:55:51.4468206Z Shell expansion guard rejected: false
+2026-12-28T11:55:51.4468799Z Push repo-memory result: 
+2026-12-28T11:55:51.4469560Z App token minting failed (safe_outputs/conclusion/activation): false/false/false
+2026-12-28T11:55:51.4470813Z Lockdown check failed: false
+2026-12-28T11:55:51.4471637Z OAuth token check failed: false
+2026-12-28T11:55:51.4472200Z Stale lock file check failed: false
+2026-12-28T11:55:51.4472776Z Cache memory enabled: false
+2026-12-28T11:55:51.4473364Z Cache memory restored (from restore outputs): false
+2026-12-28T11:55:51.4474023Z Missing tool report-as-failure: true
+2026-12-28T11:55:51.4474604Z Missing data report-as-failure: true
+2026-12-28T11:55:51.4475187Z Agent output content length: 1101
+2026-12-28T11:55:51.4475946Z Agent emitted 1 report_incomplete signal(s) - activating failure handling
+2026-12-28T11:55:52.4513976Z ##[error]The workflow recorded a report_incomplete signal; task completion was not confirmed. A successful agent job does not confirm task completion. Collector classification: engine_driver_failure. Check the conclusion job summary for runtime evidence, if available. Inspect agent_output.json in the agent artifact or run gh aw audit 52289191556 for runtime evidence.
+2026-12-28T11:55:52.4519659Z Searching for pull request from branch: main
+2026-12-28T11:55:52.4520432Z No pull request found for branch: main
+2026-12-28T11:55:52.4522011Z Parent issue creation is disabled (group-reports: false)
+2026-12-28T11:55:52.4523193Z Checking for existing issue with precise failure metadata for title: "[aw] update-github-info: engine driver crashed"
+2026-12-28T11:55:52.4524539Z Found existing issue #6: https://github.com/amandudi/ai-workflow-practice/issues/6
+2026-12-28T11:55:52.4525563Z Generating failure comment footer with aiCredits context: (none)
+2026-12-28T11:55:52.6836324Z GET /user - 403 with id 1001:304182:2BD2047:7E95F7E:6B324E48 in 128ms
+2026-12-28T11:55:52.6838042Z Could not resolve the authenticated comment author; considering bot-authored comments only
+2026-12-28T11:55:53.4479516Z ✓ Updated recurring failure issue #6
+2026-12-28T11:55:53.4794595Z Cascade check: 1 failure issue(s) in the last 60 min (threshold: 10) — no cascade
+2026-12-28T11:55:53.5089752Z ##[group]Run actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3
+2026-12-28T11:55:53.5091837Z with:
+2026-12-28T11:55:53.5103447Z   github-token: ***
+2026-12-28T11:55:53.5108520Z   script: const path = require('path');
+const actionsDir = path.join(process.env.RUNNER_TEMP, 'gh-aw', 'actions');
+const { setupGlobals } = require(path.join(actionsDir, 'setup_globals.cjs'));
+setupGlobals(core, github, context, exec, io, getOctokit);
+const { main } = require(path.join(actionsDir, 'report_failed_jobs.cjs'));
+await main();
+
+2026-12-28T11:55:53.5113993Z   debug: false
+2026-12-28T11:55:53.5114999Z   user-agent: actions/github-script
+2026-12-28T11:55:53.5116204Z   result-encoding: json
+2026-12-28T11:55:53.5117182Z   retries: 0
+2026-12-28T11:55:53.5118210Z   retry-exempt-status-codes: 400,401,403,404,422
+2026-12-28T11:55:53.5119528Z env:
+2026-12-28T11:55:53.5120413Z   OTEL_EXPORTER_OTLP_ENDPOINT: 
+2026-12-28T11:55:53.5121729Z   OTEL_EXPORTER_OTLP_PROTOCOL: 
+2026-12-28T11:55:53.5122920Z   GH_AW_OTEL_METRICS: true
+2026-12-28T11:55:53.5124095Z   OTEL_SERVICE_NAME: gh-aw.update-github-info
+2026-12-28T11:55:53.5127668Z   OTEL_RESOURCE_ATTRIBUTES: gh-aw.workflow.name=update-github-info,gh-aw.repository=amandudi/ai-workflow-practice,gh-aw.run.id=52289191556,github.run_id=52289191556,gh-aw.engine.id=copilot
+2026-12-28T11:55:53.5131233Z   OTEL_EXPORTER_OTLP_HEADERS: 
+2026-12-28T11:55:53.5132380Z   GH_AW_OTLP_LOGS_ENABLED: 
+2026-12-28T11:55:53.5133446Z   GH_AW_OTLP_LOGS_MAX_BYTES: 
+2026-12-28T11:55:53.5134670Z   GH_AW_OTLP_ENDPOINTS: [{"url":"","headers":""}]
+2026-12-28T11:55:53.5136064Z   GH_AW_OTLP_IF_MISSING: ignore
+2026-12-28T11:55:53.5138593Z   GH_AW_JOB_DISPLAY_NAMES: {"activation":"activation","agent":"agent","conclusion":"conclusion","detection":"detection","safe_outputs":"safe_outputs"}
+2026-12-28T11:55:53.5142744Z   GH_AW_JOB_RESULTS: {"activation":{"result":"success"},"agent":{"result":"failure"},"detection":{"result":"success"},"safe_outputs":{"result":"success"}}
+2026-12-28T11:55:53.5146310Z   GH_AW_JOB_TIMING_ELIGIBLE: {"activation":true,"agent":true,"conclusion":true,"detection":true,"safe_outputs":true}
+2026-12-28T11:55:53.5148481Z   GH_AW_RUNTIME_FEATURES: 
+2026-12-28T11:55:53.5150034Z   GH_AW_NODE: /home/runner/actions-runner/cached/2.338.2/externals/node24/bin/node
+2026-12-28T11:55:53.5152202Z   GITHUB_AW_OTEL_TRACE_ID: 836c1a7bd0fdd991f627da8df8a81364
+2026-12-28T11:55:53.5153791Z   GITHUB_AW_OTEL_PARENT_SPAN_ID: a822cd57b3947e00
+2026-12-28T11:55:53.5155199Z   GITHUB_AW_OTEL_JOB_START_MS: 1798458946777
+2026-12-28T11:55:53.5156585Z   GH_AW_AGENT_OUTPUT: /tmp/gh-aw/agent_output.json
+2026-12-28T11:55:53.5157996Z   GH_AW_WORKFLOW_NAME: update-github-info
+2026-12-28T11:55:53.5160507Z   GH_AW_WORKFLOW_SOURCE_URL: https://github.com/amandudi/ai-workflow-practice/blob/main/.github/workflows/update-github-info.md
+2026-12-28T11:55:53.5163989Z   GH_AW_RUN_URL: https://github.com/amandudi/ai-workflow-practice/actions/runs/52289191556
+2026-12-28T11:55:53.5165903Z   GH_AW_REPORT_FAILED_JOBS: true
+2026-12-28T11:55:53.5166996Z ##[endgroup]
+2026-12-28T11:55:53.6695488Z Checking GitHub API rate limit before querying jobs
+2026-12-28T11:55:53.8780466Z Skipping builtin job ID: agent (handled by dedicated failure reporting)
+2026-12-28T11:55:53.8785434Z Checking GitHub API rate limit after querying jobs
+2026-12-28T11:55:54.0563427Z No failed non-builtin jobs found, skipping issue creation
+2026-12-28T11:55:54.0737171Z ##[group]Run bash "${RUNNER_TEMP}/gh-aw/actions/collect_usage_artifact_files.sh"
+2026-12-28T11:55:54.0739845Z [36;1mbash "${RUNNER_TEMP}/gh-aw/actions/collect_usage_artifact_files.sh"[0m
+2026-12-28T11:55:54.0747701Z shell: /usr/bin/bash -e {0}
+2026-12-28T11:55:54.0748697Z env:
+2026-12-28T11:55:54.0750151Z   OTEL_EXPORTER_OTLP_ENDPOINT: 
+2026-12-28T11:55:54.0751538Z   OTEL_EXPORTER_OTLP_PROTOCOL: 
+2026-12-28T11:55:54.0753448Z   GH_AW_OTEL_METRICS: true
+2026-12-28T11:55:54.0754712Z   OTEL_SERVICE_NAME: gh-aw.update-github-info
+2026-12-28T11:55:54.0757926Z   OTEL_RESOURCE_ATTRIBUTES: gh-aw.workflow.name=update-github-info,gh-aw.repository=amandudi/ai-workflow-practice,gh-aw.run.id=52289191556,github.run_id=52289191556,gh-aw.engine.id=copilot
+2026-12-28T11:55:54.0761286Z   OTEL_EXPORTER_OTLP_HEADERS: 
+2026-12-28T11:55:54.0762368Z   GH_AW_OTLP_LOGS_ENABLED: 
+2026-12-28T11:55:54.0763389Z   GH_AW_OTLP_LOGS_MAX_BYTES: 
+2026-12-28T11:55:54.0764575Z   GH_AW_OTLP_ENDPOINTS: [{"url":"","headers":""}]
+2026-12-28T11:55:54.0765839Z   GH_AW_OTLP_IF_MISSING: ignore
+2026-12-28T11:55:54.0768199Z   GH_AW_JOB_DISPLAY_NAMES: {"activation":"activation","agent":"agent","conclusion":"conclusion","detection":"detection","safe_outputs":"safe_outputs"}
+2026-12-28T11:55:54.0772102Z   GH_AW_JOB_RESULTS: {"activation":{"result":"success"},"agent":{"result":"failure"},"detection":{"result":"success"},"safe_outputs":{"result":"success"}}
+2026-12-28T11:55:54.0775395Z   GH_AW_JOB_TIMING_ELIGIBLE: {"activation":true,"agent":true,"conclusion":true,"detection":true,"safe_outputs":true}
+2026-12-28T11:55:54.0777449Z   GH_AW_RUNTIME_FEATURES: 
+2026-12-28T11:55:54.0778917Z   GH_AW_NODE: /home/runner/actions-runner/cached/2.338.2/externals/node24/bin/node
+2026-12-28T11:55:54.0780762Z   GITHUB_AW_OTEL_TRACE_ID: 836c1a7bd0fdd991f627da8df8a81364
+2026-12-28T11:55:54.0782418Z   GITHUB_AW_OTEL_PARENT_SPAN_ID: a822cd57b3947e00
+2026-12-28T11:55:54.0783720Z   GITHUB_AW_OTEL_JOB_START_MS: 1798458946777
+2026-12-28T11:55:54.0784885Z ##[endgroup]
+2026-12-28T11:55:54.1293530Z Usage artifact source file status:
+2026-12-28T11:55:54.1319043Z FOUND: /tmp/gh-aw/aw_info.json
+2026-12-28T11:55:54.1383214Z FOUND: /tmp/gh-aw/runtime/aw_info.json
+2026-12-28T11:55:54.1384609Z MISSING: /tmp/gh-aw/agent/aw_info.json
+2026-12-28T11:55:54.1385793Z MISSING: /tmp/gh-aw/aw-info.jsonl
+2026-12-28T11:55:54.1386914Z MISSING: /tmp/gh-aw/agent_usage.json
+2026-12-28T11:55:54.1388066Z MISSING: /tmp/gh-aw/agent_usage.jsonl
+2026-12-28T11:55:54.1419720Z FOUND: /tmp/gh-aw/agent/harness_retry.json
+2026-12-28T11:55:54.1423655Z MISSING: /tmp/gh-aw/threat-detection/detection_harness_retry.json
+2026-12-28T11:55:54.1425287Z MISSING: /tmp/gh-aw/detection_usage.jsonl
+2026-12-28T11:55:54.1426691Z MISSING: /tmp/gh-aw/threat-detection/detection_usage.jsonl
+2026-12-28T11:55:54.1428104Z MISSING: /tmp/gh-aw/evals/evals.jsonl
+2026-12-28T11:55:54.1429292Z MISSING: /tmp/gh-aw/evals/evals_status.json
+2026-12-28T11:55:54.1430603Z MISSING: /tmp/gh-aw/evals/evals_token_usage.jsonl
+2026-12-28T11:55:54.1433519Z MISSING: /tmp/gh-aw/evals/execution.json
+2026-12-28T11:55:54.1434795Z MISSING: /tmp/gh-aw/evals/evals/execution.json
+2026-12-28T11:55:54.1436107Z MISSING: /tmp/gh-aw/experiments/state.jsonl
+2026-12-28T11:55:54.1437350Z MISSING: /tmp/gh-aw/experiments/state.json
+2026-12-28T11:55:54.1438654Z MISSING: /tmp/gh-aw/experiments/assignments.json
+2026-12-28T11:55:54.1462297Z FOUND: /tmp/gh-aw/github_rate_limits.jsonl
+2026-12-28T11:55:54.1488880Z FOUND: /tmp/gh-aw/safe-output-items.jsonl
+2026-12-28T11:55:54.1494110Z MISSING: /tmp/gh-aw/sandbox/firewall-audit-logs/api-proxy-logs/token-usage.jsonl
+2026-12-28T11:55:54.1496443Z MISSING: /tmp/gh-aw/sandbox/firewall-audit-logs/api-proxy-logs/model-routing.jsonl
+2026-12-28T11:55:54.1550435Z FOUND: /tmp/gh-aw/sandbox/firewall/logs/api-proxy-logs/token-usage.jsonl
+2026-12-28T11:55:54.1555413Z MISSING: /tmp/gh-aw/sandbox/firewall/logs/api-proxy-logs/model-routing.jsonl
+2026-12-28T11:55:54.1557724Z MISSING: /tmp/gh-aw/sandbox/firewall/audit/api-proxy-logs/token-usage.jsonl
+2026-12-28T11:55:54.1559783Z MISSING: /tmp/gh-aw/sandbox/firewall/audit/api-proxy-logs/model-routing.jsonl
+2026-12-28T11:55:54.1562567Z MISSING: /tmp/gh-aw/threat-detection/sandbox/firewall-audit-logs/api-proxy-logs/token-usage.jsonl
+2026-12-28T11:55:54.1565113Z MISSING: /tmp/gh-aw/threat-detection/sandbox/firewall/logs/api-proxy-logs/token-usage.jsonl
+2026-12-28T11:55:54.1567544Z MISSING: /tmp/gh-aw/threat-detection/sandbox/firewall/audit/api-proxy-logs/token-usage.jsonl
+2026-12-28T11:55:54.2192408Z /tmp/gh-aw/usage/agent/execution.json
+2026-12-28T11:55:54.2194039Z /tmp/gh-aw/usage/agent/harness_retry.json
+2026-12-28T11:55:54.2195484Z /tmp/gh-aw/usage/agent/token_usage.jsonl
+2026-12-28T11:55:54.2196830Z /tmp/gh-aw/usage/aw_info.json
+2026-12-28T11:55:54.2198381Z /tmp/gh-aw/usage/detection/token_usage.jsonl
+2026-12-28T11:55:54.2245896Z /tmp/gh-aw/usage/github_rate_limits.jsonl
+2026-12-28T11:55:54.2554564Z ##[group]Run actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3
+2026-12-28T11:55:54.2556752Z with:
+2026-12-28T11:55:54.2561345Z   script: const path = require('path');
+const actionsDir = path.join(process.env.RUNNER_TEMP, 'gh-aw', 'actions');
+const { setupGlobals } = require(path.join(actionsDir, 'setup_globals.cjs'));
+setupGlobals(core, github, context, exec, io, getOctokit);
+const { main } = require(path.join(actionsDir, 'generate_usage_artifacts.cjs'));
+await main();
+
+2026-12-28T11:55:54.2574848Z   github-token: ***
+2026-12-28T11:55:54.2575761Z   debug: false
+2026-12-28T11:55:54.2576655Z   user-agent: actions/github-script
+2026-12-28T11:55:54.2577737Z   result-encoding: json
+2026-12-28T11:55:54.2578633Z   retries: 0
+2026-12-28T11:55:54.2579558Z   retry-exempt-status-codes: 400,401,403,404,422
+2026-12-28T11:55:54.2580717Z env:
+2026-12-28T11:55:54.2581733Z   OTEL_EXPORTER_OTLP_ENDPOINT: 
+2026-12-28T11:55:54.2582786Z   OTEL_EXPORTER_OTLP_PROTOCOL: 
+2026-12-28T11:55:54.2583845Z   GH_AW_OTEL_METRICS: true
+2026-12-28T11:55:54.2584904Z   OTEL_SERVICE_NAME: gh-aw.update-github-info
+2026-12-28T11:55:54.2588181Z   OTEL_RESOURCE_ATTRIBUTES: gh-aw.workflow.name=update-github-info,gh-aw.repository=amandudi/ai-workflow-practice,gh-aw.run.id=52289191556,github.run_id=52289191556,gh-aw.engine.id=copilot
+2026-12-28T11:55:54.2591440Z   OTEL_EXPORTER_OTLP_HEADERS: 
+2026-12-28T11:55:54.2592482Z   GH_AW_OTLP_LOGS_ENABLED: 
+2026-12-28T11:55:54.2593463Z   GH_AW_OTLP_LOGS_MAX_BYTES: 
+2026-12-28T11:55:54.2594577Z   GH_AW_OTLP_ENDPOINTS: [{"url":"","headers":""}]
+2026-12-28T11:55:54.2595810Z   GH_AW_OTLP_IF_MISSING: ignore
+2026-12-28T11:55:54.2598048Z   GH_AW_JOB_DISPLAY_NAMES: {"activation":"activation","agent":"agent","conclusion":"conclusion","detection":"detection","safe_outputs":"safe_outputs"}
+2026-12-28T11:55:54.2601717Z   GH_AW_JOB_RESULTS: {"activation":{"result":"success"},"agent":{"result":"failure"},"detection":{"result":"success"},"safe_outputs":{"result":"success"}}
+2026-12-28T11:55:54.2604848Z   GH_AW_JOB_TIMING_ELIGIBLE: {"activation":true,"agent":true,"conclusion":true,"detection":true,"safe_outputs":true}
+2026-12-28T11:55:54.2606799Z   GH_AW_RUNTIME_FEATURES: 
+2026-12-28T11:55:54.2608209Z   GH_AW_NODE: /home/runner/actions-runner/cached/2.338.2/externals/node24/bin/node
+2026-12-28T11:55:54.2610000Z   GITHUB_AW_OTEL_TRACE_ID: 836c1a7bd0fdd991f627da8df8a81364
+2026-12-28T11:55:54.2611576Z   GITHUB_AW_OTEL_PARENT_SPAN_ID: a822cd57b3947e00
+2026-12-28T11:55:54.2612849Z   GITHUB_AW_OTEL_JOB_START_MS: 1798458946777
+2026-12-28T11:55:54.2614116Z   GH_AW_GRADER_MANIFEST_0: {"version":2,"graders":[]}
+2026-12-28T11:55:54.2615562Z   GH_AW_GRADER_MANIFEST_CHUNKS: 1
+2026-12-28T11:55:54.2616642Z   GH_AW_DETECTION_JOB_RESULT: success
+2026-12-28T11:55:54.2617754Z   GH_AW_DETECTION_CONCLUSION: warning
+2026-12-28T11:55:54.2618872Z   GH_AW_DETECTION_REASON: agent_failure
+2026-12-28T11:55:54.2619949Z   GH_AW_JOB_DURATIONS: 
+2026-12-28T11:55:54.2620987Z   GH_AW_DAILY_AI_CREDITS_GUARDRAIL_STATUS: skipped
+2026-12-28T11:55:54.2622472Z   GH_AW_DAILY_AI_CREDITS_EXCEEDED: false
+2026-12-28T11:55:54.2623609Z   GH_AW_DAILY_AI_CREDITS_TOTAL: 
+2026-12-28T11:55:54.2624665Z   GH_AW_DAILY_AI_CREDITS_ESTIMATED: 
+2026-12-28T11:55:54.2625777Z   GH_AW_DAILY_AI_CREDITS_THRESHOLD: 
+2026-12-28T11:55:54.2626821Z ##[endgroup]
+2026-12-28T11:55:54.4540352Z safe-output-items manifest: 0 item(s) logged (file present but contained no loggable items)
+2026-12-28T11:55:54.4763395Z /tmp/gh-aw/usage/activity/summary.json
+2026-12-28T11:55:55.0189726Z Unified session: unrecognized_engine_log in agent-stdio.log
+2026-12-28T11:55:55.2669838Z === Unified session ===
+2026-12-28T11:55:55.2671720Z File format version: 1
+2026-12-28T11:55:55.2674804Z Records: 121 (collector=3, workflow=6, github_api=74, otel=3, mcp=7, harness=2, firewall=14, safe_output=1, runtime=1, skill=1, prompt=2, model_resolution=1, execution=2, detection=1, guardrail=1, grader=2)
+2026-12-28T11:55:55.2677512Z 
+2026-12-28T11:55:55.2680375Z Chronological trace (user prompts omitted; untimed observations follow):
+2026-12-28T11:55:55.2682029Z 
+2026-12-28T11:55:55.2682876Z [1] collector/conclusion session.format version=1 [file metadata]
+2026-12-28T11:55:55.2684448Z   path=usage/aw_session.jsonl
+2026-12-28T11:55:55.2685238Z 
+2026-12-28T11:55:55.2696025Z [2] workflow/agent workflow.info engineId=copilot model=auto requestedModel=auto triggerType=workflow_dispatch cliVersion=v1.4.8 awfVersion=v0.29.23 mcpgVersion= agentVersion=1.0.113 workflow=update-github-info workflowId=amandudi/ai-workflow-practice/.github/workflows/update-github-info.lock.yml@refs/heads/main workflowCallId=52289191556-1:amandudi/ai-workflow-practice/.github/workflows/update-github-info.lock.yml@refs/heads/main callerWorkflowRef=amandudi/ai-workflow-practice/.github/workflows/update-github-info.lock.yml@refs/heads/main repository=amandudi/ai-workflow-practice runId=52289191556 runAttempt=1 ref=refs/heads/main sha=6619edb2b44aef6d08484dfb34babf1203122281 actor=amandudi targetRepo= +0s
+2026-12-28T11:55:55.2763139Z   path=runtime/aw_info.json
+2026-12-28T11:55:55.2763851Z 
+2026-12-28T11:55:55.2764597Z [3] workflow/agent model.config [extension payload omitted] [untimed]
+2026-12-28T11:55:55.2766075Z   path=runtime/aw_info.json
+2026-12-28T11:55:55.2766693Z 
+2026-12-28T11:55:55.2768321Z [4] github_api/workflow github_api.rate_limit source=response_headers operation=repos.getContent resource=core remaining=4990 limit=5000 +2.311s
+2026-12-28T11:55:55.2770692Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.2771609Z 
+2026-12-28T11:55:55.2773244Z [5] github_api/workflow github_api.rate_limit source=response_headers operation=repos.getContent resource=core remaining=4989 limit=5000 +0.171s
+2026-12-28T11:55:55.2775635Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.2776281Z 
+2026-12-28T11:55:55.2778085Z [6] otel/agent otel.span name=gh-aw.agent.setup traceId=836c1a7bd0fdd991f627da8df8a81364 spanId=e2cb32060a9ec536 parentSpanId=991a5d3eb3556258 code=1 +16.579s
+2026-12-28T11:55:55.2780596Z   path=otel.jsonl
+2026-12-28T11:55:55.2781293Z 
+2026-12-28T11:55:55.2783649Z [7] otel/agent otel.span name=gh-aw.agent.conclusion traceId=836c1a7bd0fdd991f627da8df8a81364 spanId=1600c86d1731bba6 parentSpanId=e2cb32060a9ec536 code=2 message=copilot cli exited with code 1 +3.838s
+2026-12-28T11:55:55.2786681Z   path=otel.jsonl
+2026-12-28T11:55:55.2787194Z 
+2026-12-28T11:55:55.2788570Z [8] mcp/agent mcp.configuration servers=[serverName=github transport=stdio; serverName=safeoutputs transport=stdio] +25.02s
+2026-12-28T11:55:55.2790711Z   path=mcp-logs/configuration.jsonl
+2026-12-28T11:55:55.2791583Z 
+2026-12-28T11:55:55.2792807Z [9] mcp/agent mcp.rpc.request serverName=safeoutputs direction=OUT method=tools/list +8.37s
+2026-12-28T11:55:55.2794564Z   path=mcp-logs/rpc-messages.jsonl
+2026-12-28T11:55:55.2795258Z 
+2026-12-28T11:55:55.2796372Z [10] mcp/agent mcp.rpc.response serverName=safeoutputs direction=IN rpcId=1 [response observed] +0.009s
+2026-12-28T11:55:55.2798269Z   path=mcp-logs/rpc-messages.jsonl
+2026-12-28T11:55:55.2798963Z 
+2026-12-28T11:55:55.2799877Z [11] mcp/agent mcp.rpc.request serverName=github direction=OUT method=tools/list +0.939s
+2026-12-28T11:55:55.2822323Z   path=mcp-logs/rpc-messages.jsonl
+2026-12-28T11:55:55.2823091Z 
+2026-12-28T11:55:55.2824162Z [12] mcp/agent mcp.rpc.response serverName=github direction=IN rpcId=1 [response observed] +0.029s
+2026-12-28T11:55:55.2826065Z   path=mcp-logs/rpc-messages.jsonl
+2026-12-28T11:55:55.2826780Z 
+2026-12-28T11:55:55.2827731Z [13] mcp/agent mcp.rpc.request serverName=github direction=OUT method=prompts/list +0.003s
+2026-12-28T11:55:55.2829481Z   path=mcp-logs/rpc-messages.jsonl
+2026-12-28T11:55:55.2830212Z 
+2026-12-28T11:55:55.2831432Z [14] mcp/agent mcp.rpc.response serverName=github direction=IN rpcId=1 [response observed] +0.003s
+2026-12-28T11:55:55.2833259Z   path=mcp-logs/rpc-messages.jsonl
+2026-12-28T11:55:55.2833954Z 
+2026-12-28T11:55:55.2835432Z [15] github_api/workflow github_api.rate_limit source=rate_limit_api operation=agent_start resource=core remaining=4989 limit=5000 +1.024s
+2026-12-28T11:55:55.2837905Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.2838569Z 
+2026-12-28T11:55:55.2839994Z [16] github_api/workflow github_api.rate_limit source=rate_limit_api operation=agent_start resource=search remaining=30 limit=30 +0s
+2026-12-28T11:55:55.2933184Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.2933898Z 
+2026-12-28T11:55:55.2935418Z [17] github_api/workflow github_api.rate_limit source=rate_limit_api operation=agent_start resource=graphql remaining=5000 limit=5000 +0s
+2026-12-28T11:55:55.2937673Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.2938363Z 
+2026-12-28T11:55:55.2940026Z [18] github_api/workflow github_api.rate_limit source=rate_limit_api operation=agent_start resource=integration_manifest remaining=5000 limit=5000 +0s
+2026-12-28T11:55:55.2942758Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.2943420Z 
+2026-12-28T11:55:55.2944963Z [19] github_api/workflow github_api.rate_limit source=rate_limit_api operation=agent_start resource=source_import remaining=100 limit=100 +0s
+2026-12-28T11:55:55.2947253Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.2947898Z 
+2026-12-28T11:55:55.2949494Z [20] github_api/workflow github_api.rate_limit source=rate_limit_api operation=agent_start resource=code_scanning_autofix remaining=10 limit=10 +0s
+2026-12-28T11:55:55.2951999Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.2952651Z 
+2026-12-28T11:55:55.2954404Z [21] github_api/workflow github_api.rate_limit source=rate_limit_api operation=agent_start resource=actions_runner_registration remaining=10000 limit=10000 +0s
+2026-12-28T11:55:55.2958592Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.2959274Z 
+2026-12-28T11:55:55.2960731Z [22] github_api/workflow github_api.rate_limit source=rate_limit_api operation=agent_start resource=scim remaining=15000 limit=15000 +0s
+2026-12-28T11:55:55.2963172Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.2963831Z 
+2026-12-28T11:55:55.2965472Z [23] github_api/workflow github_api.rate_limit source=rate_limit_api operation=agent_start resource=dependency_snapshots remaining=100 limit=100 +0s
+2026-12-28T11:55:55.2967846Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.2968489Z 
+2026-12-28T11:55:55.2970120Z [24] github_api/workflow github_api.rate_limit source=rate_limit_api operation=agent_start resource=dependency_sbom remaining=100 limit=100 +0s
+2026-12-28T11:55:55.2990455Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.2991468Z 
+2026-12-28T11:55:55.2992992Z [25] github_api/workflow github_api.rate_limit source=rate_limit_api operation=agent_start resource=audit_log remaining=1750 limit=1750 +0s
+2026-12-28T11:55:55.2995512Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.2996164Z 
+2026-12-28T11:55:55.2997737Z [26] github_api/workflow github_api.rate_limit source=rate_limit_api operation=agent_start resource=audit_log_streaming remaining=15 limit=15 +0s
+2026-12-28T11:55:55.3000049Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.3000688Z 
+2026-12-28T11:55:55.3002361Z [27] github_api/workflow github_api.rate_limit source=rate_limit_api operation=agent_start resource=code_search remaining=10 limit=10 +0s
+2026-12-28T11:55:55.3004585Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.3005235Z 
+2026-12-28T11:55:55.3006862Z [28] github_api/workflow github_api.rate_limit source=rate_limit_api operation=agent_start resource=copilot_usage_records remaining=1750 limit=1750 +0s
+2026-12-28T11:55:55.3009234Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.3009870Z 
+2026-12-28T11:55:55.3011734Z [29] github_api/workflow github_api.rate_limit source=rate_limit_api operation=agent_start resource=enterprise_token_inventory remaining=1750 limit=1750 +0s
+2026-12-28T11:55:55.3014219Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.3014863Z 
+2026-12-28T11:55:55.3017098Z [30] otel/agent otel.span name=gh-aw.agent.agent traceId=836c1a7bd0fdd991f627da8df8a81364 spanId=6787102b19cca51d parentSpanId=1600c86d1731bba6 code=2 message=copilot cli exited with code 1 +0.041s
+2026-12-28T11:55:55.3020041Z   path=otel.jsonl
+2026-12-28T11:55:55.3020668Z 
+2026-12-28T11:55:55.3112000Z [31] harness/agent harness.retry [extension payload omitted] [untimed]
+2026-12-28T11:55:55.3113656Z   path=agent/harness_retry.json
+2026-12-28T11:55:55.3114319Z 
+2026-12-28T11:55:55.3115081Z [32] harness/agent harness.attempt [extension payload omitted] +0.145s
+2026-12-28T11:55:55.3116559Z   path=agent/harness_retry.json
+2026-12-28T11:55:55.3117208Z 
+2026-12-28T11:55:55.3118264Z [33] firewall/agent firewall.http_access host=- method=- status=0 decision=NONE_NONE +11.951s
+2026-12-28T11:55:55.3120046Z   path=sandbox/firewall/logs/audit.jsonl
+2026-12-28T11:55:55.3120837Z 
+2026-12-28T11:55:55.3122310Z [34] firewall/agent firewall.http_access host=api.github.com:443 method=CONNECT status=200 decision=TCP_TUNNEL +1.155s
+2026-12-28T11:55:55.3124382Z   path=sandbox/firewall/logs/audit.jsonl
+2026-12-28T11:55:55.3125131Z 
+2026-12-28T11:55:55.3126436Z [35] firewall/agent firewall.http_access host=api.github.com:443 method=CONNECT status=200 decision=TCP_TUNNEL +0.167s
+2026-12-28T11:55:55.3128494Z   path=sandbox/firewall/logs/audit.jsonl
+2026-12-28T11:55:55.3129241Z 
+2026-12-28T11:55:55.3130601Z [36] firewall/agent firewall.http_access host=api.githubcopilot.com:443 method=CONNECT status=200 decision=TCP_TUNNEL +0.086s
+2026-12-28T11:55:55.3132930Z   path=sandbox/firewall/logs/audit.jsonl
+2026-12-28T11:55:55.3133677Z 
+2026-12-28T11:55:55.3135025Z [37] firewall/agent firewall.http_access host=api.githubcopilot.com:443 method=CONNECT status=200 decision=TCP_TUNNEL +0.01s
+2026-12-28T11:55:55.3137150Z   path=sandbox/firewall/logs/audit.jsonl
+2026-12-28T11:55:55.3137893Z 
+2026-12-28T11:55:55.3139148Z [38] firewall/agent firewall.http_access host=api.github.com:443 method=CONNECT status=200 decision=TCP_TUNNEL +0.271s
+2026-12-28T11:55:55.3141344Z   path=sandbox/firewall/logs/audit.jsonl
+2026-12-28T11:55:55.3142109Z 
+2026-12-28T11:55:55.3143372Z [39] firewall/agent firewall.http_access host=api.github.com:443 method=CONNECT status=200 decision=TCP_TUNNEL +0.196s
+2026-12-28T11:55:55.3145412Z   path=sandbox/firewall/logs/audit.jsonl
+2026-12-28T11:55:55.3146163Z 
+2026-12-28T11:55:55.3147113Z [40] firewall/agent firewall.http_access host=- method=- status=0 decision=NONE_NONE +0.141s
+2026-12-28T11:55:55.3148844Z   path=sandbox/firewall/logs/audit.jsonl
+2026-12-28T11:55:55.3149590Z 
+2026-12-28T11:55:55.3150527Z [41] firewall/agent firewall.http_access host=- method=- status=0 decision=NONE_NONE +2.026s
+2026-12-28T11:55:55.3192745Z   path=sandbox/firewall/logs/audit.jsonl
+2026-12-28T11:55:55.3193536Z 
+2026-12-28T11:55:55.3194789Z [42] firewall/agent firewall.http_access host=api.github.com:443 method=CONNECT status=200 decision=TCP_TUNNEL +1.905s
+2026-12-28T11:55:55.3197065Z   path=sandbox/firewall/logs/audit.jsonl
+2026-12-28T11:55:55.3197810Z 
+2026-12-28T11:55:55.3198765Z [43] firewall/agent firewall.http_access host=- method=- status=0 decision=NONE_NONE +0.124s
+2026-12-28T11:55:55.3200499Z   path=sandbox/firewall/logs/audit.jsonl
+2026-12-28T11:55:55.3201409Z 
+2026-12-28T11:55:55.3202370Z [44] firewall/agent firewall.http_access host=- method=- status=0 decision=NONE_NONE +2.028s
+2026-12-28T11:55:55.3204177Z   path=sandbox/firewall/logs/audit.jsonl
+2026-12-28T11:55:55.3204953Z 
+2026-12-28T11:55:55.3205926Z [45] firewall/agent firewall.http_access host=- method=- status=0 decision=NONE_NONE +2.027s
+2026-12-28T11:55:55.3207730Z   path=sandbox/firewall/logs/audit.jsonl
+2026-12-28T11:55:55.3208500Z 
+2026-12-28T11:55:55.3209992Z [46] github_api/workflow github_api.rate_limit source=rate_limit_api operation=agent_end resource=core remaining=4989 limit=5000 +3.455s
+2026-12-28T11:55:55.3212437Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.3213133Z 
+2026-12-28T11:55:55.3214551Z [47] github_api/workflow github_api.rate_limit source=rate_limit_api operation=agent_end resource=search remaining=30 limit=30 +0s
+2026-12-28T11:55:55.3216740Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.3217417Z 
+2026-12-28T11:55:55.3218957Z [48] github_api/workflow github_api.rate_limit source=rate_limit_api operation=agent_end resource=graphql remaining=5000 limit=5000 +0s
+2026-12-28T11:55:55.3401742Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.3402611Z 
+2026-12-28T11:55:55.3404335Z [49] github_api/workflow github_api.rate_limit source=rate_limit_api operation=agent_end resource=integration_manifest remaining=5000 limit=5000 +0s
+2026-12-28T11:55:55.3406837Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.3407488Z 
+2026-12-28T11:55:55.3408983Z [50] github_api/workflow github_api.rate_limit source=rate_limit_api operation=agent_end resource=source_import remaining=100 limit=100 +0s
+2026-12-28T11:55:55.3451550Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.3452363Z 
+2026-12-28T11:55:55.3454025Z [51] github_api/workflow github_api.rate_limit source=rate_limit_api operation=agent_end resource=code_scanning_autofix remaining=10 limit=10 +0s
+2026-12-28T11:55:55.3456387Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.3457048Z 
+2026-12-28T11:55:55.3458801Z [52] github_api/workflow github_api.rate_limit source=rate_limit_api operation=agent_end resource=actions_runner_registration remaining=10000 limit=10000 +0s
+2026-12-28T11:55:55.3461430Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.3462100Z 
+2026-12-28T11:55:55.3463563Z [53] github_api/workflow github_api.rate_limit source=rate_limit_api operation=agent_end resource=scim remaining=15000 limit=15000 +0s
+2026-12-28T11:55:55.3465764Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.3466408Z 
+2026-12-28T11:55:55.3467985Z [54] github_api/workflow github_api.rate_limit source=rate_limit_api operation=agent_end resource=dependency_snapshots remaining=100 limit=100 +0s
+2026-12-28T11:55:55.3470317Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.3470961Z 
+2026-12-28T11:55:55.3472635Z [55] github_api/workflow github_api.rate_limit source=rate_limit_api operation=agent_end resource=dependency_sbom remaining=100 limit=100 +0s
+2026-12-28T11:55:55.3474922Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.3475569Z 
+2026-12-28T11:55:55.3477033Z [56] github_api/workflow github_api.rate_limit source=rate_limit_api operation=agent_end resource=audit_log remaining=1750 limit=1750 +0s
+2026-12-28T11:55:55.3479241Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.3479888Z 
+2026-12-28T11:55:55.3481580Z [57] github_api/workflow github_api.rate_limit source=rate_limit_api operation=agent_end resource=audit_log_streaming remaining=15 limit=15 +0s
+2026-12-28T11:55:55.3483891Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.3484539Z 
+2026-12-28T11:55:55.3486014Z [58] github_api/workflow github_api.rate_limit source=rate_limit_api operation=agent_end resource=code_search remaining=10 limit=10 +0s
+2026-12-28T11:55:55.3488472Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.3489120Z 
+2026-12-28T11:55:55.3490717Z [59] github_api/workflow github_api.rate_limit source=rate_limit_api operation=agent_end resource=copilot_usage_records remaining=1750 limit=1750 +0s
+2026-12-28T11:55:55.3504713Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.3505518Z 
+2026-12-28T11:55:55.3507217Z [60] github_api/workflow github_api.rate_limit source=rate_limit_api operation=agent_end resource=enterprise_token_inventory remaining=1750 limit=1750 +0s
+2026-12-28T11:55:55.3509657Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.3510299Z 
+2026-12-28T11:55:55.3511872Z [61] safe_output/safe_outputs safe_output.execution type=report_incomplete messageIndex=0 status=success staged=false +98.345s
+2026-12-28T11:55:55.3514044Z   path=safe-output-executions.jsonl
+2026-12-28T11:55:55.3514761Z 
+2026-12-28T11:55:55.3516523Z [62] github_api/workflow github_api.rate_limit source=response_headers operation=search.issuesAndPullRequests resource=search remaining=29 limit=30 +16.182s
+2026-12-28T11:55:55.3519052Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.3519701Z 
+2026-12-28T11:55:55.3521510Z [63] github_api/workflow github_api.rate_limit source=response_headers operation=issues.createComment resource=core remaining=4988 limit=5000 +0.508s
+2026-12-28T11:55:55.3523912Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.3524725Z 
+2026-12-28T11:55:55.3526545Z [64] github_api/workflow github_api.rate_limit source=response_headers operation=actions.listJobsForWorkflowRun resource=core remaining=4987 limit=5000 +0.977s
+2026-12-28T11:55:55.3529087Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.3529733Z 
+2026-12-28T11:55:55.3531636Z [65] github_api/workflow github_api.rate_limit source=response_headers operation=search.issuesAndPullRequests resource=search remaining=28 limit=30 +0.32s
+2026-12-28T11:55:55.3534214Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.3534905Z 
+2026-12-28T11:55:55.3536531Z [66] github_api/workflow github_api.rate_limit source=response_headers operation=issues.listForRepo resource=core remaining=4986 limit=5000 +0.298s
+2026-12-28T11:55:55.3582572Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.3583280Z 
+2026-12-28T11:55:55.3584824Z [67] github_api/workflow github_api.rate_limit source=response_headers operation=issues.get resource=core remaining=4985 limit=5000 +0.224s
+2026-12-28T11:55:55.3587159Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.3587818Z 
+2026-12-28T11:55:55.3589446Z [68] github_api/workflow github_api.rate_limit source=response_headers operation=issues.listComments resource=core remaining=4984 limit=5000 +0.233s
+2026-12-28T11:55:55.3592032Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.3592685Z 
+2026-12-28T11:55:55.3594350Z [69] github_api/workflow github_api.rate_limit source=response_headers operation=issues.updateComment resource=core remaining=4982 limit=5000 +0.721s
+2026-12-28T11:55:55.3596826Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.3597521Z 
+2026-12-28T11:55:55.3599308Z [70] github_api/workflow github_api.rate_limit source=response_headers operation=search.issuesAndPullRequests resource=search remaining=27 limit=30 +0.204s
+2026-12-28T11:55:55.3602040Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.3602728Z 
+2026-12-28T11:55:55.3604315Z [71] github_api/workflow github_api.rate_limit source=response_headers operation=rateLimit.get resource=core remaining=4982 limit=5000 +0.392s
+2026-12-28T11:55:55.3606677Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.3607357Z 
+2026-12-28T11:55:55.3608990Z [72] github_api/workflow github_api.rate_limit source=rate_limit_api operation=report_failed_jobs_before resource=core remaining=4982 limit=5000 +0s
+2026-12-28T11:55:55.3611557Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.3612254Z 
+2026-12-28T11:55:55.3613887Z [73] github_api/workflow github_api.rate_limit source=rate_limit_api operation=report_failed_jobs_before resource=search remaining=27 limit=30 +0s
+2026-12-28T11:55:55.3616431Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.3617077Z 
+2026-12-28T11:55:55.3618685Z [74] github_api/workflow github_api.rate_limit source=rate_limit_api operation=report_failed_jobs_before resource=graphql remaining=5000 limit=5000 +0s
+2026-12-28T11:55:55.3671310Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.3672097Z 
+2026-12-28T11:55:55.3673933Z [75] github_api/workflow github_api.rate_limit source=rate_limit_api operation=report_failed_jobs_before resource=integration_manifest remaining=5000 limit=5000 +0s
+2026-12-28T11:55:55.3676451Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.3677086Z 
+2026-12-28T11:55:55.3678751Z [76] github_api/workflow github_api.rate_limit source=rate_limit_api operation=report_failed_jobs_before resource=source_import remaining=100 limit=100 +0s
+2026-12-28T11:55:55.3681343Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.3681999Z 
+2026-12-28T11:55:55.3683730Z [77] github_api/workflow github_api.rate_limit source=rate_limit_api operation=report_failed_jobs_before resource=code_scanning_autofix remaining=10 limit=10 +0s
+2026-12-28T11:55:55.3686241Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.3686886Z 
+2026-12-28T11:55:55.3688791Z [78] github_api/workflow github_api.rate_limit source=rate_limit_api operation=report_failed_jobs_before resource=actions_runner_registration remaining=10000 limit=10000 +0s
+2026-12-28T11:55:55.3691734Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.3692403Z 
+2026-12-28T11:55:55.3694000Z [79] github_api/workflow github_api.rate_limit source=rate_limit_api operation=report_failed_jobs_before resource=scim remaining=15000 limit=15000 +0s
+2026-12-28T11:55:55.3698483Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.3699157Z 
+2026-12-28T11:55:55.3700938Z [80] github_api/workflow github_api.rate_limit source=rate_limit_api operation=report_failed_jobs_before resource=dependency_snapshots remaining=100 limit=100 +0s
+2026-12-28T11:55:55.3703692Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.3704337Z 
+2026-12-28T11:55:55.3706043Z [81] github_api/workflow github_api.rate_limit source=rate_limit_api operation=report_failed_jobs_before resource=dependency_sbom remaining=100 limit=100 +0s
+2026-12-28T11:55:55.3708447Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.3709080Z 
+2026-12-28T11:55:55.3710699Z [82] github_api/workflow github_api.rate_limit source=rate_limit_api operation=report_failed_jobs_before resource=audit_log remaining=1750 limit=1750 +0s
+2026-12-28T11:55:55.3763562Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.3764251Z 
+2026-12-28T11:55:55.3766003Z [83] github_api/workflow github_api.rate_limit source=rate_limit_api operation=report_failed_jobs_before resource=audit_log_streaming remaining=15 limit=15 +0s
+2026-12-28T11:55:55.3768456Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.3769101Z 
+2026-12-28T11:55:55.3770727Z [84] github_api/workflow github_api.rate_limit source=rate_limit_api operation=report_failed_jobs_before resource=code_search remaining=10 limit=10 +0s
+2026-12-28T11:55:55.3773294Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.3773945Z 
+2026-12-28T11:55:55.3775734Z [85] github_api/workflow github_api.rate_limit source=rate_limit_api operation=report_failed_jobs_before resource=copilot_usage_records remaining=1750 limit=1750 +0s
+2026-12-28T11:55:55.3778232Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.3778875Z 
+2026-12-28T11:55:55.3780731Z [86] github_api/workflow github_api.rate_limit source=rate_limit_api operation=report_failed_jobs_before resource=enterprise_token_inventory remaining=1750 limit=1750 +0s
+2026-12-28T11:55:55.3783494Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.3784130Z 
+2026-12-28T11:55:55.3785703Z [87] github_api/workflow github_api.rate_limit source=response_headers operation=rateLimit.get resource=core remaining=4982 limit=5000 +0.184s
+2026-12-28T11:55:55.3787983Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.3788614Z 
+2026-12-28T11:55:55.3790183Z [88] github_api/workflow github_api.rate_limit source=rate_limit_api operation=report_failed_jobs_after resource=core remaining=4982 limit=5000 +0s
+2026-12-28T11:55:55.3792903Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.3793552Z 
+2026-12-28T11:55:55.3795112Z [89] github_api/workflow github_api.rate_limit source=rate_limit_api operation=report_failed_jobs_after resource=search remaining=27 limit=30 +0s
+2026-12-28T11:55:55.3797405Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.3798037Z 
+2026-12-28T11:55:55.3799625Z [90] github_api/workflow github_api.rate_limit source=rate_limit_api operation=report_failed_jobs_after resource=graphql remaining=5000 limit=5000 +0s
+2026-12-28T11:55:55.3834729Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.3835435Z 
+2026-12-28T11:55:55.3837264Z [91] github_api/workflow github_api.rate_limit source=rate_limit_api operation=report_failed_jobs_after resource=integration_manifest remaining=5000 limit=5000 +0s
+2026-12-28T11:55:55.3839788Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.3840438Z 
+2026-12-28T11:55:55.3842372Z [92] github_api/workflow github_api.rate_limit source=rate_limit_api operation=report_failed_jobs_after resource=source_import remaining=100 limit=100 +0s
+2026-12-28T11:55:55.3844822Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.3845462Z 
+2026-12-28T11:55:55.3847200Z [93] github_api/workflow github_api.rate_limit source=rate_limit_api operation=report_failed_jobs_after resource=code_scanning_autofix remaining=10 limit=10 +0s
+2026-12-28T11:55:55.3849853Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.3851955Z 
+2026-12-28T11:55:55.3853959Z [94] github_api/workflow github_api.rate_limit source=rate_limit_api operation=report_failed_jobs_after resource=actions_runner_registration remaining=10000 limit=10000 +0s
+2026-12-28T11:55:55.3856653Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.3857294Z 
+2026-12-28T11:55:55.3858914Z [95] github_api/workflow github_api.rate_limit source=rate_limit_api operation=report_failed_jobs_after resource=scim remaining=15000 limit=15000 +0s
+2026-12-28T11:55:55.3861493Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.3862195Z 
+2026-12-28T11:55:55.3863986Z [96] github_api/workflow github_api.rate_limit source=rate_limit_api operation=report_failed_jobs_after resource=dependency_snapshots remaining=100 limit=100 +0s
+2026-12-28T11:55:55.3866508Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.3867137Z 
+2026-12-28T11:55:55.3868919Z [97] github_api/workflow github_api.rate_limit source=rate_limit_api operation=report_failed_jobs_after resource=dependency_sbom remaining=100 limit=100 +0s
+2026-12-28T11:55:55.3901964Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.3902760Z 
+2026-12-28T11:55:55.3904480Z [98] github_api/workflow github_api.rate_limit source=rate_limit_api operation=report_failed_jobs_after resource=audit_log remaining=1750 limit=1750 +0s
+2026-12-28T11:55:55.3906915Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.3907574Z 
+2026-12-28T11:55:55.3909295Z [99] github_api/workflow github_api.rate_limit source=rate_limit_api operation=report_failed_jobs_after resource=audit_log_streaming remaining=15 limit=15 +0s
+2026-12-28T11:55:55.3912002Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.3912652Z 
+2026-12-28T11:55:55.3914303Z [100] github_api/workflow github_api.rate_limit source=rate_limit_api operation=report_failed_jobs_after resource=code_search remaining=10 limit=10 +0s
+2026-12-28T11:55:55.3916670Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.3917307Z 
+2026-12-28T11:55:55.3919107Z [101] github_api/workflow github_api.rate_limit source=rate_limit_api operation=report_failed_jobs_after resource=copilot_usage_records remaining=1750 limit=1750 +0s
+2026-12-28T11:55:55.3921803Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.3922454Z 
+2026-12-28T11:55:55.3924322Z [102] github_api/workflow github_api.rate_limit source=rate_limit_api operation=report_failed_jobs_after resource=enterprise_token_inventory remaining=1750 limit=1750 +0s
+2026-12-28T11:55:55.3926916Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.3927550Z 
+2026-12-28T11:55:55.3929467Z [103] github_api/workflow github_api.rate_limit source=response_headers operation=actions.listJobsForWorkflowRunAttempt resource=core remaining=4981 limit=5000 +0.912s
+2026-12-28T11:55:55.3932536Z   path=github_rate_limits.jsonl
+2026-12-28T11:55:55.3933187Z 
+2026-12-28T11:55:55.3933952Z [104] runtime/agent runtime.container [extension payload omitted] [untimed]
+2026-12-28T11:55:55.3935499Z   path=mcp-logs/runtime-container.json
+2026-12-28T11:55:55.3936240Z 
+2026-12-28T11:55:55.3936923Z [105] skill/activation skill.inventory installed skills=1 [untimed]
+2026-12-28T11:55:55.3938330Z   path=skill_inventory.json
+2026-12-28T11:55:55.3938936Z 
+2026-12-28T11:55:55.4513945Z [108] firewall/agent model.inventory endpoints=[   {     "provider": "openai",     "configured": false   },   {     "provider": "anthropic",     "configured": false   },   {     "provider": "copilot",     "configured": true,     "models": [       "claude-fable-5.1",       "claude-fable-5.2",       "claude-haiku-4.5",       "claude-haiku-5.5",       "claude-opus-5",       "claude-opus-5.5",       "claude-opus-5.6",       "claude-sonnet-5",       "claude-sonnet-5.5",       "claude-sonnet-5.6",       "copilot-search-a",       "copilot-search-b",       "gpt-3.5-turbo",       "gpt-3.5-turbo-0613",       "gpt-4",       "gpt-4-0613",       "gpt-4-o-preview",       "gpt-4.1",       "gpt-4.1-2025-04-14",       "gpt-41-copilot",       "gpt-4o",       "gpt-4o-2024-05-13",       "gpt-4o-2024-08-06",       "gpt-4o-2024-11-20",       "gpt-4o-mini",       "gpt-4o-mini-2024-07-18",       "gpt-5.6-luna",       "gpt-5.6-luna-free-auto",       "gpt-5.6-luna-utility",       "gpt-5.6-sol",       "gpt-6-astra",       "gpt-6-luna",       "gpt-6-luna-decisions",       "gpt-6-sol",       "gpt-6.1-sol",       "kimi-k3.1-pro",       "mai-code-2",       "mai-code-2-flash",       "microsoft-decision-1-1",       "text-embedding-3-small",       "text-embedding-3-small-inference",       "text-embedding-ada-002"     ],     "routingModels": [       {         "modelId": "claude-fable-5.1",         "supportedEndpoints": [           "/v1/messages",           "/chat/completions"         ],         "supportedReasoningEfforts": [           "low",           "medium",           "high",           "xhigh",           "max"         ],         "contextWindowTokens": 1000000       },       {         "modelId": "claude-fable-5.2",         "supportedEndpoints": [           "/v1/messages",           "/chat/completions"         ],         "supportedReasoningEfforts": [           "low",           "medium",           "high",           "xhigh",           "max"         ],         "contextWindowTokens": 1000000       },       {         "modelId": "claude-haiku-4.5",         "supportedEndpoints": [           "/chat/completions",           "/v1/messages"         ],         "supportedReasoningEfforts": [],         "contextWindowTokens": 144000       },       {         "modelId": "claude-haiku-5.5",         "supportedEndpoints": [           "/v1/messages",           "/chat/completions"         ],         "supportedReasoningEfforts": [           "low",           "medium",           "high",           "xhigh",           "max"         ],         "contextWindowTokens": 1000000       },       {         "modelId": "claude-opus-5",         "supportedEndpoints": [           "/v1/messages",           "/chat/completions"         ],         "supportedReasoningEfforts": [           "low",           "medium",           "high",           "xhigh",           "max"         ],         "contextWindowTokens": 1000000       },       {         "modelId": "claude-opus-5.5",         "supportedEndpoints": [           "/v1/messages",           "/chat/completions"         ],         "supportedReasoningEfforts": [           "low",           "medium",           "high",           "xhigh",           "max"         ],         "contextWindowTokens": 1000000       },       {         "modelId": "claude-opus-5.6",         "supportedEndpoints": [           "/v1/messages",           "/chat/completions"         ],         "supportedReasoningEfforts": [           "low",           "medium",           "high",           "xhigh",           "max"         ],         "contextWindowTokens": 1000000       },       {         "modelId": "claude-sonnet-5",         "supportedEndpoints": [           "/v1/messages",           "/chat/completions"         ],         "supportedReasoningEfforts": [           "low",           "medium",           "high",           "xhigh",           "max"         ],         "contextWindowTokens": 1000000       },       {         "modelId": "claude-sonnet-5.5",         "supportedEndpoints": [           "/v1/messages",           "/chat/completions"         ],         "supportedReasoningEfforts": [           "low",           "medium",           "high",           "xhigh",           "max"         ],         "contextWindowTokens": 1000000       },       {         "modelId": "claude-sonnet-5.6",         "supportedEndpoints": [           "/v1/messages",           "/chat/completions"         ],         "supportedReasoningEfforts": [           "low",           "medium",           "high",           "xhigh",           "max"         ],         "contextWindowTokens": 1000000       },       {         "modelId": "copilot-search-a",         "supportedEndpoints": [           "/chat/completions"         ],         "supportedReasoningEfforts": [],         "contextWindowTokens": 260000       },       {         "modelId": "copilot-search-b",         "supportedEndpoints": [           "/chat/completions"         ],         "supportedReasoningEfforts": [],         "contextWindowTokens": 260000       },       {         "modelId": "gpt-3.5-turbo",         "supportedEndpoints": [],         "supportedReasoningEfforts": [],         "contextWindowTokens": 16384       },       {         "modelId": "gpt-3.5-turbo-0613",         "supportedEndpoints": [],         "supportedReasoningEfforts": [],         "contextWindowTokens": 16384       },       {         "modelId": "gpt-4",         "supportedEndpoints": [],         "supportedReasoningEfforts": [],         "contextWindowTokens": 32768       },       {         "modelId": "gpt-4-0613",         "supportedEndpoints": [],         "supportedReasoningEfforts": [],         "contextWindowTokens": 32768       },       {         "modelId": "gpt-4-o-preview",         "supportedEndpoints": [],         "supportedReasoningEfforts": [],         "contextWindowTokens": 128000       },       {         "modelId": "gpt-4.1",         "supportedEndpoints": [],         "supportedReasoningEfforts": [],         "contextWindowTokens": 128000       },       {         "modelId": "gpt-4.1-2025-04-14",         "supportedEndpoints": [],         "supportedReasoningEfforts": [],         "contextWindowTokens": 128000       },       {         "modelId": "gpt-41-copilot",         "supportedEndpoints": [],         "supportedReasoningEfforts": []       },       {         "modelId": "gpt-4o",         "supportedEndpoints": [],         "supportedReasoningEfforts": [],         "contextWindowTokens": 128000       },       {         "modelId": "gpt-4o-2024-05-13",         "supportedEndpoints": [],         "supportedReasoningEfforts": [],         "contextWindowTokens": 128000       },       {         "modelId": "gpt-4o-2024-08-06",         "supportedEndpoints": [],         "supportedReasoningEfforts": [],         "contextWindowTokens": 128000       },       {         "modelId": "gpt-4o-2024-11-20",         "supportedEndpoints": [],         "supportedReasoningEfforts": [],         "contextWindowTokens": 128000       },       {         "modelId": "gpt-4o-mini",         "supportedEndpoints": [],         "supportedReasoningEfforts": [],         "contextWindowTokens": 128000       },       {         "modelId": "gpt-4o-mini-2024-07-18",         "supportedEndpoints": [],         "supportedReasoningEfforts": [],         "contextWindowTokens": 128000       },       {         "modelId": "gpt-5.6-luna",         "supportedEndpoints": [           "/responses",           "ws:/responses"         ],         "supportedReasoningEfforts": [           "none",           "low",           "medium",           "high",           "xhigh",           "max"         ],         "contextWindowTokens": 1050000       },       {         "modelId": "gpt-5.6-luna-free-auto",         "supportedEndpoints": [           "/responses",           "ws:/responses"         ],         "supportedReasoningEfforts": [           "none",           "low",           "medium",           "high",           "xhigh",           "max"         ],         "contextWindowTokens": 1050000       },       {         "modelId": "gpt-5.6-luna-utility",         "supportedEndpoints": [           "/responses",           "ws:/respon... [truncated: long summary line]
+2026-12-28T11:55:55.4601438Z   path=sandbox/firewall/awf-reflect.json
+2026-12-28T11:55:55.4602234Z 
+2026-12-28T11:55:55.4604997Z [109] model_resolution/agent model.resolution engine=copilot role=main configured_model=auto resolved_model=null provider=copilot status=failed cause=no_eligible_candidate selection_source=tier_fallback [untimed]
+2026-12-28T11:55:55.4608167Z   path=agent/model-resolution.json
+2026-12-28T11:55:55.4608901Z 
+2026-12-28T11:55:55.4609395Z [110] execution/agent execution.result  [untimed]
+2026-12-28T11:55:55.4610588Z   path=agent_execution.json
+2026-12-28T11:55:55.4611362Z 
+2026-12-28T11:55:55.4612565Z [111] detection/detection detection.result jobResult=success conclusion=warning reason=agent_failure [untimed]
+2026-12-28T11:55:55.4614536Z   path=usage/detection/detection_result.json
+2026-12-28T11:55:55.4615299Z 
+2026-12-28T11:55:55.4616515Z [112] execution/agent agent.execution categories=[] errorCodes=[] errorTypes=[] exitCode=1 [untimed]
+2026-12-28T11:55:55.4618287Z   path=agent-errors.jsonl
+2026-12-28T11:55:55.4618864Z 
+2026-12-28T11:55:55.4619757Z [113] guardrail/activation guardrail.daily_aic status=skipped exceeded=false [untimed]
+2026-12-28T11:55:55.4621555Z   path=usage/aw_session.jsonl
+2026-12-28T11:55:55.4622184Z 
+2026-12-28T11:55:55.4623275Z [114] workflow/conclusion workflow.job_result jobId=activation result=success durationMs=20000 [untimed]
+2026-12-28T11:55:55.4625111Z   path=usage/aw_session.jsonl
+2026-12-28T11:55:55.4625737Z 
+2026-12-28T11:55:55.4626774Z [115] workflow/conclusion workflow.job_result jobId=agent result=failure durationMs=80000 [untimed]
+2026-12-28T11:55:55.4628556Z   path=usage/aw_session.jsonl
+2026-12-28T11:55:55.4629177Z 
+2026-12-28T11:55:55.4630256Z [116] workflow/conclusion workflow.job_result jobId=detection result=success durationMs=67000 [untimed]
+2026-12-28T11:55:55.4633873Z   path=usage/aw_session.jsonl
+2026-12-28T11:55:55.4634598Z 
+2026-12-28T11:55:55.4635729Z [117] workflow/conclusion workflow.job_result jobId=safe_outputs result=success durationMs=12000 [untimed]
+2026-12-28T11:55:55.4637570Z   path=usage/aw_session.jsonl
+2026-12-28T11:55:55.4638617Z 
+2026-12-28T11:55:55.4639893Z [118] collector/conclusion session.collection_warning path=agent-stdio.log code=unrecognized_engine_log [untimed]
+2026-12-28T11:55:55.4642146Z   path=usage/aw_session.jsonl
+2026-12-28T11:55:55.4642789Z 
+2026-12-28T11:55:55.4644284Z [119] collector/conclusion session.collection sources=26 warnings=1 untimedEvents=18 absentComponents=[   "experiment",   "eval" ] [untimed]
+2026-12-28T11:55:55.4646544Z   path=usage/aw_session.jsonl
+2026-12-28T11:55:55.4647168Z 
+2026-12-28T11:55:55.4647767Z [120] grader/conclusion grader.manifest graders=10 [untimed]
+2026-12-28T11:55:55.4649097Z   path=usage/graders/grader_manifest.json
+2026-12-28T11:55:55.4649824Z 
+2026-12-28T11:55:55.4658261Z [121] grader/conclusion grader.result results=[id=tool-success-rate value=1 unit=ratio passed=true status=pass; id=tool-failure-count value=0 unit=count passed=true status=pass; id=retries value=0 unit=count passed=true status=pass; id=loops value=0 unit=count passed=true status=pass; id=trajectory-efficiency value=1 unit=ratio passed=null status=pass; id=execution-step-count value=null unit=count passed=null status=unavailable; id=execution-duration value=null unit=ms passed=null status=unavailable; id=working-set-rebuild-factor value=null unit=factor passed=null status=unavailable; id=context-growth value=null unit=factor passed=null status=unavailable; id=artifact-production value=0 unit=count passed=null status=pass] [untimed]
+2026-12-28T11:55:55.4667544Z   path=usage/graders/grader_results.json
+2026-12-28T11:55:55.4668750Z /tmp/gh-aw/usage/activity/summary.json
+2026-12-28T11:55:55.4669898Z /tmp/gh-aw/usage/agent/execution.json
+2026-12-28T11:55:55.4671178Z /tmp/gh-aw/usage/agent/harness_retry.json
+2026-12-28T11:55:55.4672349Z /tmp/gh-aw/usage/agent/token_usage.jsonl
+2026-12-28T11:55:55.4673450Z /tmp/gh-aw/usage/aw_info.json
+2026-12-28T11:55:55.4674460Z /tmp/gh-aw/usage/aw_session.jsonl
+2026-12-28T11:55:55.4675588Z /tmp/gh-aw/usage/detection/detection_result.json
+2026-12-28T11:55:55.4676835Z /tmp/gh-aw/usage/detection/token_usage.jsonl
+2026-12-28T11:55:55.4678010Z /tmp/gh-aw/usage/github_rate_limits.jsonl
+2026-12-28T11:55:55.4679188Z /tmp/gh-aw/usage/graders/grader_manifest.json
+2026-12-28T11:55:55.4680402Z /tmp/gh-aw/usage/graders/grader_results.json
+2026-12-28T11:55:55.5213942Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-12-28T11:55:55.5215469Z with:
+2026-12-28T11:55:55.5216233Z   name: usage
+2026-12-28T11:55:55.5429873Z   path: /tmp/gh-aw/usage/aw_session.jsonl
+/tmp/gh-aw/usage/aw_info.json
+/tmp/gh-aw/usage/aw-info.jsonl
+/tmp/gh-aw/usage/agent_usage.json
+/tmp/gh-aw/usage/agent_usage.jsonl
+/tmp/gh-aw/usage/detection_usage.jsonl
+/tmp/gh-aw/usage/evals.jsonl
+/tmp/gh-aw/usage/graders/grader_manifest.json
+/tmp/gh-aw/usage/graders/grader_results.json
+/tmp/gh-aw/usage/github_rate_limits.jsonl
+/tmp/gh-aw/usage/agent/token_usage.jsonl
+/tmp/gh-aw/usage/agent/model-routing.jsonl
+/tmp/gh-aw/usage/agent/execution.json
+/tmp/gh-aw/usage/agent/harness_retry.json
+/tmp/gh-aw/usage/agent/durable-session.jsonl
+/tmp/gh-aw/usage/detection/token_usage.jsonl
+/tmp/gh-aw/usage/detection/execution.json
+/tmp/gh-aw/usage/detection/harness_retry.json
+/tmp/gh-aw/usage/detection/detection_result.json
+/tmp/gh-aw/usage/evals/token_usage.jsonl
+/tmp/gh-aw/usage/evals/execution.json
+/tmp/gh-aw/usage/evals/evals_status.json
+/tmp/gh-aw/usage/experiment/state.jsonl
+/tmp/gh-aw/usage/experiment/state.json
+/tmp/gh-aw/usage/experiment/assignments.json
+/tmp/gh-aw/usage/activity/summary.json
+
+2026-12-28T11:55:55.5443987Z   if-no-files-found: ignore
+2026-12-28T11:55:55.5444937Z   retention-days: 0
+2026-12-28T11:55:55.5445810Z   compression-level: 6
+2026-12-28T11:55:55.5446722Z   overwrite: false
+2026-12-28T11:55:55.5447597Z   include-hidden-files: false
+2026-12-28T11:55:55.5448568Z   archive: true
+2026-12-28T11:55:55.5449360Z env:
+2026-12-28T11:55:55.5450151Z   OTEL_EXPORTER_OTLP_ENDPOINT: 
+2026-12-28T11:55:55.5451339Z   OTEL_EXPORTER_OTLP_PROTOCOL: 
+2026-12-28T11:55:55.5452349Z   GH_AW_OTEL_METRICS: true
+2026-12-28T11:55:55.5453385Z   OTEL_SERVICE_NAME: gh-aw.update-github-info
+2026-12-28T11:55:55.5456256Z   OTEL_RESOURCE_ATTRIBUTES: gh-aw.workflow.name=update-github-info,gh-aw.repository=amandudi/ai-workflow-practice,gh-aw.run.id=52289191556,github.run_id=52289191556,gh-aw.engine.id=copilot
+2026-12-28T11:55:55.5459069Z   OTEL_EXPORTER_OTLP_HEADERS: 
+2026-12-28T11:55:55.5460066Z   GH_AW_OTLP_LOGS_ENABLED: 
+2026-12-28T11:55:55.5461006Z   GH_AW_OTLP_LOGS_MAX_BYTES: 
+2026-12-28T11:55:55.5462216Z   GH_AW_OTLP_ENDPOINTS: [{"url":"","headers":""}]
+2026-12-28T11:55:55.5463384Z   GH_AW_OTLP_IF_MISSING: ignore
+2026-12-28T11:55:55.5465477Z   GH_AW_JOB_DISPLAY_NAMES: {"activation":"activation","agent":"agent","conclusion":"conclusion","detection":"detection","safe_outputs":"safe_outputs"}
+2026-12-28T11:55:55.5468710Z   GH_AW_JOB_RESULTS: {"activation":{"result":"success"},"agent":{"result":"failure"},"detection":{"result":"success"},"safe_outputs":{"result":"success"}}
+2026-12-28T11:55:55.5471845Z   GH_AW_JOB_TIMING_ELIGIBLE: {"activation":true,"agent":true,"conclusion":true,"detection":true,"safe_outputs":true}
+2026-12-28T11:55:55.5473692Z   GH_AW_RUNTIME_FEATURES: 
+2026-12-28T11:55:55.5475029Z   GH_AW_NODE: /home/runner/actions-runner/cached/2.338.2/externals/node24/bin/node
+2026-12-28T11:55:55.5476712Z   GITHUB_AW_OTEL_TRACE_ID: 836c1a7bd0fdd991f627da8df8a81364
+2026-12-28T11:55:55.5478258Z   GITHUB_AW_OTEL_PARENT_SPAN_ID: a822cd57b3947e00
+2026-12-28T11:55:55.5479454Z   GITHUB_AW_OTEL_JOB_START_MS: 1798458946777
+2026-12-28T11:55:55.5480504Z ##[endgroup]
+2026-12-28T11:55:55.7741903Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-28T11:55:55.7788628Z The least common ancestor is /tmp/gh-aw/usage. This will be the root directory of the artifact
+2026-12-28T11:55:55.7790456Z With the provided path, there will be 11 files uploaded
+2026-12-28T11:55:55.7804610Z Artifact name is valid!
+2026-12-28T11:55:55.7805613Z Root directory input is valid!
+2026-12-28T11:55:55.9603396Z Uploading artifact: usage.zip
+2026-12-28T11:55:55.9651930Z Beginning upload of artifact content to blob storage
+2026-12-28T11:55:56.1060366Z Uploaded bytes 19584
+2026-12-28T11:55:56.1254522Z Finished uploading artifact content to blob storage!
+2026-12-28T11:55:56.1262113Z SHA256 digest of uploaded artifact is fbff98d0a57f5310a9cc82a943a0ad42ab3018a139b51ff5783b4dbb0b46d52f
+2026-12-28T11:55:56.1266888Z Finalizing artifact upload
+2026-12-28T11:55:56.4846657Z Artifact usage successfully finalized. Artifact ID 18046358321
+2026-12-28T11:55:56.4850047Z Artifact usage has been successfully uploaded! Final size is 19584 bytes. Artifact ID is 18046358321
+2026-12-28T11:55:56.4859895Z Artifact download URL: https://github.com/amandudi/ai-workflow-practice/actions/runs/52289191556/artifacts/18046358321
+2026-12-28T11:55:56.5118735Z Post job cleanup.
+2026-12-28T11:55:56.6028038Z [info] [otlp] sending conclusion span "gh-aw.conclusion.conclusion" to configured endpoints
+2026-12-28T11:55:56.6385838Z [info] [otlp] conclusion span export attempted
+2026-12-28T11:55:56.6391985Z Warning: leaving shared /tmp/gh-aw untouched; per-invocation ownership cannot be established.
+2026-12-28T11:55:56.6509827Z Evaluate and set job outputs
+2026-12-28T11:55:56.6519787Z Cleaning up orphan processes

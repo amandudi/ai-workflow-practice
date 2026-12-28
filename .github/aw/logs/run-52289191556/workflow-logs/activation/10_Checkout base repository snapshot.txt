@@ -1,0 +1,131 @@
+﻿2026-12-28T11:52:32.2393667Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-28T11:52:32.2394607Z with:
+2026-12-28T11:52:32.2395080Z   persist-credentials: false
+2026-12-28T11:52:32.2395627Z   fetch-depth: 1
+2026-12-28T11:52:32.2396146Z   repository: amandudi/ai-workflow-practice
+2026-12-28T11:52:32.2400482Z   token: ***
+2026-12-28T11:52:32.2400963Z   ssh-strict: true
+2026-12-28T11:52:32.2401683Z   ssh-user: git
+2026-12-28T11:52:32.2402157Z   clean: true
+2026-12-28T11:52:32.2402638Z   sparse-checkout-cone-mode: true
+2026-12-28T11:52:32.2403205Z   fetch-tags: false
+2026-12-28T11:52:32.2403689Z   show-progress: true
+2026-12-28T11:52:32.2404173Z   lfs: false
+2026-12-28T11:52:32.2404616Z   submodules: false
+2026-12-28T11:52:32.2405099Z   set-safe-directory: true
+2026-12-28T11:52:32.2405650Z   allow-unsafe-pr-checkout: false
+2026-12-28T11:52:32.2406204Z env:
+2026-12-28T11:52:32.2408895Z   OTEL_EXPORTER_OTLP_ENDPOINT: 
+2026-12-28T11:52:32.2409512Z   OTEL_EXPORTER_OTLP_PROTOCOL: 
+2026-12-28T11:52:32.2410076Z   GH_AW_OTEL_METRICS: true
+2026-12-28T11:52:32.2410899Z   OTEL_SERVICE_NAME: gh-aw.update-github-info
+2026-12-28T11:52:32.2412824Z   OTEL_RESOURCE_ATTRIBUTES: gh-aw.workflow.name=update-github-info,gh-aw.repository=amandudi/ai-workflow-practice,gh-aw.run.id=52289191556,github.run_id=52289191556,gh-aw.engine.id=copilot
+2026-12-28T11:52:32.2414474Z   OTEL_EXPORTER_OTLP_HEADERS: 
+2026-12-28T11:52:32.2415041Z   GH_AW_OTLP_LOGS_ENABLED: 
+2026-12-28T11:52:32.2415589Z   GH_AW_OTLP_LOGS_MAX_BYTES: 
+2026-12-28T11:52:32.2416188Z   GH_AW_OTLP_ENDPOINTS: [{"url":"","headers":""}]
+2026-12-28T11:52:32.2416875Z   GH_AW_OTLP_IF_MISSING: ignore
+2026-12-28T11:52:32.2417451Z   GH_AW_MAX_DAILY_AI_CREDITS: 5000
+2026-12-28T11:52:32.2418025Z   GH_AW_RUNTIME_FEATURES: 
+2026-12-28T11:52:32.2418799Z   GH_AW_NODE: /home/runner/actions-runner/cached/2.338.2/externals/node24/bin/node
+2026-12-28T11:52:32.2419772Z   GITHUB_AW_OTEL_TRACE_ID: 836c1a7bd0fdd991f627da8df8a81364
+2026-12-28T11:52:32.2420549Z   GITHUB_AW_OTEL_PARENT_SPAN_ID: 991a5d3eb3556258
+2026-12-28T11:52:32.2421268Z   GITHUB_AW_OTEL_JOB_START_MS: 1798458751200
+2026-12-28T11:52:32.2422076Z ##[endgroup]
+2026-12-28T11:52:32.9289153Z Syncing repository: amandudi/ai-workflow-practice
+2026-12-28T11:52:32.9290635Z ##[group]Getting Git version info
+2026-12-28T11:52:32.9301931Z Working directory is '/home/runner/work/ai-workflow-practice/ai-workflow-practice'
+2026-12-28T11:52:32.9303380Z [command]/usr/bin/git version
+2026-12-28T11:52:32.9303935Z git version 2.56.1
+2026-12-28T11:52:32.9305563Z ##[endgroup]
+2026-12-28T11:52:32.9310328Z Temporarily overriding HOME='/home/runner/work/_temp/6d398edd-f271-4d0b-ba64-14c5464d0948' before making global git config changes
+2026-12-28T11:52:32.9322479Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-28T11:52:32.9324598Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ai-workflow-practice/ai-workflow-practice
+2026-12-28T11:52:32.9326817Z Deleting the contents of '/home/runner/work/ai-workflow-practice/ai-workflow-practice'
+2026-12-28T11:52:32.9328142Z ##[group]Determining repository object format
+2026-12-28T11:52:32.9329059Z ##[endgroup]
+2026-12-28T11:52:32.9329830Z ##[group]Initializing the repository
+2026-12-28T11:52:32.9330712Z [command]/usr/bin/git init /home/runner/work/ai-workflow-practice/ai-workflow-practice
+2026-12-28T11:52:32.9332677Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-28T11:52:32.9336544Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-28T11:52:32.9337637Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-28T11:52:32.9338450Z hint: call:
+2026-12-28T11:52:32.9338885Z hint:
+2026-12-28T11:52:32.9339450Z hint: 	git config --global init.defaultBranch <name>
+2026-12-28T11:52:32.9340128Z hint:
+2026-12-28T11:52:32.9340781Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-28T11:52:32.9342102Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-28T11:52:32.9343226Z hint:
+2026-12-28T11:52:32.9343684Z hint: 	git branch -m <name>
+2026-12-28T11:52:32.9344197Z hint:
+2026-12-28T11:52:32.9344868Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-28T11:52:32.9373251Z Initialized empty Git repository in /home/runner/work/ai-workflow-practice/ai-workflow-practice/.git/
+2026-12-28T11:52:32.9375366Z [command]/usr/bin/git remote add origin https://github.com/amandudi/ai-workflow-practice
+2026-12-28T11:52:32.9377161Z ##[endgroup]
+2026-12-28T11:52:32.9377957Z ##[group]Disabling automatic garbage collection
+2026-12-28T11:52:32.9378667Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-28T11:52:32.9380124Z ##[endgroup]
+2026-12-28T11:52:32.9380845Z ##[group]Setting up auth
+2026-12-28T11:52:32.9381689Z Removing SSH command configuration
+2026-12-28T11:52:32.9382558Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-28T11:52:32.9384883Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-28T11:52:32.9387184Z Removing HTTP extra header
+2026-12-28T11:52:32.9388114Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-28T11:52:32.9392185Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-28T11:52:32.9395970Z Removing includeIf entries pointing to credentials config files
+2026-12-28T11:52:32.9396983Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-28T11:52:32.9398905Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-28T11:52:32.9401933Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-916e9f21-168b-4f56-af80-44be492616c5.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-28T11:52:32.9405047Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/ai-workflow-practice/ai-workflow-practice/.git.path /home/runner/work/_temp/git-credentials-916e9f21-168b-4f56-af80-44be492616c5.config
+2026-12-28T11:52:32.9408303Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/ai-workflow-practice/ai-workflow-practice/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-916e9f21-168b-4f56-af80-44be492616c5.config
+2026-12-28T11:52:32.9411237Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-916e9f21-168b-4f56-af80-44be492616c5.config
+2026-12-28T11:52:32.9454760Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-916e9f21-168b-4f56-af80-44be492616c5.config
+2026-12-28T11:52:32.9457181Z ##[endgroup]
+2026-12-28T11:52:32.9459418Z ##[group]Fetching the repository
+2026-12-28T11:52:32.9460946Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +6619edb2b44aef6d08484dfb34babf1203122281:refs/remotes/origin/main
+2026-12-28T11:52:32.9473061Z From https://github.com/amandudi/ai-workflow-practice
+2026-12-28T11:52:32.9473979Z  * [new ref]         6619edb2b44aef6d08484dfb34babf1203122281 -> origin/main
+2026-12-28T11:52:32.9475504Z [command]/usr/bin/git branch --list --remote origin/main
+2026-12-28T11:52:32.9476179Z   origin/main
+2026-12-28T11:52:32.9477324Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+2026-12-28T11:52:32.9478032Z 6619edb2b44aef6d08484dfb34babf1203122281
+2026-12-28T11:52:32.9479461Z ##[endgroup]
+2026-12-28T11:52:32.9480227Z ##[group]Determining the checkout info
+2026-12-28T11:52:32.9481091Z ##[endgroup]
+2026-12-28T11:52:32.9502190Z [command]/usr/bin/git sparse-checkout disable
+2026-12-28T11:52:32.9504032Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-28T11:52:32.9507343Z ##[group]Checking out the ref
+2026-12-28T11:52:32.9508238Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-28T11:52:32.9605673Z Switched to a new branch 'main'
+2026-12-28T11:52:32.9614206Z branch 'main' set up to track 'origin/main'.
+2026-12-28T11:52:32.9624810Z ##[endgroup]
+2026-12-28T11:52:32.9667543Z [command]/usr/bin/git log -1 --format=%H
+2026-12-28T11:52:32.9690770Z 6619edb2b44aef6d08484dfb34babf1203122281
+2026-12-28T11:52:32.9703671Z ##[group]Removing auth
+2026-12-28T11:52:32.9704374Z Removing SSH command configuration
+2026-12-28T11:52:32.9709584Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-28T11:52:32.9743365Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-28T11:52:32.9976499Z Removing HTTP extra header
+2026-12-28T11:52:32.9979785Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-28T11:52:33.0039274Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-28T11:52:33.1225205Z Removing includeIf entries pointing to credentials config files
+2026-12-28T11:52:33.1226377Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-28T11:52:33.1227587Z includeif.gitdir:/home/runner/work/ai-workflow-practice/ai-workflow-practice/.git.path
+2026-12-28T11:52:33.1228907Z includeif.gitdir:/home/runner/work/ai-workflow-practice/ai-workflow-practice/.git/worktrees/*.path
+2026-12-28T11:52:33.1229955Z includeif.gitdir:/github/workspace/.git.path
+2026-12-28T11:52:33.1230709Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-28T11:52:33.1233404Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/ai-workflow-practice/ai-workflow-practice/.git.path
+2026-12-28T11:52:33.1234948Z /home/runner/work/_temp/git-credentials-916e9f21-168b-4f56-af80-44be492616c5.config
+2026-12-28T11:52:33.1237542Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/ai-workflow-practice/ai-workflow-practice/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-916e9f21\-168b\-4f56\-af80\-44be492616c5\.config
+2026-12-28T11:52:33.1240456Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/ai-workflow-practice/ai-workflow-practice/.git/worktrees/*.path
+2026-12-28T11:52:33.1242349Z /home/runner/work/_temp/git-credentials-916e9f21-168b-4f56-af80-44be492616c5.config
+2026-12-28T11:52:33.1245124Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/ai-workflow-practice/ai-workflow-practice/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-916e9f21\-168b\-4f56\-af80\-44be492616c5\.config
+2026-12-28T11:52:33.1247773Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-28T11:52:33.1248911Z /github/runner_temp/git-credentials-916e9f21-168b-4f56-af80-44be492616c5.config
+2026-12-28T11:52:33.1251177Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-916e9f21\-168b\-4f56\-af80\-44be492616c5\.config
+2026-12-28T11:52:33.1253797Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-28T11:52:33.1255037Z /github/runner_temp/git-credentials-916e9f21-168b-4f56-af80-44be492616c5.config
+2026-12-28T11:52:33.1257378Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-916e9f21\-168b\-4f56\-af80\-44be492616c5\.config
+2026-12-28T11:52:33.1260315Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-28T11:52:33.1262734Z Removing credentials config '/home/runner/work/_temp/git-credentials-916e9f21-168b-4f56-af80-44be492616c5.config'
+2026-12-28T11:52:33.1264590Z ##[endgroup]
